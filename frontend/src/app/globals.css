@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================
+   GLOBAL TYPOGRAPHY
+===================================== */
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e293b;
+}
+
+/* =====================================
+   GLOBAL FORM LABELS
+===================================== */
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =====================================
+   GLOBAL INPUT FIELDS
+===================================== */
+
+form input:not([type="checkbox"]):not([type="radio"]),
+form select,
+form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder text */
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* Focus state */
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Disabled fields */
+
+form input:disabled,
+form select:disabled,
+form textarea:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* =====================================
+   GLOBAL FORM BUTTONS
+===================================== */
+
+form button[type="submit"] {
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: background-color 0.2s ease;
+}
+
+form button[type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* =====================================
+   GLOBAL DESIGN SYSTEM
+   School Learning Platform
+===================================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --page-bg: #f8fafc;
+  --surface: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning: #b45309;
+}
+
+/* Page background and typography */
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Page headings */
+
+main h1 {
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+main h2 {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+main h3 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Supporting descriptions */
+
+main p {
+  line-height: 1.6;
+}
+
+/* Cards and content panels */
+
+main .rounded-xl.border.bg-white {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table thead {
+  background-color: #f1f5f9;
+}
+
+table th {
+  padding: 13px 16px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+table td {
+  padding: 14px 16px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 400;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 2px;
+}
+
+/* Sidebar navigation */
+
+aside a,
+nav a {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Links */
+
+main a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+main a:hover {
+  color: var(--primary-dark);
+}
+
+/* Status messages */
+
+.status-success {
+  color: var(--success);
+  background-color: #f0fdf4;
+}
+
+.status-error {
+  color: var(--danger);
+  background-color: #fef2f2;
+}
+
+.status-warning {
+  color: var(--warning);
+  background-color: #fffbeb;
+}
+
+/* Responsive headings */
+
+@media (max-width: 640px) {
+  main h1 {
+    font-size: 23px;
+  }
+
+  main h2 {
+    font-size: 18px;
+  }
+
+  table th,
+  table td {
+    padding: 11px 12px;
+  }
+}

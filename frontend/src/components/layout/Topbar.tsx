@@ -1,0 +1,124 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Bell, UserCircle, ChevronDown, LogOut } from "lucide-react";
+import api from "@/services/api";
+
+interface TopbarProps {
+  username?: string;
+}
+
+export default function Topbar({ username: initialUsername }: TopbarProps) {
+  const router = useRouter();
+
+  const [username, setUsername] = useState(initialUsername || "School Admin");
+  const [role, setRole] = useState("School Admin");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadUser() {
+      try {
+        const response = await api.get("/auth/me/");
+
+        if (active) {
+          if (response.data.username) {
+            setUsername(response.data.username);
+          }
+
+          if (response.data.role) {
+            setRole(response.data.role.replaceAll("_", " "));
+          }
+        }
+      } catch (error) {
+        console.error("Unable to load user information:", error);
+      }
+    }
+
+    loadUser();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function handleLogout() {
+    sessionStorage.removeItem("access_token");
+    sessionStorage.removeItem("refresh_token");
+
+    setDropdownOpen(false);
+    router.replace("/school-admin/login");
+  }
+
+  return (
+    <header className="flex h-20 items-center justify-between border-b bg-white px-8">
+      <div>
+        <h2 className="text-lg font-semibold text-slate-800">
+          School Administration
+        </h2>
+        <p className="text-xs text-slate-500">
+          Manage your school's academic operations
+        </p>
+      </div>
+
+      <div className="flex items-center gap-5">
+        <button
+          type="button"
+          aria-label="Notifications"
+          className="text-slate-500 hover:text-blue-600"
+        >
+          <Bell size={21} />
+        </button>
+
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setDropdownOpen((previous) => !previous)}
+            className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-50"
+            aria-expanded={dropdownOpen}
+            aria-label="Open profile menu"
+          >
+            <UserCircle size={36} className="text-blue-600" />
+
+            <div className="text-left">
+              <p className="text-sm font-semibold text-slate-800">
+                {username}
+              </p>
+              <p className="text-xs text-slate-500">{role}</p>
+            </div>
+
+            <ChevronDown
+              size={16}
+              className={`text-slate-500 transition-transform ${
+                dropdownOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {dropdownOpen && (
+            <div className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
+              <div className="border-b px-4 py-3">
+                <p className="text-sm font-semibold text-slate-800">
+                  {username}
+                </p>
+                <p className="mt-1 text-xs text-slate-500">{role}</p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex w-full items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50"
+              >
+                <LogOut size={18} />
+                Logout
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

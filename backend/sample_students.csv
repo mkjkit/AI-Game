@@ -1,0 +1,3 @@
+admission_id,academic_session,class,section,student_first_name,student_last_name,student_email,parent_name,parent_email,parent_phone,relationship
+K-123,2026-27,Class 6,A,Rahul,Sharma,rahul@example.com,Amit Sharma,amit@example.com,9876543210,FATHER
+K-124,2026-27,Class 6,A,Priya,Sharma,priya@example.com,Amit Sharma,amit@example.com,9876543210,FATHER
