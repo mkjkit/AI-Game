@@ -55,8 +55,19 @@ class QuizQuestionSerializer(serializers.ModelSerializer):
 
 
 class QuizSerializer(serializers.ModelSerializer):
-    quiz_questions = QuizQuestionSerializer(many=True, read_only=True)
+    quiz_questions = serializers.SerializerMethodField()
     total_marks = serializers.IntegerField(read_only=True)
+
+    def get_quiz_questions(self, obj):
+        request = self.context.get("request")
+        user = getattr(request, "user", None)
+        is_admin = bool(user and user.is_authenticated and (
+            user.is_superuser or getattr(user, "role", None) == "SUPER_ADMIN"
+        ))
+        assignments = obj.quiz_questions.select_related("question", "question__topic")
+        if not is_admin:
+            assignments = assignments.filter(question__published=True, question__archived=False)
+        return QuizQuestionSerializer(assignments, many=True, context=self.context).data
 
     class Meta:
         model = Quiz
