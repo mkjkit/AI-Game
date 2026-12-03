@@ -114,10 +114,11 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
     if (!chapterNumber) return null;
     return textbookCourse?.chapters.find((item) => item.chapter_number === chapterNumber)?.topics[0]?.id ?? null;
   }, [dashboard, chapter?.chapter_number]);
-  const usesTextbookQuestionBank = section === "practice" && [1, 6].includes(chapter?.chapter_number ?? 0);
-  const practiceTopicId = usesTextbookQuestionBank
-    ? textbookPracticeTopicId ?? topicId
-    : topicId;
+  // Use the dedicated textbook question bank whenever this chapter exists
+  // in the textbook course. Do not silently fall back to the original course
+  // topic: that would call practice-exercises and return an empty list.
+  const usesTextbookQuestionBank = section === "practice" && textbookPracticeTopicId !== null;
+  const practiceTopicId = usesTextbookQuestionBank ? textbookPracticeTopicId : topicId;
 
   useEffect(() => {
     const requestTopicId = section === "practice" ? practiceTopicId : topicId;
