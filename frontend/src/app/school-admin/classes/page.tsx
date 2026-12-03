@@ -211,13 +211,13 @@ useEffect(() => {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <Sidebar />
+    <div className="school-admin-modern flex min-h-screen bg-slate-50 font-sans">
+      <Sidebar variant="dashboard" />
 
       <main className="min-w-0 flex-1">
-        <Topbar />
+        <Topbar variant="dashboard" />
 
-        <div className="space-y-6 p-6">
+        <div className="school-admin-content space-y-6">
           <div>
             <h1 className="text-2xl font-bold text-slate-800">
               Classes & Sections

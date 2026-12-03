@@ -8,6 +8,7 @@ import secrets
 import string
 
 from django.db import transaction
+from django.db.models import Count, Q
 from django.contrib.auth import get_user_model
 from rest_framework.parsers import MultiPartParser, FormParser
 
@@ -93,7 +94,26 @@ class SchoolListView(APIView):
 
             schools = School.objects.filter(id__in=school_ids)
 
-        schools = schools.order_by("name")
+        schools = schools.annotate(
+            teacher_count=Count(
+                "memberships__user",
+                filter=Q(
+                    memberships__role=SchoolMembership.Role.TEACHER,
+                    memberships__is_active=True,
+                    memberships__user__is_active=True,
+                ),
+                distinct=True,
+            ),
+            student_count=Count(
+                "memberships__user",
+                filter=Q(
+                    memberships__role=SchoolMembership.Role.STUDENT,
+                    memberships__is_active=True,
+                    memberships__user__is_active=True,
+                ),
+                distinct=True,
+            ),
+        ).order_by("name")
 
         serializer = SchoolSerializer(schools, many=True)
 
@@ -131,6 +151,39 @@ class SchoolDetailView(APIView):
         return Response({
             "success": True,
             "data": SchoolSerializer(school).data,
+        })
+
+
+class SchoolAdminDetailsView(APIView):
+    permission_classes = [IsAuthenticated, IsPlatformAdmin]
+
+    def get(self, request, pk):
+        school = get_object_or_404(School, pk=pk)
+        memberships = SchoolMembership.objects.filter(
+            school=school,
+            role=SchoolMembership.Role.SCHOOL_ADMIN,
+        ).select_related("user").order_by("-is_active", "created_at")
+
+        admins = [
+            {
+                "id": membership.user_id,
+                "username": membership.user.username,
+                "first_name": membership.user.first_name,
+                "last_name": membership.user.last_name,
+                "email": membership.user.email,
+                "role": membership.user.role,
+                "is_active": membership.user.is_active,
+                "date_joined": membership.user.date_joined,
+                "last_login": membership.user.last_login,
+                "membership_is_active": membership.is_active,
+                "linked_at": membership.created_at,
+            }
+            for membership in memberships
+        ]
+        return Response({
+            "success": True,
+            "school": SchoolSerializer(school).data,
+            "school_admins": admins,
         })
 
 

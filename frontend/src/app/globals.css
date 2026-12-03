@@ -272,6 +272,48 @@ main a:hover {
   background-color: #fffbeb;
 }
 
+/* Shared visual system for the School Admin operations pages. */
+.school-admin-modern {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.school-admin-modern .school-admin-content {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: clamp(1rem, 2vw, 2.25rem);
+}
+
+.school-admin-modern .school-admin-content h1 {
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.school-admin-modern .school-admin-content h2 {
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.school-admin-modern .school-admin-content section {
+  border-color: #e2e8f0;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.school-admin-modern .school-admin-content button[class~="bg-blue-600"] {
+  background-color: #1d4ed8;
+}
+
+.school-admin-modern .school-admin-content button[class~="bg-blue-600"]:hover {
+  background-color: #1e40af;
+}
+
 /* Responsive headings */
 
 @media (max-width: 640px) {

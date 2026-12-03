@@ -74,13 +74,13 @@ export default function StudentsPage() {
 
   return (
     <ProtectedRoute allowedRoles={["SCHOOL_ADMIN"]}>
-      <div className="flex min-h-screen bg-slate-50">
-        <Sidebar />
+      <div className="school-admin-modern flex min-h-screen bg-slate-50 font-sans">
+        <Sidebar variant="dashboard" />
 
         <main className="min-w-0 flex-1">
-          <Topbar />
+          <Topbar variant="dashboard" />
 
-          <div className="space-y-6 p-6">
+          <div className="school-admin-content space-y-6">
             <div>
               <h1>Student Management</h1>
               <p className="mt-1 text-sm text-slate-500">

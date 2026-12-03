@@ -36,6 +36,10 @@ class SchoolRegistrationSerializer(serializers.ModelSerializer):
 
 
 class SchoolSerializer(serializers.ModelSerializer):
+    teacher_count = serializers.IntegerField(read_only=True, default=0)
+    student_count = serializers.IntegerField(read_only=True, default=0)
+    created_by_username = serializers.CharField(source="created_by.username", read_only=True, default="")
+
     class Meta:
         model = School
         fields = [
@@ -54,6 +58,10 @@ class SchoolSerializer(serializers.ModelSerializer):
             "registration_number",
             "status",
             "created_at",
+            "updated_at",
+            "created_by_username",
+            "teacher_count",
+            "student_count",
         ]
         read_only_fields = fields
 

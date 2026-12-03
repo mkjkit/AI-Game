@@ -8,11 +8,13 @@ import api from "@/services/api";
 type Props = {
   children: React.ReactNode;
   allowedRoles: string[];
+  loginPath?: string;
 };
 
 export default function ProtectedRoute({
   children,
   allowedRoles,
+  loginPath = "/school-admin/login",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -28,7 +30,7 @@ export default function ProtectedRoute({
       const token = sessionStorage.getItem("access_token");
 
       if (!token) {
-        router.replace(`/school-admin/login?next=${encodeURIComponent(pathname)}`);
+        router.replace(`${loginPath}?next=${encodeURIComponent(pathname)}`);
         return;
       }
 
@@ -53,7 +55,7 @@ export default function ProtectedRoute({
         if (status === 401) {
           sessionStorage.removeItem("access_token");
           sessionStorage.removeItem("refresh_token");
-          router.replace("/school-admin/login");
+          router.replace(loginPath);
           return;
         }
 
@@ -72,7 +74,7 @@ export default function ProtectedRoute({
     return () => {
       active = false;
     };
-  }, [pathname, router, allowedRoles]);
+  }, [pathname, router, allowedRoles, loginPath]);
 
   if (checking) {
     return <div className="p-8 text-slate-600">Checking access...</div>;

@@ -37,6 +37,7 @@ urlpatterns = [
 
     # School APIs
     path("api/v1/schools/", include("apps.schools.urls")),
+    path("api/v1/learning/", include("apps.learning_content.urls")),
 
     # API documentation
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
