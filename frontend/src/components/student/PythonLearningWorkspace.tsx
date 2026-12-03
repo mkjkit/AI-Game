@@ -113,7 +113,7 @@ export default function PythonLearningWorkspace() {
 
   function runExample() {
     const trimmed = code.trim();
-    const printMatch = trimmed.match(/^print\((.*)\)$/s);
+    const printMatch = trimmed.match(/^print\(([\s\S]*)\)$/);
     if (!printMatch) {
       setOutput("This first preview supports simple print(expression) examples. Full Python execution will be connected in the next coding step.");
       return;
