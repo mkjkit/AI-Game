@@ -157,7 +157,7 @@ class Question(models.Model):
 
     class Meta:
         ordering = ["topic_id", "difficulty", "id"]
-        indexes = [models.Index(fields=["topic", "published", "archived"])]
+        indexes = [models.Index(fields=["topic", "published", "archived"], name="learning_qu_topic__5d6a18_idx")]
 
     def __str__(self):
         return self.question_text[:80]
@@ -177,7 +177,7 @@ class Quiz(models.Model):
 
     class Meta:
         ordering = ["id"]
-        indexes = [models.Index(fields=["topic", "published", "archived"])]
+        indexes = [models.Index(fields=["topic", "published", "archived"], name="learning_qu_topic__7d6e91_idx")]
 
     @property
     def total_marks(self):
