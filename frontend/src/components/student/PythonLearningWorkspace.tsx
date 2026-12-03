@@ -21,7 +21,8 @@ type Dashboard = {
   grade: number | null; school: string | null;
   areas: { id: number; name: string; icon: string; courses: Course[] }[];
 };
-type Activity = Record<string, unknown> & { id: number; title?: string; question?: string; answer?: string };
+type Activity = Record<string, unknown> & { id: number; title?: string; question?: string; question_text?: string; answer?: string; code_snippet?: string };
+type AnswerResult = { is_correct: boolean; correct_answer: string; explanation: string; message: string };
 
 type SectionKey = "learn" | "practice" | "code-lab" | "flashcards" | "games" | "challenge";
 const sections: { key: SectionKey; label: string; icon: typeof BookOpen; helper: string }[] = [
@@ -63,6 +64,9 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
   const [output, setOutput] = useState("");
   const [answer, setAnswer] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState("");
+  const [practiceIndex, setPracticeIndex] = useState(0);
+  const [answerResults, setAnswerResults] = useState<Record<number, AnswerResult>>({});
+  const [checkingAnswer, setCheckingAnswer] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -102,11 +106,16 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
     setActivityLoading(true);
     setFeedback("");
     const endpoint: Record<Exclude<SectionKey, "learn">, string> = {
-      practice: "practice-exercises", "code-lab": "code-lab-exercises",
+      practice: "questions", "code-lab": "code-lab-exercises",
       flashcards: "flashcards", games: "games", challenge: "challenges",
     };
-    api.get(`/learning/${endpoint[section]}/`, { params: { topic: topicId } })
-      .then(({ data }) => { if (active) setActivities(asArray<Activity>(data)); })
+    api.get("/learning/" + endpoint[section] + "/", { params: { topic: topicId } })
+      .then(({ data }) => {
+        if (active) {
+          setActivities(asArray<Activity>(data));
+          if (section === "practice") { setPracticeIndex(0); setAnswerResults({}); setAnswer({}); }
+        }
+      })
       .catch(() => { if (active) { setActivities([]); setFeedback("This section could not be loaded from the API yet."); } })
       .finally(() => { if (active) setActivityLoading(false); });
     return () => { active = false; };
@@ -119,6 +128,20 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
     setMobileNav(false);
     setRevealedCards([]);
     setFeedback("");
+  }
+
+  async function submitPracticeAnswer(questionId: number, submitted: string) {
+    if (!submitted.trim() || checkingAnswer || answerResults[questionId]) return;
+    setCheckingAnswer(true);
+    setFeedback("");
+    try {
+      const response = await api.post<AnswerResult>("/learning/questions/" + questionId + "/check-answer/", { answer: submitted });
+      setAnswerResults((old) => ({ ...old, [questionId]: response.data }));
+    } catch {
+      setFeedback("We could not check this answer. Please try again.");
+    } finally {
+      setCheckingAnswer(false);
+    }
   }
 
   function runExample() {
@@ -170,6 +193,26 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
       {output && <div className="mt-4 rounded-xl bg-slate-950 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Output</p><pre className="mt-2 whitespace-pre-wrap text-sm text-emerald-300">{output}</pre></div>}
       <p className="mt-3 text-xs text-slate-400">This is a limited preview, not a secure full Python runtime. We will connect a sandboxed Python runner separately.</p>
     </div>;
+    if (section === "practice") {
+      if (!activities.length) return <EmptyState message={feedback || "No published practice questions are available for this topic yet."} />;
+      const item = activities[practiceIndex];
+      if (!item) return <EmptyState message="You have completed this practice set." />;
+      const result = answerResults[item.id];
+      const submittedAnswer = answer[item.id] ?? "";
+      return <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">Question {practiceIndex + 1} of {activities.length}</span><span className="text-xs font-medium capitalize text-slate-500">{String(item.difficulty ?? "practice")}</span></div>
+        <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: String(((practiceIndex + 1) / activities.length) * 100) + "%" }} /></div>
+        <h3 className="mt-6 text-lg font-semibold leading-8 text-slate-900">{String(item.question_text ?? item.title ?? item.question ?? "Practice question")}</h3>
+        {item.code_snippet ? <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-emerald-100"><code>{String(item.code_snippet)}</code></pre> : null}
+        <label htmlFor="practice-answer" className="mt-6 block text-sm font-semibold text-slate-700">Your answer</label>
+        <input id="practice-answer" value={submittedAnswer} disabled={Boolean(result) || checkingAnswer} onChange={(event) => setAnswer((old) => ({ ...old, [item.id]: event.target.value }))} onKeyDown={(event) => { if (event.key === "Enter" && !result && submittedAnswer.trim()) { event.preventDefault(); void submitPracticeAnswer(item.id, submittedAnswer); } }} placeholder="Type your answer here…" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50" />
+        {!result ? <button disabled={!submittedAnswer.trim() || checkingAnswer} onClick={() => void submitPracticeAnswer(item.id, submittedAnswer)} className="mt-4 inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50">{checkingAnswer ? "Checking…" : "Submit Answer"}</button> : <div className="mt-5 space-y-3" aria-live="polite">
+          <div className={result.is_correct ? "rounded-xl border border-green-200 bg-green-50 p-4 text-green-800" : "rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"}><p className="font-semibold">{result.is_correct ? "✓ Correct answer!" : "✕ Not quite — review the correct answer."}</p>{!result.is_correct && <p className="mt-2 text-sm"><strong>Correct answer:</strong> {result.correct_answer}</p>}</div>
+          <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-800"><p className="font-semibold">Explanation</p><p className="mt-1">{result.explanation}</p></div>
+          <button onClick={() => setPracticeIndex((index) => index + 1)} className="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800">{practiceIndex + 1 < activities.length ? "Next Question" : "Finish Practice"}</button>
+        </div>}
+      </div>;
+    }
     if (!activities.length) return <EmptyState message={feedback || "No published activities are available for this topic yet."} />;
     if (section === "flashcards") return <div className="grid gap-4 sm:grid-cols-2">{activities.map((item) => { const flipped = revealedCards.includes(item.id); return <button key={item.id} onClick={() => setRevealedCards((old) => flipped ? old.filter((id) => id !== item.id) : [...old, item.id])} className="min-h-48 rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition hover:border-blue-300"><span className="text-xs font-semibold uppercase tracking-wider text-blue-700">{flipped ? "Answer" : "Question"} · Tap to flip</span><p className="mt-5 text-lg font-semibold leading-7 text-slate-900">{String(flipped ? item.answer ?? "" : item.question ?? "")}</p></button>; })}</div>;
     return <div className="space-y-4">{activities.map((item) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h3 className="font-semibold text-slate-900">{String(item.title ?? item.question ?? "Activity")}</h3><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{String(item.instructions ?? item.problem_statement ?? item.description ?? "")}</p>{section === "practice" && <><pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm text-emerald-100">{String(item.starter_code ?? "# Write your code here")}</pre><p className="mt-3 text-xs text-slate-500">Expected output and test cases are checked in the assessment flow.</p></>}{section === "challenge" && <textarea aria-label="Challenge answer" value={answer[item.id] ?? String(item.starter_code ?? "")} onChange={(event) => setAnswer((old) => ({ ...old, [item.id]: event.target.value }))} className="mt-4 min-h-36 w-full rounded-xl border border-slate-200 p-3 font-mono text-sm" />}{section === "games" && <div className="mt-4 rounded-lg bg-violet-50 p-3 text-sm text-violet-800">Game type: {String(item.game_type ?? "Interactive activity")}</div>}</article>)}</div>;
