@@ -95,7 +95,7 @@ export default function PythonLearningWorkspace() {
       practice: "practice-exercises", "code-lab": "code-lab-exercises",
       flashcards: "flashcards", games: "games", challenge: "challenges",
     };
-    api.get(`/learning/${endpoint[section]} /`.replace(" /", "/"), { params: { topic: topicId } })
+    api.get(`/learning/${endpoint[section]}/`, { params: { topic: topicId } })
       .then(({ data }) => { if (active) setActivities(asArray<Activity>(data)); })
       .catch(() => { if (active) { setActivities([]); setFeedback("This section could not be loaded from the API yet."); } })
       .finally(() => { if (active) setActivityLoading(false); });
@@ -119,19 +119,19 @@ export default function PythonLearningWorkspace() {
       return;
     }
     const expression = printMatch[1].trim();
-    const safeArithmetic = /^[0-9+\-*/(). %]+$/.test(expression);
-    if (safeArithmetic) {
-      try {
-        // A small arithmetic preview only; this is not a general-purpose Python evaluator.
-        const result = Function(`"use strict"; return (${expression});`)();
-        setOutput(String(result));
-      } catch {
-        setOutput("Unable to evaluate this expression.");
-      }
+    const arithmetic = expression.match(/^(-?\\d+(?:\\.\\d+)?)\\s*([+*/-])\\s*(-?\\d+(?:\\.\\d+)?)$/);
+    if (arithmetic) {
+      const left = Number(arithmetic[1]);
+      const right = Number(arithmetic[3]);
+      const result = arithmetic[2] === "+" ? left + right
+        : arithmetic[2] === "-" ? left - right
+        : arithmetic[2] === "*" ? left * right
+        : right === 0 ? null : left / right;
+      setOutput(result === null ? "Division by zero is not allowed." : String(result));
       return;
     }
-    const quoted = expression.match(/^(['"])(.*)\1$/s);
-    setOutput(quoted ? quoted[2] : "Preview supports numeric expressions and quoted text inside print().");
+    const quoted = expression.match(/^(['"])(.*)\\1$/s);
+    setOutput(quoted ? quoted[2] : "Preview supports simple two-number arithmetic and quoted text inside print().");
   }
 
   function renderLearn() {
