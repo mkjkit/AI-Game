@@ -46,7 +46,7 @@ function displayContent(value: unknown) {
   return JSON.stringify(value, null, 2);
 }
 
-export default function PythonLearningWorkspace({ embedded = false }: { embedded?: boolean }) {
+export default function PythonLearningWorkspace({ embedded = false, selectedChapterId = null }: { embedded?: boolean; selectedChapterId?: number | null }) {
   const router = useRouter();
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
   const [course, setCourse] = useState<Course | null>(null);
@@ -70,8 +70,9 @@ export default function PythonLearningWorkspace({ embedded = false }: { embedded
       .then(({ data }) => {
         if (!active) return;
         setDashboard(data);
-        const python = data.areas.flatMap((area) => area.courses).find((item) => item.title.toLowerCase() === "python")
-          || data.areas.flatMap((area) => area.courses).find((item) => item.title.toLowerCase().includes("python"));
+        const python = data.areas.flatMap((area) => area.courses)
+          .filter((item) => item.title.toLowerCase().includes("python"))
+          .sort((left, right) => right.chapters.length - left.chapters.length)[0];
         setCourse(python ?? null);
         const firstChapter = python?.chapters[0];
         const firstTopic = firstChapter?.topics[0];
@@ -82,6 +83,15 @@ export default function PythonLearningWorkspace({ embedded = false }: { embedded
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (!selectedChapterId || !course?.chapters.some((item) => item.id === selectedChapterId)) return;
+    const nextChapter = course.chapters.find((item) => item.id === selectedChapterId);
+    setChapterId(selectedChapterId);
+    setTopicId(nextChapter?.topics[0]?.id ?? null);
+    setSection("learn");
+    setRevealedCards([]);
+  }, [selectedChapterId, course]);
 
   const chapter = useMemo(() => course?.chapters.find((item) => item.id === chapterId) ?? null, [course, chapterId]);
   const topic = useMemo(() => chapter?.topics.find((item) => item.id === topicId) ?? null, [chapter, topicId]);
@@ -185,9 +195,7 @@ export default function PythonLearningWorkspace({ embedded = false }: { embedded
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{course?.title || "Python Basics"}</h1>
         <p className="mt-2 text-base text-slate-600">{course?.description || "Learn Python step by step, chapter by chapter."}</p>
       </div>
-      <div className="mb-6 flex flex-wrap gap-2">
-        {course?.chapters.map((item) => <button key={item.id} onClick={() => { setChapterId(item.id); setTopicId(item.topics[0]?.id ?? null); setSection("learn"); setRevealedCards([]); }} className={`rounded-lg border px-4 py-2 text-sm font-semibold ${chapterId === item.id ? "border-blue-200 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}>Chapter {item.chapter_number}: {item.title}</button>)}
-      </div>
+
       {chapter && <div className="mb-5 flex flex-wrap gap-2">
         {chapter.topics.map((item) => <button key={item.id} onClick={() => chooseTopic(chapter.id, item.id)} className={`rounded-full px-3 py-1.5 text-sm ${topicId === item.id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>{item.title}</button>)}
       </div>}
