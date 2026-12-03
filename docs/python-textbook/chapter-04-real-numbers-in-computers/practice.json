@@ -1,0 +1,274 @@
+{
+  "chapter": 4,
+  "title": "Real Numbers in Computers",
+  "source": "Python Programming for School Students, Chapter Four, Sections 4.1–4.2",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Show Answer",
+    "hide_after_reveal": false,
+    "show_explanation_with_answer": true,
+    "per_question_reveal": true
+  },
+  "questions": [
+    {
+      "id": "ch4-q01",
+      "type": "conceptual",
+      "topic": "Real numbers",
+      "difficulty": "easy",
+      "question": "Give three examples of quantities that may be represented using real numbers.",
+      "answer": "Examples include vehicle speed, distance travelled and weight.",
+      "explanation": "The chapter introduces real numbers through quantities that vary continuously.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q02",
+      "type": "conceptual",
+      "topic": "Rational and irrational numbers",
+      "difficulty": "easy",
+      "question": "What is the difference between a rational and an irrational number?",
+      "answer": "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
+      "explanation": "The chapter gives √2, π and e as examples of irrational numbers.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q03",
+      "type": "short_answer",
+      "topic": "Decimal place value",
+      "difficulty": "easy",
+      "question": "Expand 32.54 as a sum of powers of 10.",
+      "answer": "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
+      "explanation": "Digits to the right of the decimal point have weights 10⁻¹, 10⁻² and so on.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q04",
+      "type": "numeric",
+      "topic": "Binary fractions",
+      "difficulty": "medium",
+      "question": "Convert (11.101)₂ to decimal.",
+      "answer": "3.625",
+      "explanation": "2¹ + 2⁰ + 2⁻¹ + 2⁻³ = 2 + 1 + 0.5 + 0.125 = 3.625.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q05",
+      "type": "numeric",
+      "topic": "Binary fractions",
+      "difficulty": "easy",
+      "question": "Convert (1.1)₂ to decimal.",
+      "answer": "1.5",
+      "explanation": "1 × 2⁰ + 1 × 2⁻¹ = 1 + 0.5 = 1.5.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q06",
+      "type": "numeric",
+      "topic": "Decimal to binary fraction",
+      "difficulty": "medium",
+      "question": "Convert (0.375)₁₀ to binary.",
+      "answer": "(0.011)₂",
+      "explanation": "Repeatedly multiply the fractional part by 2 and collect each whole-number digit: 0.375×2=0.75 (0), 0.75×2=1.5 (1), 0.5×2=1 (1).",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q07",
+      "type": "conceptual",
+      "topic": "Recurring binary fractions",
+      "difficulty": "medium",
+      "question": "Why does the decimal number 0.8 have a recurring binary representation?",
+      "answer": "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
+      "explanation": "Repeated multiplication by 2 returns to the fractional part 0.8, so the conversion does not terminate.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q08",
+      "type": "conceptual",
+      "topic": "Finite precision",
+      "difficulty": "medium",
+      "question": "Why can a computer not represent every real number exactly?",
+      "answer": "A computer uses a finite number of bits, so it cannot store infinitely many digits required by some real numbers.",
+      "explanation": "The chapter names 1/3, 0.8 and √2 as examples that cannot be represented exactly in a finite binary floating-point format.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q09",
+      "type": "numeric",
+      "topic": "Hexadecimal fractions",
+      "difficulty": "medium",
+      "question": "Convert (0.C)₁₆ to decimal.",
+      "answer": "0.75",
+      "explanation": "C represents 12, so 12 × 16⁻¹ = 12/16 = 0.75.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q10",
+      "type": "numeric",
+      "topic": "Hexadecimal fractions",
+      "difficulty": "medium",
+      "question": "Convert (1.A)₁₆ to decimal.",
+      "answer": "1.625",
+      "explanation": "A represents 10, so 1 + 10/16 = 1.625.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q11",
+      "type": "conceptual",
+      "topic": "Floating-point representation",
+      "difficulty": "medium",
+      "question": "What does it mean to say that the binary point floats?",
+      "answer": "The binary point is positioned according to the exponent when a number is written in normalized floating-point form.",
+      "explanation": "The chapter illustrates this with (1111)₂ = 1.111 × 2³ and (0.011)₂ = 1.1 × 2⁻².",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q12",
+      "type": "conceptual",
+      "topic": "64-bit floating point",
+      "difficulty": "medium",
+      "question": "According to the chapter's 64-bit representation, how are the bits divided?",
+      "answer": "1 sign bit, 11 exponent bits and 52 fraction (mantissa) bits.",
+      "explanation": "The chapter's Figure 26 shows the 64-bit layout and gives an accuracy of about 16 decimal digits.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q13",
+      "type": "conceptual",
+      "topic": "Floating-point range",
+      "difficulty": "medium",
+      "question": "What approximate range of magnitudes does the chapter give for its 64-bit real-number representation?",
+      "answer": "Approximately 10⁻³⁰⁸ to 10³⁰⁸.",
+      "explanation": "The chapter states this range alongside an accuracy of about 16 decimal digits.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q14",
+      "type": "python_output",
+      "topic": "Python real arithmetic",
+      "difficulty": "easy",
+      "question": "What is the result of 1 + 2.5 in Python?",
+      "answer": "3.5",
+      "explanation": "When one operand is a real number (float), the result is a real number.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q15",
+      "type": "python_output",
+      "topic": "Python division",
+      "difficulty": "easy",
+      "question": "What does 2 / 3.5 evaluate to approximately?",
+      "answer": "0.5714285714285714",
+      "explanation": "The / operator performs real division in the chapter's examples.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q16",
+      "type": "python_output",
+      "topic": "Operator precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 2.5 + 3 / 2.",
+      "answer": "4.0",
+      "explanation": "Division has higher precedence: 3/2 = 1.5, then 2.5 + 1.5 = 4.0.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q17",
+      "type": "python_output",
+      "topic": "Operator precedence",
+      "difficulty": "medium",
+      "question": "Evaluate (2.5 + 3) / 2.",
+      "answer": "2.75",
+      "explanation": "Brackets are evaluated first: 5.5/2 = 2.75.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q18",
+      "type": "python_output",
+      "topic": "Operator precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 3 / 2 / 4.",
+      "answer": "0.375",
+      "explanation": "Division operators of the same precedence are evaluated from left to right: (3/2)/4 = 0.75/4 = 0.375.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q19",
+      "type": "python_output",
+      "topic": "Python constants",
+      "difficulty": "easy",
+      "question": "What are the approximate values of pi and e shown in the chapter?",
+      "answer": "pi ≈ 3.141592653589793 and e ≈ 2.718281828459045.",
+      "explanation": "The chapter shows these constants as available in the Python environment used in its examples.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q20",
+      "type": "python_output",
+      "topic": "Python mathematical functions",
+      "difficulty": "medium",
+      "question": "What is the result of sin(pi/2)?",
+      "answer": "1.0",
+      "explanation": "The chapter's example evaluates sin(pi/2) to 1.0.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q21",
+      "type": "python_output",
+      "topic": "Python mathematical functions",
+      "difficulty": "medium",
+      "question": "What does log10(100) return?",
+      "answer": "2.0",
+      "explanation": "log10 is the base-10 logarithm; 10² = 100.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q22",
+      "type": "python_output",
+      "topic": "int and round",
+      "difficulty": "easy",
+      "question": "What are the results of int(13.6) and round(13.6)?",
+      "answer": "int(13.6) gives 13; round(13.6) gives 14.",
+      "explanation": "int() truncates the fractional part, while round() rounds to the nearest integer.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q23",
+      "type": "conceptual",
+      "topic": "Truncation error",
+      "difficulty": "medium",
+      "question": "What is truncation error in the context of computer real numbers?",
+      "answer": "The error that occurs because a real number is stored with a limited number of digits and is truncated/approximated.",
+      "explanation": "The chapter demonstrates this with 1.1*3 producing 3.3000000000000003 rather than exactly 3.3.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q24",
+      "type": "python_output",
+      "topic": "Floating-point behaviour",
+      "difficulty": "medium",
+      "question": "Why can 1.1 * 3 produce 3.3000000000000003 in Python?",
+      "answer": "Because 1.1 does not have an exact finite binary representation, so the stored approximation causes a small rounding/truncation difference.",
+      "explanation": "The chapter contrasts this with 1.5*3, which is exactly 4.5 because 1.5 is exactly representable in binary.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q25",
+      "type": "python_output",
+      "topic": "Hexadecimal float representation",
+      "difficulty": "hard",
+      "question": "What does the p-2 suffix mean in a hexadecimal floating-point string such as 0x1.5555555555555p-2?",
+      "answer": "It indicates that the significand is multiplied by 2⁻².",
+      "explanation": "In the chapter's explanation, p+n at the end represents multiplication by 2ⁿ.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch4-q26",
+      "type": "conceptual",
+      "topic": "32-bit floating point",
+      "difficulty": "medium",
+      "question": "According to the chapter, what approximate decimal accuracy is associated with a 32-bit real-number representation?",
+      "answer": "About 8 decimal digits.",
+      "explanation": "The chapter gives the 32-bit maximum value as approximately 3.4028235 × 10³⁸ and states an accuracy of 8 digits.",
+      "answer_visible_by_default": false
+    }
+  ]
+}
