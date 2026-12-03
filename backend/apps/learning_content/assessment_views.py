@@ -23,6 +23,10 @@ class IsAuthenticatedReadAndSuperAdminWrite(BasePermission):
             return False
         if request.method in ("GET", "HEAD", "OPTIONS"):
             return True
+        # Checking a submitted answer is a learner action, not content editing.
+        # Keep all other write operations restricted to platform super admins.
+        if getattr(view, "action", None) == "check_answer" and request.method == "POST":
+            return getattr(user, "role", None) == "STUDENT" or user.is_superuser
         return user.is_superuser or getattr(user, "role", None) == "SUPER_ADMIN"
 
 
