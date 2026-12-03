@@ -1,9 +1,13 @@
 from django.contrib import admin
 
-from .models import Chapter, Course, LearningArea, LearningMaterial, Topic
+from .models import (
+    Chapter, CodeLabExercise, CodingChallenge, Course, Flashcard,
+    GameActivity, LearningArea, LearningMaterial, PracticeExercise,
+    Question, Quiz, QuizQuestion, Topic,
+)
 
-admin.site.register(LearningArea)
-admin.site.register(Course)
-admin.site.register(Chapter)
-admin.site.register(Topic)
-admin.site.register(LearningMaterial)
+admin.site.register([
+    LearningArea, Course, Chapter, Topic, LearningMaterial,
+    Question, Quiz, QuizQuestion, PracticeExercise, CodeLabExercise,
+    Flashcard, GameActivity, CodingChallenge,
+])
