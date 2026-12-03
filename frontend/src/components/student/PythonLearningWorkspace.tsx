@@ -107,13 +107,16 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
 
   const chapter = useMemo(() => course?.chapters.find((item) => item.id === chapterId) ?? null, [course, chapterId]);
   const topic = useMemo(() => chapter?.topics.find((item) => item.id === topicId) ?? null, [chapter, topicId]);
-  const textbookChapter6TopicId = useMemo(() => {
+  const textbookPracticeTopicId = useMemo(() => {
     const textbookCourse = dashboard?.areas.flatMap((area) => area.courses)
       .find((item) => item.title === "Python Programming for School Students");
-    return textbookCourse?.chapters.find((item) => item.chapter_number === 6)?.topics[0]?.id ?? null;
-  }, [dashboard]);
-  const practiceTopicId = section === "practice" && chapter?.chapter_number === 6
-    ? textbookChapter6TopicId ?? topicId
+    const chapterNumber = chapter?.chapter_number;
+    if (!chapterNumber) return null;
+    return textbookCourse?.chapters.find((item) => item.chapter_number === chapterNumber)?.topics[0]?.id ?? null;
+  }, [dashboard, chapter?.chapter_number]);
+  const usesTextbookQuestionBank = section === "practice" && [1, 6].includes(chapter?.chapter_number ?? 0);
+  const practiceTopicId = usesTextbookQuestionBank
+    ? textbookPracticeTopicId ?? topicId
     : topicId;
 
   useEffect(() => {
@@ -123,7 +126,7 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
     setActivityLoading(true);
     setFeedback("");
     const endpoint: Record<Exclude<SectionKey, "learn">, string> = {
-      practice: chapter?.chapter_number === 6 ? "questions" : "practice-exercises",
+      practice: usesTextbookQuestionBank ? "questions" : "practice-exercises",
       "code-lab": "code-lab-exercises",
       flashcards: "flashcards", games: "games", challenge: "challenges",
     };
@@ -137,7 +140,7 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
       .catch(() => { if (active) { setActivities([]); setFeedback("This section could not be loaded from the API yet."); } })
       .finally(() => { if (active) setActivityLoading(false); });
     return () => { active = false; };
-  }, [topicId, practiceTopicId, section, chapter]);
+  }, [topicId, practiceTopicId, section, chapter, usesTextbookQuestionBank]);
 
   function chooseTopic(nextChapterId: number, nextTopicId: number) {
     setChapterId(nextChapterId);
