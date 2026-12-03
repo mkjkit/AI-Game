@@ -107,17 +107,27 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
 
   const chapter = useMemo(() => course?.chapters.find((item) => item.id === chapterId) ?? null, [course, chapterId]);
   const topic = useMemo(() => chapter?.topics.find((item) => item.id === topicId) ?? null, [chapter, topicId]);
+  const textbookChapter6TopicId = useMemo(() => {
+    const textbookCourse = dashboard?.areas.flatMap((area) => area.courses)
+      .find((item) => item.title === "Python Programming for School Students");
+    return textbookCourse?.chapters.find((item) => item.chapter_number === 6)?.topics[0]?.id ?? null;
+  }, [dashboard]);
+  const practiceTopicId = section === "practice" && chapter?.chapter_number === 6
+    ? textbookChapter6TopicId ?? topicId
+    : topicId;
 
   useEffect(() => {
-    if (!topicId || section === "learn") { setActivities([]); return; }
+    const requestTopicId = section === "practice" ? practiceTopicId : topicId;
+    if (!requestTopicId || section === "learn") { setActivities([]); return; }
     let active = true;
     setActivityLoading(true);
     setFeedback("");
     const endpoint: Record<Exclude<SectionKey, "learn">, string> = {
-      practice: "questions", "code-lab": "code-lab-exercises",
+      practice: chapter?.chapter_number === 6 ? "questions" : "practice-exercises",
+      "code-lab": "code-lab-exercises",
       flashcards: "flashcards", games: "games", challenge: "challenges",
     };
-    api.get("/learning/" + endpoint[section] + "/", { params: { topic: topicId } })
+    api.get("/learning/" + endpoint[section] + "/", { params: { topic: requestTopicId } })
       .then(({ data }) => {
         if (active) {
           setActivities(asArray<Activity>(data));
@@ -127,7 +137,7 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
       .catch(() => { if (active) { setActivities([]); setFeedback("This section could not be loaded from the API yet."); } })
       .finally(() => { if (active) setActivityLoading(false); });
     return () => { active = false; };
-  }, [topicId, section]);
+  }, [topicId, practiceTopicId, section, chapter]);
 
   function chooseTopic(nextChapterId: number, nextTopicId: number) {
     setChapterId(nextChapterId);
