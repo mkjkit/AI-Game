@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.learning_content.models import (
-    Chapter, Course, Flashcard, LearningArea, LearningMaterial, Topic,
+    Chapter, Course, Flashcard, LearningArea, LearningMaterial, PracticeExercise, Topic,
 )
 
 
@@ -17,6 +17,56 @@ CURRICULUM = [
             ("Choose an editor and run a program", "An IDE or code editor helps you write and manage code. Examples include IDLE, Thonny and Visual Studio Code. For a first lesson, use an editor that clearly shows the code and its output.\n\nSave a file as hello.py. Open a terminal in the folder containing the file and run: python hello.py. On some systems the command is python3 hello.py. You can also use the editor's Run button. The output appears in a shell, terminal or output panel.", "explanation", ""),
             ("Comments and indentation", "A comment begins with #. Python ignores the comment when executing the program. Comments explain why code exists; use them to clarify a decision, not to repeat every line.\n\nIndentation means spaces at the beginning of a line. Python uses indentation to group statements into blocks. Use four spaces for each indentation level and be consistent. Unlike some languages, indentation is part of Python's syntax.", "syntax", "# This is a comment\nprint(\"Hello, Python!\")\n\nif True:\n    print(\"This line is indented inside the block\")"),
             ("Common mistakes and first checklist", "Check that the file is saved with a .py extension, that you are running the correct file, and that the terminal is in the correct folder. A missing colon after a block header or inconsistent indentation can cause an error.\n\nFirst-program checklist: write one instruction, save the file, run it, read the output, then change one thing and run it again. Errors are useful messages that help you locate what needs fixing.", "common_mistakes", ""),
+        ],
+        "practice": [
+            {
+                "title": "1. Run your first Python instruction",
+                "instructions": "Write a Python instruction that displays the message Hello, Python! exactly as shown. Use print() and put the message inside quotation marks.",
+                "starter_code": "# Write your print() instruction below\n",
+                "expected_output": "Hello, Python!",
+                "test_cases": [{"input": "", "expected_output": "Hello, Python!\\n"}],
+                "difficulty": "beginner",
+            },
+            {
+                "title": "2. Display two lines",
+                "instructions": "Display your name on the first line and your school name on the second line. Use one print() instruction for each line. You may replace the sample values.",
+                "starter_code": "print(\"Asha\")\nprint(\"Demo Public School\")",
+                "expected_output": "Asha\\nDemo Public School",
+                "test_cases": [{"input": "", "expected_output": "Asha\\nDemo Public School\\n"}],
+                "difficulty": "beginner",
+            },
+            {
+                "title": "3. Add a helpful comment",
+                "instructions": "The program should display Learning Python is fun. Add a comment on the first line explaining what the program does. A comment starts with # and does not appear in the output.",
+                "starter_code": "# Add your comment here\nprint(\"Learning Python is fun\")",
+                "expected_output": "Learning Python is fun",
+                "test_cases": [{"input": "", "expected_output": "Learning Python is fun\\n"}],
+                "difficulty": "beginner",
+            },
+            {
+                "title": "4. Fix the indentation",
+                "instructions": "This program has an indentation problem. Fix it so the print() instruction is inside the if block. Keep four spaces before print().",
+                "starter_code": "if True:\\nprint(\"Indentation fixed!\")",
+                "expected_output": "Indentation fixed!",
+                "test_cases": [{"input": "", "expected_output": "Indentation fixed!\\n"}],
+                "difficulty": "beginner",
+            },
+            {
+                "title": "5. Change the message",
+                "instructions": "Change the message in the print() instruction so the program displays your own positive Python learning message. Check that the output matches your message.",
+                "starter_code": "print(\"I can learn Python step by step!\")",
+                "expected_output": "I can learn Python step by step!",
+                "test_cases": [{"input": "", "expected_output": "I can learn Python step by step!\\n"}],
+                "difficulty": "beginner",
+            },
+            {
+                "title": "6. Write a tiny two-instruction program",
+                "instructions": "Write a comment that says # My first program. Then write a print() instruction that displays I wrote this program. Your output should contain only the message, not the comment.",
+                "starter_code": "# My first program\n# Write your print() instruction below",
+                "expected_output": "I wrote this program.",
+                "test_cases": [{"input": "", "expected_output": "I wrote this program.\\n"}],
+                "difficulty": "beginner",
+            },
         ],
         "cards": [
             ("What does the Python interpreter do?", "It reads Python instructions and executes them."),
@@ -373,6 +423,22 @@ class Command(BaseCommand):
                     },
                 )
 
+            for order, exercise in enumerate(chapter_data.get("practice", []), start=1):
+                PracticeExercise.objects.update_or_create(
+                    topic=topic,
+                    title=exercise["title"],
+                    defaults={
+                        "instructions": exercise["instructions"],
+                        "starter_code": exercise["starter_code"],
+                        "expected_output": exercise["expected_output"],
+                        "test_cases": exercise["test_cases"],
+                        "difficulty": exercise["difficulty"],
+                        "order": order,
+                        "published": True,
+                        "archived": False,
+                    },
+                )
+
             for order, (question, answer) in enumerate(chapter_data["cards"], start=1):
                 Flashcard.objects.update_or_create(
                     topic=topic,
@@ -383,5 +449,6 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"Python Basics curriculum ready: {len(CURRICULUM)} chapters, "
             f"{sum(len(c['learn']) for c in CURRICULUM)} lesson materials, "
-            f"{sum(len(c['cards']) for c in CURRICULUM)} flashcards."
+            f"{sum(len(c['cards']) for c in CURRICULUM)} flashcards, "
+            f"{sum(len(c.get('practice', [])) for c in CURRICULUM)} practice exercises."
         ))
