@@ -74,9 +74,11 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
       .then(({ data }) => {
         if (!active) return;
         setDashboard(data);
-        const python = data.areas.flatMap((area) => area.courses)
-          .filter((item) => item.title.toLowerCase().includes("python"))
-          .sort((left, right) => right.chapters.length - left.chapters.length)[0];
+        const pythonCourses = data.areas.flatMap((area) => area.courses)
+          .filter((item) => item.title.toLowerCase().includes("python"));
+        const python = pythonCourses.find((item) =>
+          item.title === "Python Programming for School Students"
+        ) ?? pythonCourses.sort((left, right) => right.chapters.length - left.chapters.length)[0];
         setCourse(python ?? null);
         const firstChapter = python?.chapters[0];
         const firstTopic = firstChapter?.topics[0];
