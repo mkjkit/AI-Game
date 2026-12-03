@@ -1,4 +1,6 @@
-from rest_framework import viewsets
+from rest_framework import status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.permissions import BasePermission, IsAuthenticated
 
 from .models import (
@@ -56,6 +58,40 @@ class QuestionViewSet(TopicActivityViewSet):
         "topic__chapter__course__learning_area",
     )
     serializer_class = QuestionSerializer
+
+    @action(detail=True, methods=["post"], url_path="check-answer")
+    def check_answer(self, request, pk=None):
+        """Check a learner's typed answer without exposing answer keys in GET responses."""
+        question = self.get_object()
+        submitted = request.data.get("answer", "")
+        if not isinstance(submitted, str) or not submitted.strip():
+            return Response(
+                {"detail": "Enter an answer before submitting."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        expected = question.correct_answer
+        if isinstance(expected, dict):
+            accepted = expected.get("accepted_answers", expected.get("answers"))
+            if accepted is None:
+                accepted = expected.get("value", expected.get("answer", ""))
+        else:
+            accepted = expected
+        if not isinstance(accepted, list):
+            accepted = [accepted]
+
+        def normalize(value):
+            return " ".join(str(value).strip().casefold().split())
+
+        correct = normalize(submitted) in {normalize(value) for value in accepted if value is not None}
+        explanation = question.explanation or "Review the concept and try the next question."
+        display_answer = accepted[0] if accepted else ""
+        return Response({
+            "is_correct": correct,
+            "correct_answer": display_answer,
+            "explanation": explanation,
+            "message": "Correct answer!" if correct else "Not quite. Review the explanation and compare it with the correct answer.",
+        })
 
 
 class QuizViewSet(TopicActivityViewSet):
