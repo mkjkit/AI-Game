@@ -1,0 +1,16 @@
+[
+{"question":"What is an algorithm?","answer":"A step-by-step process for solving a problem."},
+{"question":"Why must a computer receive clearly stated steps?","answer":"It carries out the logical instructions it is given; it does not independently invent the solution to an open-ended problem."},
+{"question":"What should you do before writing a program?","answer":"Understand the problem and design the logical steps or algorithm."},
+{"question":"How can you find the tallest student in a list?","answer":"Compare the first two, keep the taller one, and compare the current tallest with each remaining student."},
+{"question":"How can you find the largest number in a sequence?","answer":"Keep a current largest value and compare it with each next number."},
+{"question":"What is an index in the student-list example?","answer":"The position of an entry in the list, starting from 0."},
+{"question":"What is linear search?","answer":"Checking entries one after another until a match is found or the list ends."},
+{"question":"What is binary search?","answer":"A search method that repeatedly divides an ordered search range into two halves."},
+{"question":"Why must binary search use an ordered set?","answer":"The order lets us decide which half can be discarded after each answer."},
+{"question":"How many questions can linear search need in the worst case for numbers 1 to 8?","answer":"Seven questions."},
+{"question":"What is a prime number?","answer":"A number greater than 1 whose only positive factors are 1 and itself."},
+{"question":"What divisor range is enough for a simple primality test?","answer":"Test integers from 2 up to the square root of n."},
+{"question":"Why is it enough to test factors up to the square root of n?","answer":"If n is composite, at least one factor must be less than or equal to its square root."},
+{"question":"What is parallel processing in the tallest-student discussion?","answer":"Comparing groups or clusters at the same time, then comparing the group results."}
+]
