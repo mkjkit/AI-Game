@@ -20,17 +20,49 @@ class Command(BaseCommand):
             )
 
         payload = json.loads(source.read_text(encoding="utf-8"))
-        course = Course.objects.filter(title="Python Basics", published=True, archived=False).first()
-        if not course:
-            raise CommandError("Python Basics course not found. Run seed_python_basics first.")
-
-        chapter = Chapter.objects.filter(course=course, chapter_number=6, published=True, archived=False).first()
-        if not chapter:
-            raise CommandError("Published Chapter 6 not found in Python Basics.")
-
-        topic = Topic.objects.filter(chapter=chapter, published=True, archived=False).order_by("order", "id").first()
-        if not topic:
-            raise CommandError("Chapter 6 has no published topic. Run seed_python_basics first.")
+        area, _ = LearningArea.objects.update_or_create(
+            name="Python Programming",
+            defaults={
+                "icon": "🐍",
+                "description": "Textbook-aligned Python learning for school students.",
+                "order": 1,
+                "published": True,
+                "archived": False,
+            },
+        )
+        course, _ = Course.objects.update_or_create(
+            learning_area=area,
+            title="Python Programming for School Students",
+            defaults={
+                "description": "A chapter-wise course based on Python Programming for School Students by Dr. Mahendra Kumar Verma.",
+                "target_grade": "",
+                "difficulty": Course.Difficulty.BEGINNER,
+                "order": 2,
+                "published": True,
+                "archived": False,
+            },
+        )
+        chapter, _ = Chapter.objects.update_or_create(
+            course=course,
+            chapter_number=6,
+            defaults={
+                "title": "Strings, Lists, and Arrays in Python",
+                "description": "Learn strings, lists, slicing, tuples, dictionaries and NumPy arrays.",
+                "order": 6,
+                "published": True,
+                "archived": False,
+            },
+        )
+        topic, _ = Topic.objects.update_or_create(
+            chapter=chapter,
+            title="Strings, Lists, and Arrays in Python",
+            defaults={
+                "description": "Practice the concepts in Sections 6.1–6.3 of the textbook.",
+                "order": 1,
+                "published": True,
+                "archived": False,
+            },
+        )
 
         difficulty_map = {"easy": "beginner", "medium": "basic", "hard": "intermediate"}
         created = updated = 0
