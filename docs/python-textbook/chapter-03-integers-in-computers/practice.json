@@ -1,0 +1,278 @@
+{
+  "chapter": 3,
+  "title": "Integers in Computers",
+  "source": "Python Programming for School Students, Chapter Three, Sections 3.1–3.2",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Show Answer",
+    "hide_after_reveal": false,
+    "show_explanation_with_answer": true,
+    "per_question_reveal": true
+  },
+  "questions": [
+    {
+      "id": "ch3-q01",
+      "type": "multiple_choice",
+      "topic": "Number systems",
+      "difficulty": "easy",
+      "question": "Which number system uses ten symbols (0 to 9)?",
+      "options": [
+        "Binary",
+        "Decimal",
+        "Octal",
+        "Hexadecimal"
+      ],
+      "correct_option": 1,
+      "answer": "Decimal (base 10).",
+      "explanation": "The decimal system has ten digits, from 0 through 9.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q02",
+      "type": "short_answer",
+      "topic": "Place value",
+      "difficulty": "easy",
+      "question": "Expand (472)₁₀ as a sum of digits multiplied by powers of 10.",
+      "answer": "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
+      "explanation": "Each digit's value depends on its position, starting with 10⁰ at the right.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q03",
+      "type": "multiple_choice",
+      "topic": "Binary system",
+      "difficulty": "easy",
+      "question": "Which digits are allowed in a binary number?",
+      "options": [
+        "0 and 1",
+        "0 to 7",
+        "0 to 9",
+        "0 to F"
+      ],
+      "correct_option": 0,
+      "answer": "0 and 1.",
+      "explanation": "Binary is base 2 and uses only two digits, called bits.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q04",
+      "type": "numeric",
+      "topic": "Binary to decimal",
+      "difficulty": "easy",
+      "question": "Convert (1011)₂ to decimal.",
+      "answer": "11",
+      "explanation": "1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q05",
+      "type": "numeric",
+      "topic": "Binary to decimal",
+      "difficulty": "medium",
+      "question": "Convert (11001)₂ to decimal.",
+      "answer": "25",
+      "explanation": "1×16 + 1×8 + 0×4 + 0×2 + 1×1 = 25.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q06",
+      "type": "numeric",
+      "topic": "Decimal to binary",
+      "difficulty": "medium",
+      "question": "Convert (19)₁₀ to binary.",
+      "answer": "(10011)₂",
+      "explanation": "19 = 16 + 2 + 1 = 2⁴ + 2¹ + 2⁰, so the binary digits are 10011.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q07",
+      "type": "numeric",
+      "topic": "Decimal to binary",
+      "difficulty": "medium",
+      "question": "Convert (45)₁₀ to binary.",
+      "answer": "(101101)₂",
+      "explanation": "45 = 32 + 8 + 4 + 1 = 2⁵ + 2³ + 2² + 2⁰.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q08",
+      "type": "conceptual",
+      "topic": "Bits and bytes",
+      "difficulty": "easy",
+      "question": "How many bits make one byte?",
+      "answer": "8 bits.",
+      "explanation": "A byte contains eight binary digits. With eight bits there are 2⁸ = 256 possible bit patterns.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q09",
+      "type": "numeric",
+      "topic": "Unsigned byte",
+      "difficulty": "medium",
+      "question": "What is the largest non-negative integer represented by an 8-bit byte when no bit is used for a sign?",
+      "answer": "255",
+      "explanation": "Eight bits provide 2⁸ = 256 patterns, representing 0 through 255.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q10",
+      "type": "conceptual",
+      "topic": "Number systems",
+      "difficulty": "easy",
+      "question": "Why do computers use binary representation?",
+      "answer": "Because electronic hardware can reliably represent two states, such as ON/OFF or two distinguishable memory states.",
+      "explanation": "The book illustrates bits using two states (spin-up/spin-down and ON/OFF).",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q11",
+      "type": "numeric",
+      "topic": "Octal",
+      "difficulty": "medium",
+      "question": "Convert (251)₁₀ to octal.",
+      "answer": "(373)₈",
+      "explanation": "251 = 3×64 + 7×8 + 3, so its octal representation is 373.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q12",
+      "type": "numeric",
+      "topic": "Hexadecimal",
+      "difficulty": "medium",
+      "question": "Convert (251)₁₀ to hexadecimal.",
+      "answer": "(FB)₁₆",
+      "explanation": "F represents 15 and B represents 11; 15×16 + 11 = 251.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q13",
+      "type": "conceptual",
+      "topic": "Hexadecimal digits",
+      "difficulty": "easy",
+      "question": "In hexadecimal, what decimal values do A and F represent?",
+      "answer": "A = 10 and F = 15.",
+      "explanation": "Hexadecimal uses 0–9 followed by A, B, C, D, E and F for values 10–15.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q14",
+      "type": "numeric",
+      "topic": "Octal to decimal",
+      "difficulty": "medium",
+      "question": "Convert (17)₈ to decimal.",
+      "answer": "15",
+      "explanation": "1×8¹ + 7×8⁰ = 8 + 7 = 15.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q15",
+      "type": "numeric",
+      "topic": "Hexadecimal to decimal",
+      "difficulty": "medium",
+      "question": "Convert (1F)₁₆ to decimal.",
+      "answer": "31",
+      "explanation": "1×16 + 15 = 31.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q16",
+      "type": "python_output",
+      "topic": "Python base conversion",
+      "difficulty": "easy",
+      "question": "What does bin(100) return in Python?",
+      "answer": "'0b1100100'",
+      "explanation": "The prefix 0b indicates a binary representation. The digits 1100100 represent decimal 100.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q17",
+      "type": "python_output",
+      "topic": "Python base conversion",
+      "difficulty": "easy",
+      "question": "What does int('1110', 2) return?",
+      "answer": "14",
+      "explanation": "The second argument tells int() to interpret the string in base 2. Binary 1110 equals 8 + 4 + 2 = 14.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q18",
+      "type": "python_output",
+      "topic": "Python integer operations",
+      "difficulty": "medium",
+      "question": "Predict the results of 9 // 2 and 9 % 2.",
+      "answer": "4 and 1, respectively.",
+      "explanation": "// gives the integer-division quotient; % gives the remainder.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q19",
+      "type": "python_output",
+      "topic": "Python operator precedence",
+      "difficulty": "medium",
+      "question": "Evaluate 2 + 3 // 2.",
+      "answer": "3",
+      "explanation": "Integer division is evaluated before addition: 3 // 2 = 1, then 2 + 1 = 3.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q20",
+      "type": "python_output",
+      "topic": "Python operator precedence",
+      "difficulty": "medium",
+      "question": "Evaluate (2 + 3) // 2.",
+      "answer": "2",
+      "explanation": "Parentheses force addition first: 2 + 3 = 5, then 5 // 2 = 2.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q21",
+      "type": "python_output",
+      "topic": "Python operator precedence",
+      "difficulty": "hard",
+      "question": "Evaluate 16 // 4 // 2.",
+      "answer": "2",
+      "explanation": "Operators with the same precedence are evaluated left to right: 16 // 4 = 4, then 4 // 2 = 2.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q22",
+      "type": "python_output",
+      "topic": "Python integer operations",
+      "difficulty": "medium",
+      "question": "Evaluate 9 * 2 ** 3.",
+      "answer": "72",
+      "explanation": "Exponentiation has higher precedence: 2 ** 3 = 8, then 9 * 8 = 72.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q23",
+      "type": "conceptual",
+      "topic": "Integer representation",
+      "difficulty": "medium",
+      "question": "According to the chapter's 32-bit signed-integer example, what is the representable range?",
+      "answer": "−2³¹ to 2³¹ − 1, i.e. −2,147,483,648 to 2,147,483,647.",
+      "explanation": "One of the 32 bits is used for the sign in the simplified representation discussed in the book.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q24",
+      "type": "conceptual",
+      "topic": "Python integers",
+      "difficulty": "medium",
+      "question": "Does Python restrict every integer to a fixed 32-bit or 64-bit size?",
+      "answer": "No. Python integers can grow beyond 32 or 64 bits, subject to available memory.",
+      "explanation": "The chapter contrasts fixed-size integer representations used in many systems with Python's arbitrary-precision integers.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch3-q25",
+      "type": "numeric",
+      "topic": "Memory units",
+      "difficulty": "medium",
+      "question": "How many bytes are in 1 KiB using the binary convention described in the chapter?",
+      "answer": "2¹⁰ = 1,024 bytes.",
+      "explanation": "The chapter uses 2¹⁰ = 1024, approximately 10³, for the kilobyte calculation.",
+      "answer_visible_by_default": false
+    }
+  ]
+}
