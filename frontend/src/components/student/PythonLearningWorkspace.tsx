@@ -130,7 +130,7 @@ export default function PythonLearningWorkspace() {
       setOutput(result === null ? "Division by zero is not allowed." : String(result));
       return;
     }
-    const quoted = expression.match(/^(['"])(.*)\\1$/s);
+    const quoted = expression.match(/^(['"])([\\s\\S]*)\\1$/);
     setOutput(quoted ? quoted[2] : "Preview supports simple two-number arithmetic and quoted text inside print().");
   }
 
