@@ -5,7 +5,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from apps.learning_content.models import Chapter, Course, Question, Topic
+from apps.learning_content.models import Chapter, Course, LearningArea, Question, Topic
 
 
 class Command(BaseCommand):
