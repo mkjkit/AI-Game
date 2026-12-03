@@ -1,0 +1,314 @@
+{
+  "chapter": 6,
+  "title": "Strings, Lists, and Arrays in Python",
+  "source": "Python Programming for School Students, Chapter Six, Sections 6.1–6.3",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Show Answer",
+    "hide_after_reveal": false,
+    "show_explanation_with_answer": true,
+    "per_question_reveal": true
+  },
+  "questions": [
+    {
+      "id": "ch6-q01",
+      "topic": "Characters and strings",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How can a character be written in Python?",
+      "answer": "A character can be enclosed in single quotes or double quotes.",
+      "explanation": "Python uses either quote style for a one-character string.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q02",
+      "topic": "Characters and strings",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is a string?",
+      "answer": "A string is a sequence (set) of characters.",
+      "explanation": "The chapter explains that a set of characters forms a string; spaces are characters too.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q03",
+      "topic": "String concatenation",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "What is the result of 'SS' + 'T'?",
+      "answer": "'SST'",
+      "explanation": "The + operator concatenates two strings.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q04",
+      "topic": "String replication",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "What is the result of 5 * 'S'?",
+      "answer": "'SSSSS'",
+      "explanation": "Multiplying a string by an integer creates that many copies.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q05",
+      "topic": "String type error",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Why does 3 + '9' produce an error in Python?",
+      "answer": "Because an integer cannot be added directly to a string.",
+      "explanation": "Convert one value to the appropriate type before combining them.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q06",
+      "topic": "input()",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "If the user types 10, what type of value does input() return?",
+      "answer": "The string '10'.",
+      "explanation": "The input() function returns a string, even when the entered characters look like a number.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q07",
+      "topic": "Type conversion",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "What value and type result from int(input(...)) when the user enters 10?",
+      "answer": "The integer 10.",
+      "explanation": "int() converts the returned string '10' into an integer.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q08",
+      "topic": "Type conversion",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "What does float('9.7') return?",
+      "answer": "9.7 as a float.",
+      "explanation": "float() converts a numeric string to a real-number value.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q09",
+      "topic": "Type conversion",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "What does str(345) return?",
+      "answer": "'345'",
+      "explanation": "str() converts the integer to a string.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q10",
+      "topic": "print()",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "What does this display? x=5; y=10.0; z='hello'; print('x = ', x, '; ', 'y = ', y, '; ', 'z = ', z)",
+      "answer": "x = 5 ; y = 10.0 ; z = hello",
+      "explanation": "print() can display strings, numbers and combinations of them.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q11",
+      "topic": "List basics",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is a Python list?",
+      "answer": "A collection of objects; its elements may have different data types.",
+      "explanation": "The chapter's example [10, 20, 'hi'] contains integers and a string.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q12",
+      "topic": "List indexing",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "For y = [10, 20, 'hi'], what is y[0], y[1], and y[2]?",
+      "answer": "10, 20, 'hi'",
+      "explanation": "List indexing starts at 0, so the first element has index 0.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q13",
+      "topic": "Negative indexing",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "For y = [10, 20, 'hi'], what is y[-1]?",
+      "answer": "'hi'",
+      "explanation": "Index -1 refers to the last element.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q14",
+      "topic": "List methods",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "Starting with a = [1, 3, 5], what is a after a.append(9)?",
+      "answer": "[1, 3, 5, 9]",
+      "explanation": "append() adds the supplied element at the end of the list.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q15",
+      "topic": "List methods",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "Starting with a = [1, 3, 5, 9], what does a.pop() return, and what remains in a?",
+      "answer": "It returns 9; a becomes [1, 3, 5].",
+      "explanation": "pop() without an index removes and returns the last element.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q16",
+      "topic": "List methods",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "Starting with a = [1, 3, 5], what is a after a.insert(1, 2)?",
+      "answer": "[1, 2, 3, 5]",
+      "explanation": "insert(ind, x) inserts x at the specified index.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q17",
+      "topic": "List methods",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "What is the difference between remove(x) and pop(i)?",
+      "answer": "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
+      "explanation": "The chapter lists these as distinct list operations.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q18",
+      "topic": "List and string mutability",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "Can an element of a Python string be changed using assignment such as s[0] = 'A'?",
+      "answer": "No. A string cannot be changed by assigning to one of its indexed positions.",
+      "explanation": "The chapter contrasts immutable strings with changeable lists.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q19",
+      "topic": "Slicing",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "For a = [100, 15, 9, 5, 4, 3, 1], what is a[1:5]?",
+      "answer": "[15, 9, 5, 4]",
+      "explanation": "The start index is included and the end index is excluded.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q20",
+      "topic": "Slicing",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "For x = [100, 15, 9, 5, 4, 3, 1], what is x[::-1]?",
+      "answer": "[1, 3, 4, 5, 9, 15, 100]",
+      "explanation": "A step of -1 traverses the list in reverse order.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q21",
+      "topic": "range()",
+      "difficulty": "easy",
+      "type": "python_output",
+      "question": "What integer sequence is generated by range(1, 10, 2)?",
+      "answer": "1, 3, 5, 7, 9",
+      "explanation": "range() generates values from start up to, but excluding, end in the given step.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q22",
+      "topic": "Tuples",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "How does a tuple differ from a list in the chapter?",
+      "answer": "A tuple's elements cannot be changed; its elements are enclosed in parentheses.",
+      "explanation": "Lists use square brackets and are changeable; tuples use parentheses and are immutable.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q23",
+      "topic": "Dictionaries",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is a key-value pair in a Python dictionary?",
+      "answer": "A dictionary item associates a key with a value, written as key:value.",
+      "explanation": "A dictionary is accessed by keys rather than list-style numeric indices.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q24",
+      "topic": "Dictionaries",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "Given myclass = {'Rahul': 101, 'Arjun': 102}, what is myclass['Rahul']?",
+      "answer": "101",
+      "explanation": "The key 'Rahul' maps to the value 101.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q25",
+      "topic": "Dictionaries",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "Given d = {'a': 1}, what does d['b'] = 2 do?",
+      "answer": "Adds the key-value pair 'b': 2 to the dictionary.",
+      "explanation": "Assigning to a new key adds an entry.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q26",
+      "topic": "NumPy arrays",
+      "difficulty": "easy",
+      "type": "conceptual",
+      "question": "What is one key difference between a Python list and a NumPy array described in the chapter?",
+      "answer": "A NumPy array stores elements of the same data type, while a list can contain different data types.",
+      "explanation": "The chapter also notes that NumPy array elements are stored in consecutive memory locations.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q27",
+      "topic": "NumPy arrays",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "For y = array([5, 9]), what does y * 2 produce?",
+      "answer": "array([10, 18])",
+      "explanation": "NumPy performs the multiplication on each array element.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q28",
+      "topic": "NumPy arrays",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "For y = array([5, 9]), what does y + 3 produce?",
+      "answer": "array([8, 12])",
+      "explanation": "Adding a scalar to an array adds it to each element.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q29",
+      "topic": "linspace() and arange()",
+      "difficulty": "medium",
+      "type": "conceptual",
+      "question": "What is the difference between linspace(start, stop, n) and arange(start, stop, step)?",
+      "answer": "linspace() returns n uniformly spaced real numbers from start to stop; arange() generates values by step and excludes stop.",
+      "explanation": "The chapter contrasts a fixed number of points with a step-based sequence.",
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch6-q30",
+      "topic": "2D arrays",
+      "difficulty": "medium",
+      "type": "python_output",
+      "question": "For x = array([[4,5,6],[7,8,9]]), what is x[1,2]?",
+      "answer": "9",
+      "explanation": "The first index selects row 1 and the second selects column 2; both indices start at 0.",
+      "answer_visible_by_default": false
+    }
+  ]
+}
