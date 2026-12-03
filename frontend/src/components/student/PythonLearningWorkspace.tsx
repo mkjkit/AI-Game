@@ -46,7 +46,7 @@ function displayContent(value: unknown) {
   return JSON.stringify(value, null, 2);
 }
 
-export default function PythonLearningWorkspace() {
+export default function PythonLearningWorkspace({ embedded = false }: { embedded?: boolean }) {
   const router = useRouter();
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
   const [course, setCourse] = useState<Course | null>(null);
@@ -177,6 +177,26 @@ export default function PythonLearningWorkspace() {
 
   if (loading) return <div className="flex min-h-screen items-center justify-center gap-3 text-sm text-slate-500"><LoaderCircle className="animate-spin" />Loading Python course…</div>;
   if (error) return <main className="mx-auto max-w-xl p-8"><div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{error}</div><button onClick={() => router.push("/student/dashboard")} className="mt-4 text-sm font-semibold text-blue-700">Back to dashboard</button></main>;
+
+  if (embedded) {
+    return <main className="mx-auto max-w-6xl p-4 sm:p-7">
+      <div className="mb-6">
+        <p className="text-sm font-medium text-blue-700">{course?.difficulty || "Beginner"} · Grade {dashboard?.grade ?? ""}</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{course?.title || "Python Basics"}</h1>
+        <p className="mt-2 text-base text-slate-600">{course?.description || "Learn Python step by step, chapter by chapter."}</p>
+      </div>
+      <div className="mb-6 flex flex-wrap gap-2">
+        {course?.chapters.map((item) => <button key={item.id} onClick={() => { setChapterId(item.id); setTopicId(item.topics[0]?.id ?? null); setSection("learn"); setRevealedCards([]); }} className={`rounded-lg border px-4 py-2 text-sm font-semibold ${chapterId === item.id ? "border-blue-200 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}>Chapter {item.chapter_number}: {item.title}</button>)}
+      </div>
+      {chapter && <div className="mb-5 flex flex-wrap gap-2">
+        {chapter.topics.map((item) => <button key={item.id} onClick={() => chooseTopic(chapter.id, item.id)} className={`rounded-full px-3 py-1.5 text-sm ${topicId === item.id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>{item.title}</button>)}
+      </div>}
+      <div className="mb-6 grid grid-cols-3 gap-2 sm:grid-cols-6">{sections.map(({ key, label, icon: Icon }) => <button key={key} onClick={() => { setSection(key); setFeedback(""); }} className={`flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-xs font-semibold ${section === key ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm" : "border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:bg-blue-50/50"}`}><Icon size={19} />{label}</button>)}</div>
+      <div className="mb-4"><h2 className="text-lg font-semibold text-slate-900">{sections.find((item) => item.key === section)?.label}</h2><p className="mt-1 text-sm text-slate-500">{topic?.title} · {sections.find((item) => item.key === section)?.helper}</p></div>
+      {section === "learn" ? renderLearn() : renderActivities()}
+      {feedback && <p role="status" className="mt-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-800">{feedback}</p>}
+    </main>;
+  }
 
   return <div className="min-h-screen bg-slate-50 lg:flex">
     <div className="hidden lg:block">{sidebar}</div>
