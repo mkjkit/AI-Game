@@ -81,6 +81,10 @@ class QuizQuestionViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(
                 quiz__published=True, quiz__archived=False,
                 quiz__topic__published=True, quiz__topic__archived=False,
+                quiz__topic__chapter__published=True, quiz__topic__chapter__archived=False,
+                quiz__topic__chapter__course__published=True, quiz__topic__chapter__course__archived=False,
+                quiz__topic__chapter__course__learning_area__published=True,
+                quiz__topic__chapter__course__learning_area__archived=False,
                 question__published=True, question__archived=False,
             )
         quiz_id = self.request.query_params.get("quiz")
@@ -88,12 +92,19 @@ class QuizQuestionViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(quiz_id=quiz_id)
         return queryset
 
-    def perform_create(self, serializer):
-        quiz = serializer.validated_data["quiz"]
-        question = serializer.validated_data["question"]
-        if quiz.topic_id != question.topic_id:
+    def _validate_topic_match(self, serializer):
+        quiz = serializer.validated_data.get("quiz", serializer.instance.quiz if serializer.instance else None)
+        question = serializer.validated_data.get("question", serializer.instance.question if serializer.instance else None)
+        if quiz and question and quiz.topic_id != question.topic_id:
             from rest_framework.exceptions import ValidationError
             raise ValidationError({"question": "Question and quiz must belong to the same topic."})
+
+    def perform_create(self, serializer):
+        self._validate_topic_match(serializer)
+        serializer.save()
+
+    def perform_update(self, serializer):
+        self._validate_topic_match(serializer)
         serializer.save()
 
 
