@@ -76,9 +76,15 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
         setDashboard(data);
         const pythonCourses = data.areas.flatMap((area) => area.courses)
           .filter((item) => item.title.toLowerCase().includes("python"));
-        const python = pythonCourses.find((item) =>
-          item.title === "Python Programming for School Students"
-        ) ?? pythonCourses.sort((left, right) => right.chapters.length - left.chapters.length)[0];
+        // Keep the dashboard's selected chapter/course. The textbook practice
+        // course is separate and must not replace the populated Learn/Flashcards
+        // course when it contains only the new Chapter 6 practice topic.
+        const selectedCourse = selectedChapterId
+          ? pythonCourses.find((item) => item.chapters.some((chapter) => chapter.id === selectedChapterId))
+          : undefined;
+        const python = selectedCourse ?? [...pythonCourses].sort(
+          (left, right) => right.chapters.length - left.chapters.length
+        )[0];
         setCourse(python ?? null);
         const firstChapter = python?.chapters[0];
         const firstTopic = firstChapter?.topics[0];
