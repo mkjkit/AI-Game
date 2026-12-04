@@ -321,7 +321,7 @@ const chapterPacks: Record<number, ChapterPack> = {
     ],
     challenge:"A sequence begins 2, 5, 10, 17, 26. Find the next two terms and explain the pattern.",
     challengeAnswer:"The differences are +3, +5, +7, +9; continue with +11 and +13. The next terms are 37 and 50."
-  }
+  },
 
   6: {
     title:"Decomposition and Abstraction",module:"Problem Solving Skills",
