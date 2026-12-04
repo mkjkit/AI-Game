@@ -153,7 +153,16 @@ class Command(BaseCommand):
                     "problem_statement": f"Create a small webpage about the topic '{title}'. Include a meaningful page title, a main heading, at least two paragraphs, and one suitable semantic HTML element. Keep the document structure valid.",
                     "input_description": "No input is required. Build the page using HTML elements.",
                     "output_description": "A valid HTML webpage that can be opened in a browser.",
-                    "starter_code": "<!DOCTYPE html>\\n<html lang=\\"en\\">\\n<head>\\n  <meta charset=\\"UTF-8\\">\\n  <title>My Webpage</title>\\n</head>\\n<body>\\n  <!-- Write your HTML here -->\\n</body>\\n</html>",
+                    "starter_code": """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Webpage</title>
+</head>
+<body>
+  <!-- Write your HTML here -->
+</body>
+</html>""",
                     "hints": ["Start with the HTML5 document structure.", "Use semantic elements where they make sense.", "Check that elements are correctly nested."],
                     "test_cases": [],
                     "difficulty": "beginner",
