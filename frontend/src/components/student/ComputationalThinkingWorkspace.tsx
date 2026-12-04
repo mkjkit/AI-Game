@@ -3,11 +3,12 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { BookOpen, Brain, Gamepad2, Trophy, ClipboardCheck, CheckCircle2, Lightbulb, RotateCcw } from "lucide-react";
 
-type Tab = "learn" | "practice" | "games" | "challenges" | "assessment";
+type Tab = "learn" | "practice" | "flashcards" | "games" | "challenges" | "assessment";
 
 const tabs: { id: Tab; label: string; icon: typeof BookOpen }[] = [
   { id: "learn", label: "Learn", icon: BookOpen },
-  { id: "practice", label: "Practice & Flashcards", icon: Brain },
+  { id: "practice", label: "Practice", icon: Brain },
+  { id: "flashcards", label: "Flashcards", icon: BookOpen },
   { id: "games", label: "Games", icon: Gamepad2 },
   { id: "challenges", label: "Challenges", icon: Trophy },
   { id: "assessment", label: "Assessment", icon: ClipboardCheck },
@@ -46,7 +47,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><h3 className="text-lg font-semibold text-slate-900">{title}</h3><div className="mt-4">{children}</div></section>;
 }
 
-export default function ComputationalThinkingWorkspace() {
+export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: { selectedChapter?: number }) {
   const [tab, setTab] = useState<Tab>("learn");
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
@@ -63,7 +64,7 @@ export default function ComputationalThinkingWorkspace() {
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-100">Beginner level · Classes 6–7</p>
       <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Computational Thinking</h1>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-blue-100">Learn to think clearly, recognize patterns and solve problems step by step. Start with logic before moving to algorithms and programming.</p>
-      <div className="mt-5 flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-white/15 px-3 py-1.5">Module 1 · Logical Reasoning</span><span className="rounded-full bg-white/15 px-3 py-1.5">Chapter 1 of 48 · Draft</span></div>
+      <div className="mt-5 flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-white/15 px-3 py-1.5">Module 1 · Logical Reasoning</span><span className="rounded-full bg-white/15 px-3 py-1.5">Chapter {selectedChapter} of 48 · Draft</span></div>
     </div>
 
     <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -103,7 +104,7 @@ export default function ComputationalThinkingWorkspace() {
         <button type="button" onClick={() => setCardFlipped((value) => !value)} className="mt-3 flex min-h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50 p-6 text-center hover:bg-indigo-100"><span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">{cardFlipped ? "Answer" : "Question"}</span><span className="mt-3 text-lg font-semibold text-indigo-950">{cardFlipped ? flashcards[cardIndex].back : flashcards[cardIndex].front}</span><span className="mt-4 text-xs text-indigo-600">Click to {cardFlipped ? "see question" : "reveal answer"}</span></button>
         <div className="mt-3 flex items-center justify-between"><button type="button" onClick={() => {setCardIndex((cardIndex + flashcards.length - 1) % flashcards.length);setCardFlipped(false);}} className="rounded-lg border px-3 py-2 text-sm text-slate-600">Previous</button><button type="button" onClick={() => {setCardIndex((cardIndex + 1) % flashcards.length);setCardFlipped(false);}} className="rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">Next card</button></div>
       </Panel>
-      <Panel title="Practice questions">
+    </div>}\n\n    {tab === "practice" && <div className="space-y-4">\n      <Panel title="Practice Questions">
         <p className="text-sm text-slate-600">Choose one answer for each question, then check your result.</p>
         <div className="mt-4 space-y-5">{questions.map((question, index) => <div key={question.prompt}><p className="text-sm font-semibold text-slate-900">{index + 1}. {question.prompt}</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{question.options.map((option, optionIndex) => <button key={option} type="button" onClick={() => {setAnswers((current) => ({...current,[index]:optionIndex}));setChecked(false);}} className={`rounded-lg border px-3 py-2.5 text-left text-sm ${answers[index] === optionIndex ? "border-indigo-300 bg-indigo-50 text-indigo-900" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}>{String.fromCharCode(65 + optionIndex)}. {option}</button>)}</div>{checked && <p className={`mt-2 text-xs ${answers[index] === question.answer ? "text-emerald-700" : "text-rose-700"}`}>{answers[index] === question.answer ? "Correct. " : "Not quite. "}{question.explanation}</p>}</div>)}</div>
         <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={() => setChecked(true)} disabled={Object.keys(answers).length !== questions.length} className="rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Check answers</button><button type="button" onClick={resetPractice} className="inline-flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm text-slate-600"><RotateCcw size={14}/>Reset</button>{checked && <span className="text-sm font-semibold text-slate-800">Score: {score}/{questions.length}</span>}</div>
