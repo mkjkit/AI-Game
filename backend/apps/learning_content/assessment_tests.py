@@ -90,8 +90,8 @@ class LearningAssessmentApiTests(APITestCase):
 
 class GameAttemptApiTests(APITestCase):
     def setUp(self):
-        self.area = LearningArea.objects.create(name="Python games", published=True)
-        self.course = Course.objects.create(learning_area=self.area, title="Python course", published=True)
+        self.area = LearningArea.objects.create(name="Python Programming", published=True)
+        self.course = Course.objects.create(learning_area=self.area, title="Python Programming for School Students", published=True)
         self.chapter = Chapter.objects.create(course=self.course, title="Variables", published=True)
         self.topic = Topic.objects.create(chapter=self.chapter, title="Variables", published=True)
         User = get_user_model()
@@ -108,6 +108,13 @@ class GameAttemptApiTests(APITestCase):
             correct_answer={"value": "5"}, published=True,
         )
         GameQuestion.objects.create(game=self.game, question=self.question, sequence=1, points=10)
+
+    def test_student_can_filter_game_catalogue_by_chapter_number(self):
+        self.client.force_authenticate(self.student)
+        response = self.client.get(reverse("learning-game-list"), {"chapter_number": 1})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["game_key"], self.game.game_key)
 
     def test_student_game_detail_hides_answer_key(self):
         self.client.force_authenticate(self.student)
