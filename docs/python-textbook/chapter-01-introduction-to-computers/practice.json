@@ -20,8 +20,7 @@
         "It can be instructed to perform different tasks",
         "A digital device that stores and processes data",
         "The number of required pieces",
-        "The physical parts of a computer",
-        "Logical and arithmetic operations"
+        "The physical parts of a computer"
       ],
       "correct_option": 1,
       "answer_visible_by_default": false
@@ -35,13 +34,12 @@
       "explanation": "A programmable device can perform different tasks by changing the instructions or program given to it.",
       "type": "multiple_choice",
       "options": [
-        "It can be instructed to perform different tasks",
         "A digital device that stores and processes data",
         "The number of required pieces",
-        "The physical parts of a computer",
-        "Logical and arithmetic operations"
+        "It can be instructed to perform different tasks",
+        "The physical parts of a computer"
       ],
-      "correct_option": 0,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -56,8 +54,7 @@
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
         "The physical parts of a computer",
-        "The number of required pieces",
-        "Logical and arithmetic operations"
+        "The number of required pieces"
       ],
       "correct_option": 3,
       "answer_visible_by_default": false
@@ -71,13 +68,12 @@
       "explanation": "Hardware refers to the physical components of a computer, such as the CPU, memory, keyboard and screen.",
       "type": "multiple_choice",
       "options": [
+        "The physical parts of a computer",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The physical parts of a computer",
-        "The number of required pieces",
-        "Logical and arithmetic operations"
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -92,8 +88,7 @@
         "Screen",
         "Keyboard",
         "Central Processing Unit",
-        "Random Access Memory",
-        "Hard disk"
+        "Random Access Memory"
       ],
       "correct_option": 1,
       "answer_visible_by_default": false
@@ -107,13 +102,12 @@
       "explanation": "The screen, also called the display monitor, presents output from the computer.",
       "type": "multiple_choice",
       "options": [
-        "Screen",
         "Keyboard",
         "Central Processing Unit",
-        "Random Access Memory",
-        "Hard disk"
+        "Screen",
+        "Random Access Memory"
       ],
-      "correct_option": 0,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -128,8 +122,7 @@
         "Keyboard",
         "Screen",
         "Random Access Memory",
-        "Central Processing Unit",
-        "Hard disk"
+        "Central Processing Unit"
       ],
       "correct_option": 3,
       "answer_visible_by_default": false
@@ -143,13 +136,12 @@
       "explanation": "The processor performs logical and arithmetic operations on data.",
       "type": "multiple_choice",
       "options": [
+        "Logical and arithmetic operations",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "Logical and arithmetic operations",
-        "The number of required pieces",
-        "The physical parts of a computer"
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -164,8 +156,7 @@
         "Its data disappears when the computer is shut down",
         "Random Access Memory",
         "Keyboard",
-        "Screen",
-        "Central Processing Unit"
+        "Screen"
       ],
       "correct_option": 1,
       "answer_visible_by_default": false
@@ -179,13 +170,12 @@
       "explanation": "RAM is active while the computer is powered on. Its contents are temporary and disappear after shutdown.",
       "type": "multiple_choice",
       "options": [
-        "Its data disappears when the computer is shut down",
         "Random Access Memory",
         "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Its data disappears when the computer is shut down",
+        "It can be instructed to perform different tasks"
       ],
-      "correct_option": 0,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -200,8 +190,7 @@
         "Keyboard",
         "Screen",
         "Central Processing Unit",
-        "Hard disk",
-        "Random Access Memory"
+        "Hard disk"
       ],
       "correct_option": 3,
       "answer_visible_by_default": false
@@ -215,13 +204,12 @@
       "explanation": "Programs and data are transferred from permanent storage to RAM, from where they flow to the processor.",
       "type": "multiple_choice",
       "options": [
+        "RAM",
         "Keyboard",
         "Screen",
-        "RAM",
-        "Central Processing Unit",
-        "Random Access Memory"
+        "Central Processing Unit"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -236,8 +224,7 @@
         "Keyboard",
         "Motherboard",
         "Screen",
-        "Central Processing Unit",
-        "Random Access Memory"
+        "Central Processing Unit"
       ],
       "correct_option": 1,
       "answer_visible_by_default": false
@@ -251,13 +238,12 @@
       "explanation": "The devices are connected through thin wires called buses.",
       "type": "multiple_choice",
       "options": [
-        "Buses",
         "Keyboard",
         "Screen",
-        "Central Processing Unit",
-        "Random Access Memory"
+        "Buses",
+        "Central Processing Unit"
       ],
-      "correct_option": 0,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -272,8 +258,7 @@
         "Keyboard",
         "Screen",
         "Central Processing Unit",
-        "Embedded computer",
-        "Random Access Memory"
+        "Embedded computer"
       ],
       "correct_option": 3,
       "answer_visible_by_default": false
@@ -287,13 +272,12 @@
       "explanation": "The chapter distinguishes changeable programs and data (software) from physical computer parts (hardware).",
       "type": "multiple_choice",
       "options": [
+        "Programs and data that run on a computer",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "Programs and data that run on a computer",
-        "The number of required pieces",
-        "The physical parts of a computer"
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -308,8 +292,7 @@
         "Keyboard",
         "Operating system",
         "Screen",
-        "Central Processing Unit",
-        "Random Access Memory"
+        "Central Processing Unit"
       ],
       "correct_option": 1,
       "answer_visible_by_default": false
@@ -323,13 +306,12 @@
       "explanation": "Python is software: a programming language and interpreter used to write and execute programs.",
       "type": "multiple_choice",
       "options": [
-        "Software",
         "It is simple and easy to learn",
         "Keyboard",
-        "Screen",
-        "Central Processing Unit"
+        "Software",
+        "Screen"
       ],
-      "correct_option": 0,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -344,8 +326,7 @@
         "Software",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "It is simple and easy to learn",
-        "The number of required pieces"
+        "It is simple and easy to learn"
       ],
       "correct_option": 3,
       "answer_visible_by_default": false
@@ -359,13 +340,12 @@
       "explanation": "The Python interpreter lets a learner enter statements and see results immediately, supporting step-by-step experimentation.",
       "type": "multiple_choice",
       "options": [
+        "A language whose instructions can be executed interactively",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "A language whose instructions can be executed interactively",
-        "The number of required pieces",
-        "The physical parts of a computer"
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -380,8 +360,7 @@
         "Matplotlib",
         "NumPy",
         "Pandas",
-        "Turtle",
-        "Keyboard"
+        "Turtle"
       ],
       "correct_option": 1,
       "answer_visible_by_default": false
@@ -395,13 +374,12 @@
       "explanation": "Matplotlib is the library introduced in the chapter for creating plots.",
       "type": "multiple_choice",
       "options": [
-        "Matplotlib",
         "NumPy",
         "Pandas",
-        "Turtle",
-        "Keyboard"
+        "Matplotlib",
+        "Turtle"
       ],
-      "correct_option": 0,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -416,8 +394,7 @@
         "NumPy",
         "Matplotlib",
         "Turtle",
-        "Pandas",
-        "Keyboard"
+        "Pandas"
       ],
       "correct_option": 3,
       "answer_visible_by_default": false
@@ -431,13 +408,12 @@
       "explanation": "The Turtle module is used to create geometrical objects.",
       "type": "multiple_choice",
       "options": [
+        "Turtle",
         "NumPy",
         "Matplotlib",
-        "Turtle",
-        "Pandas",
-        "Keyboard"
+        "Pandas"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
