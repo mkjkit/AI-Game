@@ -5,7 +5,8 @@
     "answer_visible_by_default": false,
     "button_label": "Submit Answer",
     "per_question_reveal": true,
-    "show_explanation_with_answer": true
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
   },
   "questions": [
     {
@@ -18,9 +19,9 @@
       "type": "multiple_choice",
       "options": [
         "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "The physical parts of a computer"
+        "A device used only to display pictures",
+        "A machine that works without instructions",
+        "A device that only stores electricity"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -34,12 +35,12 @@
       "explanation": "A programmable device can perform different tasks by changing the instructions or program given to it.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "The physical parts of a computer"
+        "It has a keyboard and a screen",
+        "It must be connected to the internet",
+        "It can only perform one fixed task"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -51,12 +52,12 @@
       "explanation": "The machine receives a full-size pizza and the number of pieces required.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
         "The number of required pieces",
-        "The physical parts of a computer"
+        "The colour of the pizza",
+        "The temperature of the oven",
+        "The size of the pizza box"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -68,12 +69,12 @@
       "explanation": "Hardware refers to the physical components of a computer, such as the CPU, memory, keyboard and screen.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "The physical parts of a computer"
+        "The physical parts of a computer",
+        "The programs installed on a computer",
+        "The information stored in files",
+        "The instructions given to a processor"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -86,9 +87,9 @@
       "type": "multiple_choice",
       "options": [
         "Keyboard",
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Monitor",
+        "Speaker",
+        "Printer"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -102,12 +103,12 @@
       "explanation": "The screen, also called the display monitor, presents output from the computer.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
         "Screen",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Keyboard",
+        "Mouse",
+        "Microphone"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -119,12 +120,12 @@
       "explanation": "CPU stands for Central Processing Unit. It is also called the processor.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
         "Central Processing Unit",
-        "The number of required pieces"
+        "Computer Processing Utility",
+        "Central Program Unit",
+        "Central Power Unit"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -136,12 +137,12 @@
       "explanation": "The processor performs logical and arithmetic operations on data.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "Logical and arithmetic operations"
+        "Logical and arithmetic operations",
+        "Printing and scanning operations",
+        "Audio and video operations",
+        "Storage and networking operations"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -154,9 +155,9 @@
       "type": "multiple_choice",
       "options": [
         "Random Access Memory",
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Read Access Memory",
+        "Rapid Application Module",
+        "Run Active Memory"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -170,12 +171,12 @@
       "explanation": "RAM is active while the computer is powered on. Its contents are temporary and disappear after shutdown.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
         "Its data disappears when the computer is shut down",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "It keeps its contents permanently without power",
+        "It is used only to display output",
+        "It cannot be accessed by the processor"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -187,12 +188,12 @@
       "explanation": "The hard disk is described as permanent storage; data remains there when the computer is turned off.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
         "Hard disk",
-        "The number of required pieces"
+        "RAM",
+        "Keyboard",
+        "Processor"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -204,12 +205,12 @@
       "explanation": "Programs and data are transferred from permanent storage to RAM, from where they flow to the processor.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "RAM"
+        "RAM",
+        "Hard disk",
+        "Monitor",
+        "Keyboard"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -222,9 +223,9 @@
       "type": "multiple_choice",
       "options": [
         "Motherboard",
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Power supply",
+        "Hard disk",
+        "Keyboard"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -238,12 +239,12 @@
       "explanation": "The devices are connected through thin wires called buses.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
         "Buses",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Pixels",
+        "Folders",
+        "Programs"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -255,12 +256,12 @@
       "explanation": "The chapter describes small embedded computers inside home devices and automobiles.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
         "Embedded computer",
-        "The number of required pieces"
+        "Supercomputer",
+        "Desktop workstation",
+        "Mainframe computer"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -272,12 +273,12 @@
       "explanation": "The chapter distinguishes changeable programs and data (software) from physical computer parts (hardware).",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "Programs and data that run on a computer"
+        "Programs and data that run on a computer",
+        "The physical parts inside a computer",
+        "Only the electrical power used by a computer",
+        "The wires connecting computer components"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -290,9 +291,9 @@
       "type": "multiple_choice",
       "options": [
         "Operating system",
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Text editor",
+        "Web browser",
+        "Spreadsheet"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -306,12 +307,12 @@
       "explanation": "Python is software: a programming language and interpreter used to write and execute programs.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
         "Software",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Hardware",
+        "Input device",
+        "Storage medium"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -323,12 +324,12 @@
       "explanation": "The chapter highlights Python's simplicity and its interactive way of developing programs piece by piece.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
         "It is simple and easy to learn",
-        "The number of required pieces"
+        "It can run only on one type of computer",
+        "It requires every program to be written in machine code",
+        "It cannot be used for data analysis"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -340,12 +341,12 @@
       "explanation": "The Python interpreter lets a learner enter statements and see results immediately, supporting step-by-step experimentation.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "A language whose instructions can be executed interactively"
+        "A language whose instructions can be executed interactively",
+        "A language that can only be translated into hardware circuits",
+        "A language used only to design computer parts",
+        "A language that cannot run programs"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -358,9 +359,9 @@
       "type": "multiple_choice",
       "options": [
         "NumPy",
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "Matplotlib",
+        "Pandas",
+        "Turtle"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -374,12 +375,12 @@
       "explanation": "Matplotlib is the library introduced in the chapter for creating plots.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
         "Matplotlib",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "NumPy",
+        "Pandas",
+        "Turtle"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -391,12 +392,12 @@
       "explanation": "The chapter describes Pandas as useful for data analysis and plotting.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
         "Pandas",
-        "The number of required pieces"
+        "NumPy",
+        "Matplotlib",
+        "Turtle"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -408,12 +409,12 @@
       "explanation": "The Turtle module is used to create geometrical objects.",
       "type": "multiple_choice",
       "options": [
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces",
-        "Turtle"
+        "Turtle",
+        "NumPy",
+        "Matplotlib",
+        "Pandas"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -426,9 +427,9 @@
       "type": "multiple_choice",
       "options": [
         "100",
-        "A digital device that stores and processes data",
-        "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "20",
+        "10",
+        "1000"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
