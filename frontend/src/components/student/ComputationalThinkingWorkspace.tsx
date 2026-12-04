@@ -15,24 +15,21 @@ const tabs: { id: Tab; label: string; icon: typeof BookOpen }[] = [
 ];
 
 const questions = [
-  {
-    prompt: "Which of these is a logical statement?",
-    options: ["Please close the door.", "7 is greater than 4.", "What is your name?", "Turn left."],
-    answer: 1,
-    explanation: "A logical statement is a sentence that can be judged true or false. ‘7 is greater than 4’ is true.",
-  },
-  {
-    prompt: "Which sentence is a statement?",
-    options: ["Is the sky blue?", "x + 2 = 5", "The Sun is a star.", "Open your notebook."],
-    answer: 2,
-    explanation: "‘The Sun is a star’ has a definite truth value. The question and command do not.",
-  },
-  {
-    prompt: "A statement must have:",
-    options: ["A question mark", "A command", "A definite truth value", "A number"],
-    answer: 2,
-    explanation: "A statement must be either true or false. It cannot be both at the same time in ordinary two-valued logic.",
-  },
+  { prompt: "Which of these is a logical statement?", options: ["Please close the door.", "7 is greater than 4.", "What is your name?", "Turn left."], answer: 1, explanation: "A statement is a sentence that can be judged true or false. This one is true." },
+  { prompt: "Which sentence is a statement?", options: ["Is the sky blue?", "x + 2 = 5", "The Sun is a star.", "Open your notebook."], answer: 2, explanation: "The Sun is a star has a definite truth value. The question and command do not." },
+  { prompt: "A logical statement must have:", options: ["A question mark", "A command", "A definite truth value", "A number"], answer: 2, explanation: "A statement must be either true or false in the basic logic used here." },
+  { prompt: "Which sentence is a command, not a statement?", options: ["9 is an odd number.", "The Moon orbits Earth.", "Please stand up.", "A week has seven days."], answer: 2, explanation: "Please stand up tells someone to do something. It is not true or false." },
+  { prompt: "Is '15 is less than 20' a statement?", options: ["Yes, and it is true.", "Yes, and it is false.", "No, it is a question.", "No, it is a command."], answer: 0, explanation: "It makes a definite claim and that claim is true." },
+  { prompt: "Is '10 is an odd number' a statement?", options: ["No, because it is false.", "Yes, and it is false.", "No, because it is short.", "Only if we ask a question."], answer: 1, explanation: "A false sentence can still be a statement because it has a definite truth value." },
+  { prompt: "Which one is a question rather than a statement?", options: ["Water freezes at 0°C under standard pressure.", "Are you ready?", "A triangle has three sides.", "5 + 5 = 10."], answer: 1, explanation: "A question asks for information; it does not make a claim that is true or false." },
+  { prompt: "Why is 'x + 3 = 8' not yet a statement when x is unknown?", options: ["It contains a plus sign.", "It is always false.", "Its truth depends on the value of x.", "It is a command."], answer: 2, explanation: "Without knowing x, we cannot decide whether the equation is true or false." },
+  { prompt: "Which sentence is definitely false but still a statement?", options: ["What is 2 + 2?", "Close the book.", "4 is greater than 9.", "x is a number."], answer: 2, explanation: "The claim has a definite truth value, and that value is false." },
+  { prompt: "Which statement is true?", options: ["A square has five sides.", "11 is an even number.", "A week has seven days.", "The Sun is a planet."], answer: 2, explanation: "A week has seven days is a true claim." },
+  { prompt: "Which pair contains only statements?", options: ["How are you? / Sit down.", "3 is prime. / 8 is even.", "Open it. / 5 + x = 9.", "What time is it? / Run fast."], answer: 1, explanation: "Both sentences make definite claims that can be true or false." },
+  { prompt: "A sentence says: 'All fish can fly.' What is it?", options: ["Not a statement because it is silly.", "A statement that is false.", "A question.", "A command."], answer: 1, explanation: "It makes a definite claim. Being false does not stop it from being a statement." },
+  { prompt: "Which is an open sentence?", options: ["2 is less than 5.", "Please listen.", "y − 1 = 6", "The Earth is a planet."], answer: 2, explanation: "The truth of y − 1 = 6 depends on the unknown value of y." },
+  { prompt: "What is the best first test for identifying a logical statement?", options: ["Count its words.", "Check whether it makes a definite claim.", "Look for a capital letter.", "Check whether it rhymes."], answer: 1, explanation: "First decide whether the sentence makes a definite claim that could be true or false." },
+  { prompt: "Which conclusion is correct? 'Every square has four sides. Shape A is a square.'", options: ["Shape A has three sides.", "Shape A has four sides.", "Shape A is a circle.", "There is not enough information."], answer: 1, explanation: "The two facts allow us to conclude that Shape A has four sides." },
 ];
 
 const flashcards = [
@@ -45,6 +42,18 @@ const flashcards = [
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><h3 className="text-lg font-semibold text-slate-900">{title}</h3><div className="mt-4">{children}</div></section>;
+}
+
+function MiniGame({ title, instruction, prompt, options, answer, explanation }: { title: string; instruction: string; prompt: string; options: string[]; answer: number; explanation: string }) {
+  const [choice, setChoice] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h3 className="font-semibold text-slate-900">{title}</h3>
+    <p className="mt-1 text-xs leading-5 text-slate-500">{instruction}</p>
+    <p className="mt-4 text-sm font-semibold leading-6 text-slate-800">{prompt}</p>
+    <div className="mt-3 space-y-2">{options.map((option, index) => <button key={option} type="button" disabled={checked} onClick={() => setChoice(index)} className={"w-full rounded-lg border px-3 py-2 text-left text-sm " + (choice === index ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-white") + (checked && index === answer ? " border-emerald-400 bg-emerald-50" : "")}>{String.fromCharCode(65 + index)}. {option}</button>)}</div>
+    {!checked ? <button type="button" disabled={choice === null} onClick={() => setChecked(true)} className="mt-4 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-semibold text-white disabled:opacity-40">Check</button> : <div className={"mt-3 rounded-lg p-3 text-xs leading-5 " + (choice === answer ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900")}><p className="font-semibold">{choice === answer ? "Correct!" : "Not quite. Try to remember this rule."}</p><p className="mt-1">{explanation}</p><button type="button" onClick={() => { setChoice(null); setChecked(false); }} className="mt-2 font-semibold underline">Play again</button></div>}
+  </section>;
 }
 
 export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: { selectedChapter?: number }) {
@@ -139,10 +148,16 @@ export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: 
       </Panel>}
     </div>}
 
-    {tab === "games" && <Panel title="Game: Statement or Not?">
-      <p className="text-sm leading-6 text-slate-600">Decide whether the sentence is a logical statement. A statement must be true or false.</p>
-      <div className="mt-4 rounded-xl bg-slate-50 p-5"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Classify this sentence</p><p className="mt-2 text-xl font-bold text-slate-900">"Please bring me a pencil."</p><div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => setGameChoice(0)} className={`rounded-lg px-4 py-2 text-sm font-semibold ${gameChoice === 0 ? "bg-indigo-700 text-white" : "border bg-white text-slate-700"}`}>It is a statement</button><button type="button" onClick={() => setGameChoice(1)} className={`rounded-lg px-4 py-2 text-sm font-semibold ${gameChoice === 1 ? "bg-indigo-700 text-white" : "border bg-white text-slate-700"}`}>It is not a statement</button></div>{gameChoice !== null && <p className={`mt-3 text-sm font-medium ${gameChoice === 1 ? "text-emerald-700" : "text-rose-700"}`}>{gameChoice === 1 ? "Correct! It is a command, so it cannot be true or false." : "Try again. A command does not have a truth value."}</p>}</div>
-    </Panel>}
+    {tab === "games" && <div className="space-y-4">
+      <div><h2 className="text-lg font-semibold text-slate-900">Chapter 1 Games</h2><p className="mt-1 text-sm text-slate-600">Play five different mini-games. Each game checks a different part of logical reasoning.</p></div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <MiniGame title="1. Statement Detective" instruction="Find the sentence that is a logical statement." prompt="Which one can be judged true or false?" options={["Please hurry up.", "Is it raining?", "A hexagon has six sides.", "Come here."]} answer={2} explanation="A hexagon has six sides makes a definite claim." />
+        <MiniGame title="2. Truth Value Sort" instruction="Identify whether the given statement is true or false." prompt="'A week has eight days.' is…" options={["True", "False", "A question", "A command"]} answer={1} explanation="It is a statement, and it is false because a week has seven days." />
+        <MiniGame title="3. Command Catcher" instruction="Spot the command among the choices." prompt="Which sentence gives an instruction?" options={["6 is an even number.", "Write your name.", "The Earth is round.", "12 is greater than 3."]} answer={1} explanation="'Write your name' tells someone to perform an action." />
+        <MiniGame title="4. Open Sentence Escape" instruction="Find the expression whose truth depends on an unknown value." prompt="Which one is an open sentence?" options={["5 + 2 = 7", "z + 1 = 9", "A triangle has 3 sides", "10 is even"]} answer={1} explanation="The truth of z + 1 = 9 depends on the value of z." />
+        <MiniGame title="5. Logic Chain Builder" instruction="Use two facts to reach a conclusion." prompt="All cats are mammals. Mimi is a cat. What follows?" options={["Mimi is a bird.", "Mimi is a mammal.", "All mammals are cats.", "Mimi is a fish."]} answer={1} explanation="If every cat is a mammal and Mimi is a cat, Mimi must be a mammal." />
+      </div>
+    </div>}
 
     {tab === "challenges" && <Panel title="Challenge 1: The number clue">
       <p className="text-sm leading-6 text-slate-700">I am thinking of a number. It is greater than 10, less than 15, and even. Which number am I thinking of?</p>
