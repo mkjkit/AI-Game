@@ -47,7 +47,7 @@ function optionText(option: GameQuestion["options"][number]): string {
   return String(option.label ?? option.text ?? option.value ?? "");
 }
 
-export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber: number }) {
+export default function DatabaseGameCatalogue({ chapterNumber, courseId }: { chapterNumber: number; courseId: number }) {
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -63,7 +63,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
     setLoading(true);
     setError("");
     try {
-      const { data } = await api.get("/learning/games/", { params: { chapter_number: chapterNumber } });
+      const { data } = await api.get("/learning/games/", { params: { chapter_number: chapterNumber, course_id: courseId } });
       const rows = Array.isArray(data) ? data : data?.results ?? [];
       setGames(rows);
     } catch (err: any) {
@@ -77,7 +77,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
 
   useEffect(() => {
     void loadGames();
-  }, [chapterNumber]);
+  }, [chapterNumber, courseId]);
 
   async function startGame(game: Game) {
     setError("");
