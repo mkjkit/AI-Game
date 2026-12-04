@@ -31,11 +31,19 @@ class QuestionSerializer(serializers.ModelSerializer):
 
 class QuizSerializer(serializers.ModelSerializer):
     total_marks = serializers.IntegerField(read_only=True)
+    quiz_questions = serializers.SerializerMethodField()
 
     class Meta:
         model = Quiz
         fields = "__all__"
-        read_only_fields = ["id", "created_at", "updated_at", "total_marks"]
+        read_only_fields = ["id", "created_at", "updated_at", "total_marks", "quiz_questions"]
+
+    def get_quiz_questions(self, obj):
+        return QuizQuestionSerializer(
+            obj.quiz_questions.select_related("question").all(),
+            many=True,
+            context=self.context,
+        ).data
 
 
 class QuizQuestionSerializer(serializers.ModelSerializer):
