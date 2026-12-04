@@ -138,6 +138,9 @@ class GameAttemptApiTests(APITestCase):
         self.assertEqual(submit.data["score"], 10)
         self.assertEqual(submit.data["max_score"], 10)
         self.assertEqual(submit.data["correct_count"], 1)
+        self.assertEqual(submit.data["question_results"][0]["is_correct"], True)
+        self.assertEqual(submit.data["question_results"][0]["correct_option_index"], 1)
+        self.assertEqual(submit.data["question_results"][0]["correct_answer"], "5")
         self.assertEqual(GameAttempt.objects.get(pk=attempt_id).status, GameAttempt.Status.COMPLETED)
         self.assertEqual(GameQuestionResponse.objects.filter(attempt_id=attempt_id).count(), 1)
 
