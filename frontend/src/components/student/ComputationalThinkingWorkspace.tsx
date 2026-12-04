@@ -56,7 +56,7 @@ function MiniGame({ title, instruction, prompt, options, answer, explanation }: 
   </section>;
 }
 
-export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: { selectedChapter?: number }) {
+function ChapterOneWorkspace({ selectedChapter = 1 }: { selectedChapter?: number }) {
   const [tab, setTab] = useState<Tab>("learn");
   const [practiceIndex, setPracticeIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -172,4 +172,189 @@ export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: 
       <div className="mt-5 rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-900">Draft assessment: the full timed chapter test and mastery unlock will be added after the first content review. This checklist does not yet unlock Chapter 2.</div>
     </Panel>}
   </div>;
+}
+
+type LearningQuestion = { prompt: string; options: string[]; answer: number; explanation: string };
+type ChapterPack = { title: string; module: string; intro: string; lessons: { title: string; body: string; example: string }[]; questions: LearningQuestion[]; cards: { front: string; back: string }[]; games: { title: string; instruction: string; prompt: string; options: string[]; answer: number; explanation: string }[]; challenge: string; challengeAnswer: string };
+
+const chapterPacks: Record<number, ChapterPack> = {
+  2: {
+    title: "True, False and Conditional Statements", module: "Logical Reasoning",
+    intro: "Learn to decide whether claims are true or false, and understand how an IF–THEN rule connects a condition to a result.",
+    lessons: [
+      { title: "Truth values", body: "A statement has one of two truth values in this chapter: True (T) or False (F). Whether a sentence sounds believable does not decide its truth; check the facts.", example: "‘18 is divisible by 3’ is True. ‘18 is a prime number’ is False." },
+      { title: "Conditional statements", body: "A conditional statement has the form IF condition, THEN result. The part after IF is the condition; the part after THEN is the result. The rule tells us what follows when the condition is met.", example: "If a number is a multiple of 4, then it is even. 12 is a multiple of 4, so the rule gives the result that 12 is even." },
+      { title: "Check the rule carefully", body: "Do not reverse an IF–THEN rule automatically. ‘If a shape is a square, it has four sides’ does not mean every four-sided shape is a square.", example: "A rectangle has four sides but need not be a square." }
+    ],
+    questions: [
+      {prompt:"What is the truth value of ‘21 is divisible by 7’?",options:["True","False","Both true and false","Cannot be a statement"],answer:0,explanation:"21 ÷ 7 = 3, so the statement is true."},
+      {prompt:"What is the truth value of ‘13 is an even number’?",options:["True","False","A condition","A question"],answer:1,explanation:"13 is odd, so the statement is false."},
+      {prompt:"Which is a conditional statement?",options:["The sky is blue.","If it rains, then the ground may get wet.","What is rain?","Close the door."],answer:1,explanation:"It connects a condition using IF with a result using THEN."},
+      {prompt:"In ‘If a number ends in 0, then it is divisible by 10’, what is the condition?",options:["It is divisible by 10","A number ends in 0","The number is odd","The number is prime"],answer:1,explanation:"The condition is the part introduced by IF."},
+      {prompt:"In ‘If a figure is a triangle, then it has three sides’, what is the result?",options:["The figure is a triangle","It has three sides","It has four sides","It is a circle"],answer:1,explanation:"The result is the part introduced by THEN."},
+      {prompt:"A conditional rule says: If the signal is red, then cars stop. The signal is red. What follows from the rule?",options:["Cars stop","Cars speed up","The signal turns green","Nothing can follow"],answer:0,explanation:"The condition is met, so apply the stated result."},
+      {prompt:"Which statement is false?",options:["A week has 7 days.","A square has 4 sides.","A triangle has 4 sides.","10 is greater than 3."],answer:2,explanation:"A triangle has three sides, not four."},
+      {prompt:"If today is Monday, then tomorrow is Tuesday. Today is Monday. What is tomorrow?",options:["Sunday","Tuesday","Friday","Monday"],answer:1,explanation:"The condition is true, so the result follows."},
+      {prompt:"Which is the condition in ‘If you study, then you practise’?",options:["You practise","You study","You pass an exam","You sleep"],answer:1,explanation:"The IF part is ‘you study’."},
+      {prompt:"A rule says: If a number is greater than 10, then it is not 5. The number is 14. Which conclusion follows?",options:["It is 5","It is not 5","It is less than 10","It is odd"],answer:1,explanation:"14 meets the condition, so the stated result follows."},
+      {prompt:"Which sentence is a conditional rule?",options:["If a number is even, its last digit is 0, 2, 4, 6 or 8.","8 is even.","Is 8 even?","Write an even number."],answer:0,explanation:"It uses an IF condition and a THEN result."},
+      {prompt:"A four-sided figure is given. Can we conclude it is a square from the rule ‘If it is a square, it has four sides’?",options:["Yes, always","No, not from this rule alone","It must be a triangle","It has no sides"],answer:1,explanation:"The rule gives a property of squares; other shapes can also have four sides."},
+      {prompt:"What is the truth value of ‘0 is greater than 9’?",options:["True","False","Conditional","Unknown"],answer:1,explanation:"Zero is less than nine, so the claim is false."},
+      {prompt:"If a number is a multiple of 5, its last digit is 0 or 5. Which number meets the condition?",options:["42","63","75","88"],answer:2,explanation:"75 is a multiple of 5 and ends in 5."},
+      {prompt:"A rule says if the key fits, the lock opens. The key does not fit. What does this rule tell us?",options:["The lock must open","The lock must break","It does not tell us whether the lock opens for another reason","The key is the lock"],answer:2,explanation:"The rule only describes what happens when the key fits; it does not state the reverse."}
+    ],
+    cards:[{front:"What are the two truth values?",back:"True (T) and False (F)."},{"front":"What is a conditional statement?",back:"An IF–THEN statement that connects a condition with a result."},{"front":"What is the condition?",back:"The part after IF."},{"front":"What is the result?",back:"The part after THEN."},{"front":"Can we reverse every IF–THEN rule?",back:"No. The reverse may not be true; check it separately."}],
+    games:[
+      {title:"1. Truth Value Sprint",instruction:"Classify a mathematical fact.",prompt:"‘32 is divisible by 8’ is…",options:["True","False","A question","A command"],answer:0,explanation:"32 ÷ 8 = 4, so it is true."},
+      {title:"2. Find the IF",instruction:"Locate the condition in the rule.",prompt:"If a number is odd, then it is not divisible by 2. What is the condition?",options:["It is not divisible by 2","A number is odd","It is divisible by 2","It is even"],answer:1,explanation:"The condition is the IF part: a number is odd."},
+      {title:"3. Find the THEN",instruction:"Locate the result in the rule.",prompt:"If a shape is a pentagon, then it has five sides. What is the result?",options:["It is a pentagon","It has five sides","It has three sides","It is a circle"],answer:1,explanation:"The result is the THEN part."},
+      {title:"4. Rule Runner",instruction:"Apply a conditional rule to a case.",prompt:"If a number is a multiple of 10, it ends in 0. Number: 60. What follows?",options:["It ends in 0","It ends in 5","It is odd","It is prime"],answer:0,explanation:"60 is a multiple of 10, so the rule applies."},
+      {title:"5. Don't Reverse It",instruction:"Avoid making an unsupported reverse conclusion.",prompt:"All squares have four sides. A shape has four sides. Must it be a square?",options:["Yes","No","It must be a circle","It must be a triangle"],answer:1,explanation:"A rectangle or other quadrilateral also has four sides."}
+    ],
+    challenge:"A school rule says: If a student borrows a library book, the student must return it. Riya borrowed a book. What must she do? Explain which part of the rule you used.",
+    challengeAnswer:"Riya must return the book. Borrowing the book satisfies the IF condition, so the THEN result applies."
+  },
+  3: {
+    title:"Logical Operators: AND, OR, NOT",module:"Logical Reasoning",
+    intro:"Combine or change simple statements using AND, OR and NOT. Use truth tables to check each result systematically.",
+    lessons:[
+      {title:"AND means both",body:"A combined statement using AND is true only when both parts are true. If either part is false, the whole AND statement is false.",example:"‘8 is even AND 8 is greater than 5’ is True AND True, so the result is True."},
+      {title:"OR means at least one",body:"In this course, OR is inclusive: it is true when at least one part is true, including when both parts are true. It is false only when both parts are false.",example:"‘10 is odd OR 10 is greater than 5’ is False OR True, so the result is True."},
+      {title:"NOT reverses truth",body:"NOT changes True to False and False to True. It reverses the truth value of one statement.",example:"If ‘6 is odd’ is False, then ‘NOT (6 is odd)’ is True."}
+    ],
+    questions:[
+      {prompt:"When is A AND B true?",options:["Only when both A and B are true","When at least one is true","Only when both are false","Whenever A is false"],answer:0,explanation:"AND requires both parts to be true."},
+      {prompt:"When is A OR B false?",options:["When both are true","When A alone is true","When both are false","When B alone is true"],answer:2,explanation:"Inclusive OR is false only if both parts are false."},
+      {prompt:"What does NOT do to a true statement?",options:["Keeps it true","Changes it to false","Makes it a question","Deletes it"],answer:1,explanation:"NOT reverses the truth value."},
+      {prompt:"A is True and B is False. What is A AND B?",options:["True","False","Both","Unknown"],answer:1,explanation:"AND is false when either part is false."},
+      {prompt:"A is True and B is False. What is A OR B?",options:["True","False","Unknown","Neither"],answer:0,explanation:"At least one part is true, so OR is true."},
+      {prompt:"A is False. What is NOT A?",options:["False","True","A AND B","Unknown"],answer:1,explanation:"NOT changes False to True."},
+      {prompt:"‘12 is even AND 12 is greater than 10’ is…",options:["True","False","A question","Impossible to decide"],answer:0,explanation:"Both parts are true."},
+      {prompt:"‘9 is even OR 9 is less than 5’ is…",options:["True","False","Both","A command"],answer:1,explanation:"Both parts are false, so OR is false."},
+      {prompt:"‘NOT (15 is a multiple of 5)’ is…",options:["True","False","A conditional","Unknown"],answer:1,explanation:"15 is a multiple of 5 is true; NOT makes it false."},
+      {prompt:"A is False and B is False. What is A AND B?",options:["True","False","Unknown","Not allowed"],answer:1,explanation:"AND is false unless both inputs are true."},
+      {prompt:"A is True and B is True. What is A OR B?",options:["True","False","Unknown","Neither"],answer:0,explanation:"OR is true when at least one part is true."},
+      {prompt:"Which phrase best matches OR?",options:["Both must happen","At least one must happen","Neither can happen","Reverse the result"],answer:1,explanation:"Inclusive OR needs at least one true part."},
+      {prompt:"Which phrase best matches AND?",options:["At least one","Both conditions","Opposite truth","A question"],answer:1,explanation:"AND combines two requirements; both must be true."},
+      {prompt:"If P is False, which statement is true?",options:["NOT P is False","NOT P is True","P AND P is True","P OR P is True"],answer:1,explanation:"NOT reverses False to True."},
+      {prompt:"P is True, Q is False. Evaluate (P AND Q) OR P.",options:["True","False","Unknown","Cannot use OR"],answer:0,explanation:"P AND Q is False; False OR True is True."}
+    ],
+    cards:[{front:"When is AND true?",back:"Only when both statements are true."},{front:"When is inclusive OR true?",back:"When at least one statement is true."},{front:"When is OR false?",back:"Only when both statements are false."},{front:"What does NOT do?",back:"It reverses True and False."},{front:"What is a truth table?",back:"A table listing input truth values and the result of a logical operation."}],
+    games:[
+      {title:"1. AND Gate",instruction:"Both conditions must pass.",prompt:"A=True, B=True. A AND B = ?",options:["True","False","Unknown","Not a statement"],answer:0,explanation:"Both inputs are true."},
+      {title:"2. OR Rescue",instruction:"At least one condition must pass.",prompt:"A=False, B=True. A OR B = ?",options:["False","True","Unknown","Both"],answer:1,explanation:"One input is true, so OR is true."},
+      {title:"3. NOT Switch",instruction:"Flip the truth value.",prompt:"P=False. What is NOT P?",options:["False","True","P","Unknown"],answer:1,explanation:"NOT flips False to True."},
+      {title:"4. Truth Table Detective",instruction:"Evaluate a pair of truth values.",prompt:"A=True, B=False. A AND B = ?",options:["True","False","Both","Neither"],answer:1,explanation:"AND needs both inputs to be true."},
+      {title:"5. Logic Circuit",instruction:"Evaluate the expression in order.",prompt:"P=False, Q=True. Evaluate (NOT P) AND Q.",options:["True","False","Unknown","Cannot evaluate"],answer:0,explanation:"NOT P is True; True AND True is True."}
+    ],
+    challenge:"Let P mean ‘18 is even’ and Q mean ‘18 is less than 10’. Find the truth value of (P AND Q) OR (NOT Q). Show each step.",
+    challengeAnswer:"P=True and Q=False. P AND Q=False. NOT Q=True. False OR True=True."
+  },
+  4: {
+    title:"Logical Puzzles and Deductive Reasoning",module:"Logical Reasoning",
+    intro:"Use clues, facts and rules to eliminate impossible choices and reach conclusions that must follow.",
+    lessons:[
+      {title:"Deduction uses given facts",body:"Deductive reasoning starts with facts or rules and applies them carefully. A valid conclusion must follow from the information given.",example:"All roses are flowers. This plant is a rose. Therefore, this plant is a flower."},
+      {title:"Use every clue",body:"In a logic puzzle, list each clue, compare it with the possible choices and cross out choices that break a clue. Do not guess before checking all conditions.",example:"If A is taller than B and B is taller than C, then A is taller than C."},
+      {title:"Separate fact from assumption",body:"A conclusion is safe only when the clues support it. Do not add details that the puzzle never tells you.",example:"If Ravi is older than Meera, we know Ravi is older than Meera; we do not know either person's exact age."}
+    ],
+    questions:[
+      {prompt:"All cats are mammals. Luna is a cat. What must be true?",options:["Luna is a mammal","Luna is a bird","All mammals are cats","Luna is a fish"],answer:0,explanation:"The rule applies to Luna because she is a cat."},
+      {prompt:"A is taller than B. B is taller than C. Who is tallest?",options:["A","B","C","Cannot tell"],answer:0,explanation:"A is taller than B, and B is taller than C; therefore A is tallest."},
+      {prompt:"If every red box is heavy and Box X is red, what follows?",options:["Box X is heavy","Box X is light","All heavy boxes are red","Box X is blue"],answer:0,explanation:"Box X meets the red-box condition."},
+      {prompt:"Mina sits left of Raj. Raj sits left of Sam. Who sits in the middle?",options:["Mina","Raj","Sam","Cannot tell"],answer:1,explanation:"The order is Mina, Raj, Sam."},
+      {prompt:"Only one of these numbers is even: 3, 5, 8, 9. Which one?",options:["3","5","8","9"],answer:2,explanation:"8 is the only even number in the list."},
+      {prompt:"All birds in a park are in a tree or on the ground. A bird is not in a tree. Where must it be?",options:["On the ground","In the sky only","Under water","Cannot be a bird"],answer:0,explanation:"The two given locations leave the ground as the remaining option."},
+      {prompt:"If today is not Tuesday and not Wednesday, which day is possible?",options:["Tuesday","Wednesday","Monday","Both Tuesday and Wednesday"],answer:2,explanation:"Monday satisfies both exclusions."},
+      {prompt:"Three friends finish a race. A finishes before B; B finishes before C. Who finishes last?",options:["A","B","C","Cannot tell"],answer:2,explanation:"The order is A, then B, then C."},
+      {prompt:"All pencils are stationery. This object is a pencil. What is it?",options:["Stationery","Food","Furniture","A vehicle"],answer:0,explanation:"The general rule applies to this pencil."},
+      {prompt:"A code is either 4 or 7. It is not 4. What is the code?",options:["4","7","47","Cannot tell"],answer:1,explanation:"With only two choices, eliminating 4 leaves 7."},
+      {prompt:"Nita is older than Omar. Omar is older than Pia. Who is youngest?",options:["Nita","Omar","Pia","Cannot tell"],answer:2,explanation:"The order from oldest to youngest is Nita, Omar, Pia."},
+      {prompt:"Every student in Team A wears a badge. Dev is in Team A. What follows?",options:["Dev wears a badge","Dev is the captain","Everyone with a badge is in Team A","Dev has two badges"],answer:0,explanation:"Dev belongs to Team A, so the team rule applies."},
+      {prompt:"A box contains only red and blue balls. You pick a ball that is not red. What colour is it?",options:["Red","Blue","Green","Cannot tell"],answer:1,explanation:"The only alternatives are red and blue; not red means blue."},
+      {prompt:"Four books are stacked. Maths is above Science; Science is above Art. Which book is lowest among these three?",options:["Maths","Science","Art","Cannot tell"],answer:2,explanation:"Maths is above Science, which is above Art."},
+      {prompt:"A clue says the secret number is greater than 20 and less than 25, and is odd. Which number fits?",options:["20","22","23","24"],answer:2,explanation:"23 is greater than 20, less than 25 and odd."}
+    ],
+    cards:[{front:"What is deductive reasoning?",back:"Using given facts and rules to reach a conclusion that must follow."},{front:"What should you do with puzzle clues?",back:"List them, test each option and eliminate choices that break a clue."},{front:"What is an assumption?",back:"An extra idea not stated or proved by the clues."},{front:"What is elimination?",back:"Removing choices that cannot satisfy the given conditions."},{front:"When is a conclusion valid?",back:"When it follows logically from the facts and rules provided."}],
+    games:[
+      {title:"1. Who Is Taller?",instruction:"Arrange people using comparisons.",prompt:"A is taller than B; B is taller than C. Who is shortest?",options:["A","B","C","All equal"],answer:2,explanation:"C is shorter than B, who is shorter than A."},
+      {title:"2. Clue Eliminator",instruction:"Use the only remaining possibility.",prompt:"The prize is in Box 1, 2 or 3. It is not in 1 or 2. Where is it?",options:["Box 1","Box 2","Box 3","No box"],answer:2,explanation:"Eliminating 1 and 2 leaves Box 3."},
+      {title:"3. Seat the Friends",instruction:"Follow left-to-right clues.",prompt:"A sits left of B; B sits left of C. Who is in the middle?",options:["A","B","C","Cannot tell"],answer:1,explanation:"The order is A, B, C."},
+      {title:"4. Rule Detective",instruction:"Apply a general rule to one case.",prompt:"All squares have four sides. Shape Z is a square. How many sides does Z have?",options:["3","4","5","6"],answer:1,explanation:"The square rule applies to Shape Z."},
+      {title:"5. Fact or Guess?",instruction:"Choose only what the clues prove.",prompt:"Asha has more marbles than Ben. What do we know for sure?",options:["Asha has exactly 10","Ben has zero","Asha has more than Ben","Asha has red marbles"],answer:2,explanation:"Only the comparison is given; exact counts and colours are assumptions."}
+    ],
+    challenge:"Three houses are in a row: red, blue and green. The blue house is between the red and green houses. The red house is not on the right. Find the order from left to right.",
+    challengeAnswer:"Red – Blue – Green. Blue must be between the other two, and red cannot be on the right."
+  },
+  5: {
+    title:"Number Patterns and Sequences",module:"Pattern Recognition",
+    intro:"Discover how numbers change from one term to the next. Look for repeated operations, differences and rules before predicting missing terms.",
+    lessons:[
+      {title:"What is a sequence?",body:"A sequence is an ordered list of numbers. Each number is called a term. A pattern rule explains how to move from one term to the next.",example:"2, 4, 6, 8, … adds 2 each time."},
+      {title:"Look at the differences",body:"Subtract each term from the next. If the difference stays the same, the sequence has a constant-addition or constant-subtraction rule.",example:"5, 9, 13, 17 has a difference of +4 each time."},
+      {title:"Other useful rules",body:"Some sequences multiply, divide, alternate between two rules or use a familiar number pattern such as square numbers. Check more than one pair before deciding.",example:"3, 6, 12, 24 multiplies by 2 each time. 1, 4, 9, 16 are square numbers."}
+    ],
+    questions:[
+      {prompt:"What comes next: 2, 4, 6, 8, …?",options:["9","10","11","12"],answer:1,explanation:"Add 2 each time; 8 + 2 = 10."},
+      {prompt:"What comes next: 5, 10, 15, 20, …?",options:["22","24","25","30"],answer:2,explanation:"The sequence adds 5 each time."},
+      {prompt:"Find the next term: 3, 6, 12, 24, …",options:["27","36"," forty-eight","30"],answer:2,explanation:"Each term is doubled; 24 × 2 = 48."},
+      {prompt:"What is the rule for 9, 13, 17, 21, …?",options:["Add 2","Add 4","Multiply by 2","Subtract 4"],answer:1,explanation:"Each term increases by 4."},
+      {prompt:"Which number is missing: 1, 4, 9, __, 25?",options:["12","15","16","20"],answer:2,explanation:"These are square numbers: 1², 2², 3², 4², 5²."},
+      {prompt:"What comes next: 30, 27, 24, 21, …?",options:["20","19","18","17"],answer:2,explanation:"Subtract 3 each time; 21 − 3 = 18."},
+      {prompt:"What comes next: 1, 2, 4, 8, 16, …?",options:["18","24","30","32"],answer:3,explanation:"Multiply by 2 each time."},
+      {prompt:"Find the missing term: 4, 7, 10, __, 16.",options:["11","12","13","14"],answer:2,explanation:"Add 3 each time, so the missing term is 13."},
+      {prompt:"What comes next: 100, 90, 80, 70, …?",options:["65","60","55","50"],answer:1,explanation:"Subtract 10 each time."},
+      {prompt:"Which sequence increases by 6 each time?",options:["2, 8, 14, 20","2, 6, 12, 20","1, 7, 15, 25","3, 9, 16, 24"],answer:0,explanation:"The differences are +6, +6 and +6."},
+      {prompt:"What comes next: 1, 3, 6, 10, 15, …?",options:["18","20","21","25"],answer:2,explanation:"The differences are +2, +3, +4, +5; next add 6."},
+      {prompt:"Which rule fits 2, 6, 18, 54, …?",options:["Add 4","Multiply by 3","Add 6","Multiply by 2"],answer:1,explanation:"Each term is multiplied by 3."},
+      {prompt:"What is the missing number: 50, 45, __, 35, 30?",options:["42","40","38","37"],answer:1,explanation:"Subtract 5 each time; the missing term is 40."},
+      {prompt:"A pattern starts at 7 and adds 4 each time. What is the fourth term?",options:["15","17","19","21"],answer:2,explanation:"Terms are 7, 11, 15, 19."},
+      {prompt:"Which statement about the sequence 2, 5, 8, 11 is correct?",options:["It subtracts 3 each time","It adds 3 each time","It doubles each time","It adds 2 each time"],answer:1,explanation:"The difference between consecutive terms is always +3."}
+    ],
+    cards:[{front:"What is a sequence?",back:"An ordered list of terms arranged according to a rule."},{front:"What is a term?",back:"One number or item in a sequence."},{front:"How do you find a constant difference?",back:"Subtract each term from the term immediately before or after it and compare."},{front:"What is a doubling pattern?",back:"Each term is multiplied by 2 to get the next term."},{front:"What should you check before predicting?",back:"Test the rule across several consecutive terms, not just one pair."}],
+    games:[
+      {title:"1. Next Number Dash",instruction:"Continue an addition pattern.",prompt:"4, 8, 12, 16, __",options:["18","20","22","24"],answer:1,explanation:"Add 4 each time; the next term is 20."},
+      {title:"2. Difference Detective",instruction:"Find the constant difference.",prompt:"11, 16, 21, 26. What is added each time?",options:["3","4","5","6"],answer:2,explanation:"Each consecutive difference is 5."},
+      {title:"3. Double Trouble",instruction:"Spot the multiplication rule.",prompt:"3, 6, 12, 24, __",options:["30","36","42","48"],answer:3,explanation:"Multiply by 2; 24 × 2 = 48."},
+      {title:"4. Square Number Match",instruction:"Recognize square numbers.",prompt:"Which number completes 1, 4, 9, 16, __?",options:["20","24","25","36"],answer:2,explanation:"The next square is 5² = 25."},
+      {title:"5. Rule Repair",instruction:"Find the term that breaks the stated rule.",prompt:"Rule: add 3. Which list follows it?",options:["2, 5, 8, 11","2, 5, 9, 11","3, 6, 10, 12","1, 4, 6, 10"],answer:0,explanation:"Only the first list increases by exactly 3 at every step."}
+    ],
+    challenge:"A sequence begins 2, 5, 10, 17, 26. Find the next two terms and explain the pattern.",
+    challengeAnswer:"The differences are +3, +5, +7, +9; continue with +11 and +13. The next terms are 37 and 50."
+  }
+};
+
+function ChapterPackWorkspace({ chapter }: { chapter: number }) {
+  const pack = chapterPacks[chapter];
+  const [tab,setTab] = useState<Tab>("learn");
+  const [index,setIndex] = useState(0);
+  const [choice,setChoice] = useState<number|null>(null);
+  const [submitted,setSubmitted] = useState(false);
+  const [results,setResults] = useState<boolean[]>([]);
+  const [cardIndex,setCardIndex] = useState(0);
+  const [flipped,setFlipped] = useState(false);
+  const score=results.filter(Boolean).length;
+  const current=pack.questions[index];
+  const reset=()=>{setIndex(0);setChoice(null);setSubmitted(false);setResults([]);};
+  return <div className="space-y-6">
+    <div className="rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-700 p-6 text-white sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-100">Beginner · Classes 6–7 · {pack.module}</p>
+      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{pack.title}</h1>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-blue-100">{pack.intro}</p>
+      <p className="mt-4 text-xs text-blue-100">Chapter {chapter} of 48 · Beginner level</p>
+    </div>
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">{tabs.map(({id,label,icon:Icon})=><button key={id} type="button" onClick={()=>setTab(id)} className={"flex min-h-[72px] flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-xs font-semibold "+(tab===id?"border-indigo-200 bg-indigo-50 text-indigo-800":"border-slate-200 bg-white text-slate-600 hover:bg-slate-50")}><Icon size={18}/>{label}</button>)}</div>
+    {tab==="learn"&&<div className="space-y-4">{pack.lessons.map((lesson,i)=><Panel key={lesson.title} title={(i+1)+". "+lesson.title}><p className="text-sm leading-7 text-slate-700">{lesson.body}</p><div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50 p-4"><p className="text-xs font-bold uppercase text-indigo-700">Worked example</p><p className="mt-2 text-sm leading-6 text-indigo-950">{lesson.example}</p></div></Panel>)}</div>}
+    {tab==="practice"&&<div className="mx-auto max-w-3xl">{index<pack.questions.length?<Panel title="Practice"><div className="flex items-center justify-between"><span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">Question {index+1} of {pack.questions.length}</span><span className="text-xs text-slate-500">Choose one answer</span></div><div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-indigo-600" style={{width:((index+1)/pack.questions.length*100)+"%"}}/></div><h3 className="mt-6 text-lg font-semibold text-slate-900">{current.prompt}</h3><fieldset className="mt-5 space-y-3" disabled={submitted}><legend className="sr-only">Answer options</legend>{current.options.map((option,i)=><label key={option} className={"flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm "+(choice===i?"border-indigo-500 bg-indigo-50":"border-slate-200 bg-white")+(submitted&&i===current.answer?" border-emerald-400 bg-emerald-50":"")}><input type="radio" name={"chapter-"+chapter+"-question-"+index} checked={choice===i} onChange={()=>setChoice(i)} className="mt-0.5 accent-indigo-700"/><span>{String.fromCharCode(65+i)}. {option}</span></label>)}</fieldset>{!submitted?<button type="button" disabled={choice===null} onClick={()=>{if(choice===null)return;setResults(old=>[...old.slice(0,index),choice===current.answer]);setSubmitted(true)}} className="mt-5 rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white disabled:opacity-40">Submit Answer</button>:<div className="mt-5 space-y-3"><div className={"rounded-xl p-4 text-sm "+(choice===current.answer?"bg-emerald-50 text-emerald-800":"bg-amber-50 text-amber-900")}><p className="font-semibold">{choice===current.answer?"Correct!":"Not quite. Review the correct answer."}</p>{choice!==current.answer&&<p className="mt-1">Correct answer: {current.options[current.answer]}</p>}</div><p className="rounded-xl bg-indigo-50 p-4 text-sm leading-6 text-indigo-900"><strong>Explanation:</strong> {current.explanation}</p><button type="button" onClick={()=>{setIndex(i=>i+1);setChoice(null);setSubmitted(false)}} className="rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white">{index+1<pack.questions.length?"Next Question":"Finish Practice"}</button></div>}</Panel>:<Panel title="Practice Completed!"><div className="text-center"><p className="text-4xl">🏆</p><h3 className="mt-3 text-2xl font-bold">Well done!</h3><p className="mt-2 text-sm text-slate-500">You completed all {pack.questions.length} questions.</p><p className="mt-5 text-5xl font-bold text-indigo-700">{score}/{pack.questions.length}</p><p className="text-sm text-slate-500">Correct answers</p><button type="button" onClick={reset} className="mt-5 rounded-xl border px-4 py-3 text-sm font-semibold"><RotateCcw size={15} className="mr-2 inline"/>Try Again</button></div></Panel>}</div>}
+    {tab==="flashcards"&&<Panel title="Flashcards"><p className="text-xs text-slate-500">Card {cardIndex+1} of {pack.cards.length}</p><button type="button" onClick={()=>setFlipped(v=>!v)} className="mt-3 flex min-h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50 p-6 text-center"><span className="text-[10px] font-bold uppercase text-indigo-600">{flipped?"Answer":"Question"}</span><span className="mt-3 text-lg font-semibold text-indigo-950">{flipped?pack.cards[cardIndex].back:pack.cards[cardIndex].front}</span></button><div className="mt-4 flex justify-between"><button type="button" onClick={()=>{setCardIndex(i=>(i+pack.cards.length-1)%pack.cards.length);setFlipped(false)}} className="rounded-lg border px-4 py-2 text-sm">Previous</button><button type="button" onClick={()=>{setCardIndex(i=>(i+1)%pack.cards.length);setFlipped(false)}} className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white">Next card</button></div></Panel>}
+    {tab==="games"&&<div className="space-y-4"><div><h2 className="text-lg font-semibold text-slate-900">Five Chapter Games</h2><p className="mt-1 text-sm text-slate-600">Complete each mini-game and read the explanation.</p></div><div className="grid gap-4 md:grid-cols-2">{pack.games.map(game=><MiniGame key={game.title} {...game}/>)}</div></div>}
+    {tab==="challenges"&&<Panel title={"Chapter "+chapter+" reasoning challenge"}><p className="text-sm leading-7 text-slate-700">{pack.challenge}</p><div className="mt-4 rounded-xl bg-amber-50 p-4"><p className="text-xs font-bold uppercase text-amber-800">Solution guide</p><p className="mt-2 text-sm leading-6 text-amber-950">{pack.challengeAnswer}</p></div></Panel>}
+    {tab==="assessment"&&<Panel title="Chapter assessment checklist"><p className="text-sm text-slate-600">You are ready to attempt a formal chapter assessment when you can:</p><ul className="mt-4 space-y-3 text-sm text-slate-700">{["Explain the chapter's main idea in your own words.","Solve practice questions and explain why the answer is correct.","Complete the five games without guessing.","Show each step in the reasoning challenge."].map(item=><li key={item} className="flex gap-2"><CheckCircle2 size={17} className="mt-0.5 text-emerald-600"/>{item}</li>)}</ul><p className="mt-4 rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-900">The formal timed test and automatic chapter unlock are not connected yet.</p></Panel>}
+  </div>;
+}
+
+export default function ComputationalThinkingWorkspace({selectedChapter=1}:{selectedChapter?:number}) {
+  if(selectedChapter===1)return <ChapterOneWorkspace selectedChapter={1}/>;
+  if(chapterPacks[selectedChapter])return <ChapterPackWorkspace key={selectedChapter} chapter={selectedChapter}/>;
+  return <div className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="font-semibold">Chapter content is being prepared.</h2><p className="mt-2 text-sm text-slate-600">This chapter is not part of the current Beginner development milestone.</p></div>;
 }
