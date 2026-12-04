@@ -67,11 +67,11 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name="gameattempt",
-            index=models.Index(fields=["student", "status", "-started_at"], name="game_attempt_student_status_idx"),
+            index=models.Index(fields=["student", "status", "-started_at"], name="ga_student_status_idx"),
         ),
         migrations.AddIndex(
             model_name="gameattempt",
-            index=models.Index(fields=["game", "status", "-started_at"], name="game_attempt_game_status_idx"),
+            index=models.Index(fields=["game", "status", "-started_at"], name="ga_game_status_idx"),
         ),
         migrations.CreateModel(
             name="GameQuestionResponse",
@@ -95,6 +95,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name="gamequestionresponse",
-            index=models.Index(fields=["attempt", "is_correct"], name="game_response_attempt_correct_idx"),
+            index=models.Index(fields=["attempt", "is_correct"], name="gr_attempt_correct_idx"),
         ),
     ]
