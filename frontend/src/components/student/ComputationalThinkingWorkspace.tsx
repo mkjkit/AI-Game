@@ -98,7 +98,9 @@ export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: 
         <button type="button" onClick={() => setCardFlipped((value) => !value)} className="mt-3 flex min-h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50 p-6 text-center hover:bg-indigo-100"><span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">{cardFlipped ? "Answer" : "Question"}</span><span className="mt-3 text-lg font-semibold text-indigo-950">{cardFlipped ? flashcards[cardIndex].back : flashcards[cardIndex].front}</span><span className="mt-4 text-xs text-indigo-600">Click to {cardFlipped ? "see question" : "reveal answer"}</span></button>
         <div className="mt-3 flex items-center justify-between"><button type="button" onClick={() => {setCardIndex((cardIndex + flashcards.length - 1) % flashcards.length);setCardFlipped(false);}} className="rounded-lg border px-3 py-2 text-sm text-slate-600">Previous</button><button type="button" onClick={() => {setCardIndex((cardIndex + 1) % flashcards.length);setCardFlipped(false);}} className="rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">Next card</button></div>
       </Panel>
-    </div>}\n\n    {tab === "practice" && <div className="mx-auto max-w-3xl">
+    </div>}
+
+    {tab === "practice" && <div className="mx-auto max-w-3xl">
       {practiceIndex < questions.length ? (() => {
         const question = questions[practiceIndex];
         const isCorrect = selectedAnswer === question.answer;
