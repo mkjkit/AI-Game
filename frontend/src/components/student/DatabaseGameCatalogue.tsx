@@ -25,12 +25,21 @@ type Game = {
   chapter_title: string;
   questions: GameQuestion[];
 };
+type QuestionResult = {
+  question_id: number;
+  selected_answer: string;
+  is_correct: boolean;
+  correct_option_index: number | null;
+  correct_answer: string | null;
+  explanation?: string;
+};
 type Result = {
   score: number;
   max_score: number;
   correct_count: number;
   incorrect_count: number;
   completion_percentage: number;
+  question_results: QuestionResult[];
 };
 
 function optionText(option: GameQuestion["options"][number]): string {
@@ -114,12 +123,43 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
         <button onClick={() => { setActiveGame(null); setAttemptId(null); setResult(null); }} className="text-sm font-semibold text-blue-700">← All games</button>
         <span className="text-xs text-slate-500">{activeGame.title}</span>
       </div>
-      {result ? <div className="rounded-2xl border border-green-200 bg-white p-6 text-center">
-        <Trophy className="mx-auto text-amber-500" size={36} />
-        <h3 className="mt-3 text-xl font-bold text-slate-900">Game completed!</h3>
-        <p className="mt-2 text-3xl font-bold text-blue-700">{result.score} / {result.max_score}</p>
-        <p className="mt-2 text-sm text-slate-600">{result.correct_count} correct · {result.incorrect_count} incorrect · {result.completion_percentage}%</p>
-        <button onClick={() => { setActiveGame(null); setAttemptId(null); setResult(null); void loadGames(); }} className="mt-5 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white">Back to games</button>
+      {result ? <div className="space-y-5">
+        <div className="rounded-2xl border border-green-200 bg-white p-6 text-center">
+          <Trophy className="mx-auto text-amber-500" size={36} />
+          <h3 className="mt-3 text-xl font-bold text-slate-900">Game completed!</h3>
+          <p className="mt-2 text-3xl font-bold text-blue-700">{result.score} / {result.max_score}</p>
+          <p className="mt-2 text-sm text-slate-600">{result.correct_count} correct · {result.incorrect_count} incorrect · {result.completion_percentage}%</p>
+        </div>
+        <div className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900">Answer review</h3>
+          {activeGame.questions.map((question, index) => {
+            const feedback = result.question_results?.find((item) => item.question_id === question.question_id);
+            return <article key={question.id} className={`rounded-xl border p-4 ${feedback?.is_correct ? "border-green-300 bg-green-50" : "border-red-300 bg-red-50"}`}>
+              <div className="flex items-start gap-2">
+                <span className={`mt-0.5 text-sm font-bold ${feedback?.is_correct ? "text-green-700" : "text-red-700"}`}>{feedback?.is_correct ? "✓ Correct" : "✕ Incorrect"}</span>
+                <p className="font-semibold text-slate-900">Q{index + 1}. {question.prompt}</p>
+              </div>
+              <div className="mt-3 space-y-2">
+                {question.options.map((option, optionIndex) => {
+                  const value = optionText(option);
+                  const isCorrectOption = feedback?.correct_option_index === optionIndex ||
+                    (feedback?.correct_option_index == null && feedback?.correct_answer === value);
+                  const isSelected = feedback?.selected_answer === value;
+                  return <div key={optionIndex} className={`rounded-lg border px-3 py-2 text-sm ${isCorrectOption ? "border-green-400 bg-green-100 text-green-900" : isSelected ? "border-red-400 bg-red-100 text-red-900" : "border-slate-200 bg-white text-slate-700"}`}>
+                    <span className="mr-2 font-semibold">{String.fromCharCode(65 + optionIndex)}.</span>{value}
+                    {isCorrectOption && <span className="ml-2 font-semibold">Correct answer</span>}
+                    {isSelected && !feedback?.is_correct && <span className="ml-2 font-semibold">Your answer</span>}
+                    {isSelected && feedback?.is_correct && <span className="ml-2 font-semibold">Your answer</span>}
+                  </div>;
+                })}
+              </div>
+              {feedback?.explanation && <p className="mt-3 rounded-lg bg-white/80 p-3 text-sm text-slate-700"><strong>Explanation:</strong> {feedback.explanation}</p>}
+            </article>;
+          })}
+        </div>
+        <div className="text-center">
+          <button onClick={() => { setActiveGame(null); setAttemptId(null); setResult(null); void loadGames(); }} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white">Back to games</button>
+        </div>
       </div> : <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
         <div className="mb-5 flex items-center justify-between text-xs text-slate-500"><span>Question {answered + 1} of {activeGame.questions.length}</span><span>{answered} answered</span></div>
         <div className="mb-5 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-blue-600" style={{ width: `${answered / activeGame.questions.length * 100}%` }} /></div>
