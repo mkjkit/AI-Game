@@ -4,10 +4,11 @@
   "source": "Python Programming for School Students, Chapter Three, Sections 3.1–3.2",
   "interaction": {
     "answer_visible_by_default": false,
-    "button_label": "Show Answer",
+    "button_label": "Submit Answer",
     "hide_after_reveal": false,
     "show_explanation_with_answer": true,
-    "per_question_reveal": true
+    "per_question_reveal": true,
+    "question_mode": "single_select_multiple_choice"
   },
   "questions": [
     {
@@ -17,12 +18,12 @@
       "difficulty": "easy",
       "question": "Which number system uses ten symbols (0 to 9)?",
       "options": [
-        "Binary",
-        "Decimal",
-        "Octal",
-        "Decimal (base 10)."
+        "Decimal (base 10).",
+        "Binary (base 2)",
+        "Octal (base 8)",
+        "Decimal (base 10)"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer": "Decimal (base 10).",
       "explanation": "The decimal system has ten digits, from 0 through 9.",
       "answer_visible_by_default": false
@@ -37,12 +38,12 @@
       "explanation": "Each digit's value depends on its position, starting with 10⁰ at the right.",
       "answer_visible_by_default": false,
       "options": [
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
-        "Decimal (base 10).",
-        "0 and 1.",
-        "(10011)₂"
+        "(1010)₂",
+        "(10011)₂",
+        "(11001)₂",
+        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch3-q03",
@@ -51,12 +52,12 @@
       "difficulty": "easy",
       "question": "Which digits are allowed in a binary number?",
       "options": [
-        "0 and 1",
+        "Octal (base 8)",
+        "Decimal (base 10)",
         "0 and 1.",
-        "0 to 7",
-        "0 to 9"
+        "Binary (base 2)"
       ],
-      "correct_option": 1,
+      "correct_option": 2,
       "answer": "0 and 1.",
       "explanation": "Binary is base 2 and uses only two digits, called bits.",
       "answer_visible_by_default": false
@@ -71,12 +72,12 @@
       "explanation": "1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11.",
       "answer_visible_by_default": false,
       "options": [
-        "25",
-        "8 bits.",
+        "(11001)₂",
         "11",
-        "255"
+        "(1010)₂",
+        "(10011)₂"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch3-q05",
@@ -88,12 +89,12 @@
       "explanation": "1×16 + 1×8 + 0×4 + 0×2 + 1×1 = 25.",
       "answer_visible_by_default": false,
       "options": [
-        "11",
-        "8 bits.",
-        "255",
-        "25"
+        "25",
+        "(1010)₂",
+        "(10011)₂",
+        "(11001)₂"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch3-q06",
@@ -105,12 +106,12 @@
       "explanation": "19 = 16 + 2 + 1 = 2⁴ + 2¹ + 2⁰, so the binary digits are 10011.",
       "answer_visible_by_default": false,
       "options": [
-        "(10011)₂",
-        "(101101)₂",
-        "Decimal (base 10).",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
+        "(1010)₂",
+        "(11001)₂",
+        "(1111)₂",
+        "(10011)₂"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch3-q07",
@@ -123,11 +124,11 @@
       "answer_visible_by_default": false,
       "options": [
         "(10011)₂",
+        "(11001)₂",
         "(101101)₂",
-        "Decimal (base 10).",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
+        "(1010)₂"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch3-q08",
@@ -139,12 +140,12 @@
       "explanation": "A byte contains eight binary digits. With eight bits there are 2⁸ = 256 possible bit patterns.",
       "answer_visible_by_default": false,
       "options": [
-        "11",
-        "25",
+        "Decimal (base 10)",
         "8 bits.",
-        "255"
+        "Binary (base 2)",
+        "Octal (base 8)"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch3-q09",
@@ -156,12 +157,12 @@
       "explanation": "Eight bits provide 2⁸ = 256 patterns, representing 0 through 255.",
       "answer_visible_by_default": false,
       "options": [
-        "11",
-        "25",
-        "8 bits.",
-        "255"
+        "255",
+        "Binary (base 2)",
+        "Octal (base 8)",
+        "Decimal (base 10)"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch3-q10",
@@ -173,12 +174,12 @@
       "explanation": "The book illustrates bits using two states (spin-up/spin-down and ON/OFF).",
       "answer_visible_by_default": false,
       "options": [
-        "Because electronic hardware can reliably represent two states, such as ON/OFF or two distinguishable memory states.",
-        "Decimal (base 10).",
-        "No. Python integers can grow beyond 32 or 64 bits, subject to available memory.",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
+        "Binary (base 2)",
+        "Octal (base 8)",
+        "Decimal (base 10)",
+        "Because electronic hardware can reliably represent two states, such as ON/OFF or two distinguishable memory states."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch3-q11",
@@ -190,12 +191,12 @@
       "explanation": "251 = 3×64 + 7×8 + 3, so its octal representation is 373.",
       "answer_visible_by_default": false,
       "options": [
-        "Decimal (base 10).",
+        "(10011)₂",
+        "(11001)₂",
         "(373)₈",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
-        "0 and 1."
+        "(1010)₂"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch3-q12",
@@ -207,12 +208,12 @@
       "explanation": "F represents 15 and B represents 11; 15×16 + 11 = 251.",
       "answer_visible_by_default": false,
       "options": [
-        "Decimal (base 10).",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
+        "(11001)₂",
         "(FB)₁₆",
-        "0 and 1."
+        "(1010)₂",
+        "(10011)₂"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch3-q13",
@@ -224,12 +225,12 @@
       "explanation": "Hexadecimal uses 0–9 followed by A, B, C, D, E and F for values 10–15.",
       "answer_visible_by_default": false,
       "options": [
-        "Decimal (base 10).",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
-        "0 and 1.",
-        "A = 10 and F = 15."
+        "A = 10 and F = 15.",
+        "Binary (base 2)",
+        "Octal (base 8)",
+        "Decimal (base 10)"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch3-q14",
@@ -241,12 +242,12 @@
       "explanation": "1×8¹ + 7×8⁰ = 8 + 7 = 15.",
       "answer_visible_by_default": false,
       "options": [
-        "15",
-        "11",
-        "25",
-        "8 bits."
+        "(1010)₂",
+        "(10011)₂",
+        "(11001)₂",
+        "15"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch3-q15",
@@ -258,12 +259,12 @@
       "explanation": "1×16 + 15 = 31.",
       "answer_visible_by_default": false,
       "options": [
-        "11",
+        "(10011)₂",
+        "(11001)₂",
         "31",
-        "25",
-        "8 bits."
+        "(1010)₂"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch3-q16",
@@ -275,12 +276,12 @@
       "explanation": "The prefix 0b indicates a binary representation. The digits 1100100 represent decimal 100.",
       "answer_visible_by_default": false,
       "options": [
-        "14",
-        "Decimal (base 10).",
+        "Decimal (base 10)",
         "'0b1100100'",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
+        "Binary (base 2)",
+        "Octal (base 8)"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch3-q17",
@@ -292,12 +293,12 @@
       "explanation": "The second argument tells int() to interpret the string in base 2. Binary 1110 equals 8 + 4 + 2 = 14.",
       "answer_visible_by_default": false,
       "options": [
-        "'0b1100100'",
-        "11",
-        "25",
-        "14"
+        "14",
+        "Binary (base 2)",
+        "Octal (base 8)",
+        "Decimal (base 10)"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch3-q18",
@@ -309,12 +310,12 @@
       "explanation": "// gives the integer-division quotient; % gives the remainder.",
       "answer_visible_by_default": false,
       "options": [
-        "4 and 1, respectively.",
-        "72",
-        "Decimal (base 10).",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
+        "4 and 0, respectively.",
+        "5 and 1, respectively.",
+        "3",
+        "4 and 1, respectively."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch3-q19",
@@ -326,12 +327,12 @@
       "explanation": "Integer division is evaluated before addition: 3 // 2 = 1, then 2 + 1 = 3.",
       "answer_visible_by_default": false,
       "options": [
-        "2",
+        "4 and 0, respectively.",
+        "5 and 1, respectively.",
         "3",
-        "11",
-        "25"
+        "4 and 1, respectively."
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch3-q20",
@@ -343,12 +344,12 @@
       "explanation": "Parentheses force addition first: 2 + 3 = 5, then 5 // 2 = 2.",
       "answer_visible_by_default": false,
       "options": [
-        "3",
-        "11",
+        "5 and 1, respectively.",
         "2",
-        "25"
+        "4 and 1, respectively.",
+        "4 and 0, respectively."
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch3-q21",
@@ -360,12 +361,12 @@
       "explanation": "Operators with the same precedence are evaluated left to right: 16 // 4 = 4, then 4 // 2 = 2.",
       "answer_visible_by_default": false,
       "options": [
-        "3",
-        "11",
-        "25",
-        "2"
+        "2",
+        "4 and 1, respectively.",
+        "4 and 0, respectively.",
+        "5 and 1, respectively."
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch3-q22",
@@ -377,12 +378,12 @@
       "explanation": "Exponentiation has higher precedence: 2 ** 3 = 8, then 9 * 8 = 72.",
       "answer_visible_by_default": false,
       "options": [
-        "72",
         "4 and 1, respectively.",
-        "11",
-        "25"
+        "4 and 0, respectively.",
+        "5 and 1, respectively.",
+        "72"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch3-q23",
@@ -394,12 +395,12 @@
       "explanation": "One of the 32 bits is used for the sign in the simplified representation discussed in the book.",
       "answer_visible_by_default": false,
       "options": [
-        "Decimal (base 10).",
+        "Octal (base 8)",
+        "Decimal (base 10)",
         "−2³¹ to 2³¹ − 1, i.e. −2,147,483,648 to 2,147,483,647.",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
-        "0 and 1."
+        "Binary (base 2)"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch3-q24",
@@ -411,12 +412,12 @@
       "explanation": "The chapter contrasts fixed-size integer representations used in many systems with Python's arbitrary-precision integers.",
       "answer_visible_by_default": false,
       "options": [
-        "Because electronic hardware can reliably represent two states, such as ON/OFF or two distinguishable memory states.",
-        "Decimal (base 10).",
+        "Decimal (base 10)",
         "No. Python integers can grow beyond 32 or 64 bits, subject to available memory.",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2."
+        "Binary (base 2)",
+        "Octal (base 8)"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch3-q25",
@@ -428,12 +429,12 @@
       "explanation": "The chapter uses 2¹⁰ = 1024, approximately 10³, for the kilobyte calculation.",
       "answer_visible_by_default": false,
       "options": [
-        "Decimal (base 10).",
-        "4 × 10² + 7 × 10¹ + 2 × 10⁰ = 400 + 70 + 2.",
-        "0 and 1.",
-        "2¹⁰ = 1,024 bytes."
+        "2¹⁰ = 1,024 bytes.",
+        "Binary (base 2)",
+        "Octal (base 8)",
+        "Decimal (base 10)"
       ],
-      "correct_option": 3
+      "correct_option": 0
     }
   ]
 }
