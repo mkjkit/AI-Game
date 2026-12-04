@@ -25,7 +25,7 @@ type Student = {
   class_name: string;
   section: string;
   attempt_count: number;
-  average_score: number;
+  average_percentage: number;
   best_score: number;
 };
 type Dashboard = {
@@ -117,7 +117,7 @@ export default function TeacherDashboardPage() {
                 </tr></thead>
                 <tbody>{data.students.map((student) => <tr key={student.student_id} className="border-t border-slate-100">
                   <td className="px-4 py-3 font-medium text-slate-900">{[student.first_name, student.last_name].filter(Boolean).join(" ") || student.username}</td>
-                  <td className="px-4 py-3">{student.class_name}</td><td className="px-4 py-3">{student.section}</td><td className="px-4 py-3">{student.attempt_count}</td><td className="px-4 py-3">{student.average_score.toFixed(1)}</td><td className="px-4 py-3">{student.best_score}</td>
+                  <td className="px-4 py-3">{student.class_name}</td><td className="px-4 py-3">{student.section}</td><td className="px-4 py-3">{student.attempt_count}</td><td className="px-4 py-3">{student.average_percentage.toFixed(1)}%</td><td className="px-4 py-3">{student.best_score}</td>
                 </tr>)}</tbody>
               </table></div>}
           </section>
