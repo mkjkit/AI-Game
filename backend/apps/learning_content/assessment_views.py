@@ -264,7 +264,6 @@ class GameAttemptSubmitView(APIView):
                 )
                 points = assignment.points if correct else 0
                 score += points
-                max_score += assignment.points
                 correct_count += int(correct)
                 response_rows.append(GameQuestionResponse(
                     attempt=attempt,
