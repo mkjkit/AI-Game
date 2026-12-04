@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.learning_content.models import (
-    Chapter, Course, Flashcard, LearningArea, LearningMaterial, Topic,
+    Chapter, CodingChallenge, Course, Flashcard, LearningArea, LearningMaterial, Question, Topic,
 )
 
 
@@ -133,6 +133,35 @@ class Command(BaseCommand):
                     topic=topic, question=question,
                     defaults={"answer": answer, "hint": "", "order": order, "published": True, "archived": False},
                 )
+                Question.objects.update_or_create(
+                    topic=topic, question_text=question,
+                    defaults={
+                        "question_type": Question.QuestionType.SHORT_ANSWER,
+                        "correct_answer": {"answer": answer},
+                        "explanation": answer,
+                        "difficulty": Question.Difficulty.BEGINNER,
+                        "default_marks": 1,
+                        "published": True,
+                        "archived": False,
+                    },
+                )
+
+            CodingChallenge.objects.update_or_create(
+                topic=topic,
+                title=f"Build a mini webpage: {title}",
+                defaults={
+                    "problem_statement": f"Create a small webpage about the topic '{title}'. Include a meaningful page title, a main heading, at least two paragraphs, and one suitable semantic HTML element. Keep the document structure valid.",
+                    "input_description": "No input is required. Build the page using HTML elements.",
+                    "output_description": "A valid HTML webpage that can be opened in a browser.",
+                    "starter_code": "<!DOCTYPE html>\\n<html lang=\\"en\\">\\n<head>\\n  <meta charset=\\"UTF-8\\">\\n  <title>My Webpage</title>\\n</head>\\n<body>\\n  <!-- Write your HTML here -->\\n</body>\\n</html>",
+                    "hints": ["Start with the HTML5 document structure.", "Use semantic elements where they make sense.", "Check that elements are correctly nested."],
+                    "test_cases": [],
+                    "difficulty": "beginner",
+                    "order": 1,
+                    "published": True,
+                    "archived": False,
+                },
+            )
         self.stdout.write(self.style.SUCCESS(
             f"HTML course ready: {len(CURRICULUM)} chapters, "
             f"{sum(len(item[2]) for item in CURRICULUM)} lessons, "
