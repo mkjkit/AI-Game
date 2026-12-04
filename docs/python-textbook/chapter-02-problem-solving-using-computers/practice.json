@@ -12,8 +12,7 @@
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Checking list elements one by one until the item is found or the list ends.",
-        "A not found result, such as -1."
+        "Checking list elements one by one until the item is found or the list ends."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
@@ -28,12 +27,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "Checking list elements one by one until the item is found or the list ends.",
-        "A not found result, such as -1."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning."
       ],
-      "correct_option": 1,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -48,8 +46,7 @@
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Checking list elements one by one until the item is found or the list ends.",
-        "A not found result, such as -1."
+        "Checking list elements one by one until the item is found or the list ends."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -64,12 +61,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "Checking list elements one by one until the item is found or the list ends.",
-        "A not found result, such as -1."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
-      "correct_option": 3,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -84,8 +80,7 @@
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "A not found result, such as -1.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
@@ -100,12 +95,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "19",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "19"
       ],
-      "correct_option": 1,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -120,8 +114,7 @@
         "167 cm",
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -136,12 +129,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "42",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
-      "correct_option": 3,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -156,8 +148,7 @@
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "3",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
@@ -172,12 +163,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "No",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "No"
       ],
-      "correct_option": 1,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -192,8 +182,7 @@
         "8",
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -208,12 +197,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "Repeatedly divide the sorted search range in half.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
-      "correct_option": 3,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -228,8 +216,7 @@
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Because comparisons rely on sorted order to decide which half can contain the target.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
@@ -244,12 +231,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "6",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "6"
       ],
-      "correct_option": 1,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -264,8 +250,7 @@
         "A whole number greater than 1 with exactly two positive divisors: 1 and itself.",
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -280,12 +265,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "Yes",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
-      "correct_option": 3,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -300,8 +284,7 @@
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "No",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
@@ -316,12 +299,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Yes",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Yes"
       ],
-      "correct_option": 1,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -336,8 +318,7 @@
         "No",
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -352,12 +333,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "If n has a factor greater than its square root, it must have a paired factor smaller than its square root.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
-      "correct_option": 3,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -372,8 +352,7 @@
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "2, 2, 2 and 5",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
@@ -388,12 +367,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "6",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "6"
       ],
-      "correct_option": 1,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -408,8 +386,7 @@
         "12",
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -424,12 +401,11 @@
       "type": "multiple_choice",
       "options": [
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "4",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
-      "correct_option": 3,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -444,8 +420,7 @@
         "A finite sequence of clear, ordered steps for solving a problem.",
         "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Visit every square of the chessboard exactly once.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
       ],
       "correct_option": 2,
       "answer_visible_by_default": false
