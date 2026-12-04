@@ -128,15 +128,25 @@ class Command(BaseCommand):
                     topic=topic, title=lesson_title,
                     defaults={"material_type": kind, "content": body, "code": code, "difficulty": LearningMaterial.Difficulty.BEGINNER, "order": order, "published": True, "archived": False},
                 )
+            # Reuse the other chapter answers as distractors so every chapter
+            # has a complete four-option MCQ set. Keep the correct answer first
+            # for deterministic seeding; the UI still renders radio choices.
+            chapter_answers = [item_answer for _, item_answer in cards]
             for order, (question, answer) in enumerate(cards, start=1):
                 Flashcard.objects.update_or_create(
                     topic=topic, question=question,
                     defaults={"answer": answer, "hint": "", "order": order, "published": True, "archived": False},
                 )
+                distractors = [
+                    candidate for candidate in chapter_answers
+                    if candidate.strip().casefold() != answer.strip().casefold()
+                ]
+                options = [answer] + distractors[:3]
                 Question.objects.update_or_create(
                     topic=topic, question_text=question,
                     defaults={
-                        "question_type": Question.QuestionType.SHORT_ANSWER,
+                        "question_type": Question.QuestionType.MCQ,
+                        "options": options,
                         "correct_answer": {"answer": answer},
                         "explanation": answer,
                         "difficulty": Question.Difficulty.BEGINNER,
