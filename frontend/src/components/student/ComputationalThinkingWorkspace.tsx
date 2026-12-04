@@ -364,7 +364,7 @@ const chapterPacks: Record<number, ChapterPack> = {
     ],
     challenge:"Design a simple plan for a school library system. Break it into at least four smaller tasks. For each task, name the information that is important and one detail that can be ignored.",
     challengeAnswer:"Example: (1) Add books — keep title, author and book ID; ignore cover colour. (2) Register students — keep student ID and name; ignore favourite sport. (3) Issue books — keep book ID, student ID and issue date; ignore book cover design. (4) Return books — keep return date and due date; ignore the student's favourite subject. Combine the tasks and test that a book can be added, issued and returned."
-  },,
+  },
 
   7: {
     title: "Missing Numbers and Pattern Completion", module: "Pattern Recognition",
