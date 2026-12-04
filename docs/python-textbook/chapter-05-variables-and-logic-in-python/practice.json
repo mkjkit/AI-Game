@@ -14,81 +14,137 @@
       "id": "ch5-q01",
       "topic": "Variables",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "According to the chapter, what is a Python variable?",
       "answer": "A name associated with data (an object).",
       "explanation": "The chapter describes a variable as a name associated with data; for example, x=10 associates x with the integer object 10.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "10",
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q02",
       "topic": "Assignment",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "In the statement x = 10, does the = sign mean that x is mathematically equal to 10?",
       "answer": "No. It is the assignment operator; it associates the name x with the object 10.",
       "explanation": "The chapter explicitly distinguishes assignment from mathematical equality.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "No. Python variable names are case-sensitive, so a and A are different names.",
+        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
+        "No. It is the assignment operator; it associates the name x with the object 10.",
+        "Because True is a reserved Python keyword and cannot be assigned to as a variable name."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch5-q03",
       "topic": "Variables",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "After running x = 10, what is the output of typing x?",
       "answer": "10",
       "explanation": "The name x refers to the value 10 until it is reassigned.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "1000",
+        "5.5",
+        "10"
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch5-q04",
       "topic": "Expressions",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If x = 10, what is the result of x**3?",
       "answer": "1000",
       "explanation": "The exponentiation operator ** raises x to the power 3: 10 × 10 × 10.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "1000",
+        "10",
+        "5.5",
+        "A name associated with data (an object)."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch5-q05",
       "topic": "print()",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If x = 10, what does print(x, x**3) display?",
       "answer": "10 1000",
       "explanation": "print() displays both arguments, separated by a space by default.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30.",
+        "A letter (A–Z or a–z) or an underscore (_)."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q06",
       "topic": "Reassignment",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "Run x = 10 followed by x = 5.5. What is the value of x?",
       "answer": "5.5",
       "explanation": "A variable can be reassigned; after the second assignment, x refers to 5.5.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "10",
+        "1000",
+        "5.5",
+        "A name associated with data (an object)."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch5-q07",
       "topic": "Multiple statements",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "What are the values of x, y and z after x=5; y=6; z=x*y?",
       "answer": "x = 5, y = 6, z = 30.",
       "explanation": "Semicolons allow multiple simple statements on one line. The multiplication gives 5 × 6 = 30.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "10 1000",
+        "A letter (A–Z or a–z) or an underscore (_).",
+        "x = 5, y = 6, z = 30."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch5-q08",
       "topic": "Variable names",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "What character may a Python variable name start with?",
       "answer": "A letter (A–Z or a–z) or an underscore (_).",
       "explanation": "A variable name cannot start with a digit.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A letter (A–Z or a–z) or an underscore (_).",
+        "year_beyond_2000",
+        "3sons",
+        "Dollar sign ($)."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch5-q09",
@@ -128,11 +184,18 @@
       "id": "ch5-q11",
       "topic": "Case sensitivity",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "Are a and A the same variable name in Python?",
       "answer": "No. Python variable names are case-sensitive, so a and A are different names.",
       "explanation": "The chapter also gives India and india as different variable names.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "No. It is the assignment operator; it associates the name x with the object 10.",
+        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
+        "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
+        "No. Python variable names are case-sensitive, so a and A are different names."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch5-q12",
@@ -141,12 +204,12 @@
       "type": "multiple_choice",
       "question": "Which character is not allowed inside an ordinary Python variable name?",
       "options": [
+        "Dollar sign ($).",
         "Underscore (_)",
         "Digit (0–9)",
-        "Dollar sign ($)",
-        "Letter"
+        "Dollar sign ($)"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer": "Dollar sign ($).",
       "explanation": "The chapter permits letters, digits and underscore, but not special characters such as $ or %.",
       "answer_visible_by_default": false
@@ -155,61 +218,103 @@
       "id": "ch5-q13",
       "topic": "Keywords",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "What is a Python keyword?",
       "answer": "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
       "explanation": "The chapter uses True as an example of a keyword.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
+        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
+        "No. It is the assignment operator; it associates the name x with the object 10.",
+        "No. Python variable names are case-sensitive, so a and A are different names."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q14",
       "topic": "Keywords",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "Why does the chapter say True = 3 causes a SyntaxError?",
       "answer": "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
       "explanation": "True is one of Python's Boolean values.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
+        "No. It is the assignment operator; it associates the name x with the object 10.",
+        "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
+        "No. Python variable names are case-sensitive, so a and A are different names."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch5-q15",
       "topic": "Boolean variables",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "What two values can a logical (Boolean) variable take?",
       "answer": "True or False.",
       "explanation": "The chapter also calls logical variables Boolean variables, after George Boole.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30.",
+        "True or False."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch5-q16",
       "topic": "Comparisons",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "What is the result of 5 < 6?",
       "answer": "True",
       "explanation": "The expression asks whether 5 is less than 6; the statement is true.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "True",
+        "False",
+        "!=",
+        "A name associated with data (an object)."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch5-q17",
       "topic": "Comparisons",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "What is the result of 5 > 6?",
       "answer": "False",
       "explanation": "The expression asks whether 5 is greater than 6; it is not.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "True",
+        "False",
+        "!=",
+        "A name associated with data (an object)."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q18",
       "topic": "Equality",
       "difficulty": "easy",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "Which operator checks whether two values are equal in Python?",
       "answer": "==",
       "explanation": "A single = assigns a value; == compares two values for equality.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "10 1000",
+        "==",
+        "x = 5, y = 6, z = 30."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch5-q19",
@@ -220,10 +325,10 @@
       "options": [
         "=",
         "==",
-        "!=",
-        ">="
+        ">=",
+        "!="
       ],
-      "correct_option": 2,
+      "correct_option": 3,
       "answer": "!=",
       "explanation": "The chapter lists ==, !=, >, <, >= and <= as comparison operators.",
       "answer_visible_by_default": false
@@ -232,111 +337,188 @@
       "id": "ch5-q20",
       "topic": "Boolean OR",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If month = 5, what is the value of (month == 5) or (month == 6) or (month == 7)?",
       "answer": "True",
       "explanation": "The first condition is true because month is 5. An OR expression is true when at least one condition is true.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "True",
+        "False",
+        "A name associated with data (an object).",
+        "No. It is the assignment operator; it associates the name x with the object 10."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch5-q21",
       "topic": "Boolean AND",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If angles_equal = True and sides_equal = False, what is angles_equal and sides_equal?",
       "answer": "False",
       "explanation": "AND is true only when both operands are true.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "True",
+        "False",
+        "A name associated with data (an object).",
+        "No. It is the assignment operator; it associates the name x with the object 10."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q22",
       "topic": "Boolean NOT",
       "difficulty": "easy",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If is_sick = True, what is not is_sick?",
       "answer": "False",
       "explanation": "NOT reverses a Boolean value: not True is False.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "True",
+        "A name associated with data (an object).",
+        "False",
+        "No. It is the assignment operator; it associates the name x with the object 10."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch5-q23",
       "topic": "XOR",
       "difficulty": "medium",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "When is A XOR B true according to the chapter's truth table?",
       "answer": "When exactly one of A and B is True, but not both.",
       "explanation": "The chapter notes that XOR appears in its truth table but is not available as a Python Boolean operator.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30.",
+        "When exactly one of A and B is True, but not both."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch5-q24",
       "topic": "Operator precedence",
       "difficulty": "medium",
-      "type": "conceptual",
+      "type": "multiple_choice",
       "question": "What is the precedence order of logical operators shown in the chapter, from highest to lowest?",
       "answer": "Comparison operators, then not, then and, then or.",
       "explanation": "Comparison is evaluated first; NOT has higher precedence than AND, and AND has higher precedence than OR.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Comparison operators, then not, then and, then or.",
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch5-q25",
       "topic": "Boolean conversion",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "What does bool(5), bool(-5.0), bool('c') return?",
       "answer": "(True, True, True)",
       "explanation": "The chapter states that nonzero integers and floats, and non-empty strings, have Boolean value True.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "(False, False, False)",
+        "(True, True, True)",
+        "A name associated with data (an object).",
+        "10 1000"
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q26",
       "topic": "Boolean conversion",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "What does bool(0), bool(0.0), bool('') return?",
       "answer": "(False, False, False)",
       "explanation": "Zero, 0.0 and an empty string have Boolean value False.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "(True, True, True)",
+        "A name associated with data (an object).",
+        "(False, False, False)",
+        "10 1000"
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch5-q27",
       "topic": "Boolean expressions",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If P = True and Q = False, what are P and Q, P or Q, and not P?",
       "answer": "False, True, False.",
       "explanation": "True AND False is False; True OR False is True; NOT True is False.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30.",
+        "False, True, False."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch5-q28",
       "topic": "Comparison operators",
       "difficulty": "medium",
-      "type": "python_output",
+      "type": "multiple_choice",
       "question": "If x = 7, evaluate x >= 7 and x != 5.",
       "answer": "True and True.",
       "explanation": "7 is greater than or equal to 7, and 7 is not equal to 5.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "True and True.",
+        "A name associated with data (an object).",
+        "10 1000",
+        "x = 5, y = 6, z = 30."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch5-q29",
       "topic": "Logical variables",
       "difficulty": "medium",
-      "type": "application",
+      "type": "multiple_choice",
       "question": "The chapter defines is_square using angles_equal and sides_equal. If both variables are True, what should is_square be?",
       "answer": "True",
       "explanation": "The chapter's example uses AND: a square is identified when both the equal-angles and equal-sides conditions are true.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "False",
+        "True",
+        "A name associated with data (an object).",
+        "No. It is the assignment operator; it associates the name x with the object 10."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch5-q30",
       "topic": "Logical variables",
       "difficulty": "medium",
-      "type": "application",
+      "type": "multiple_choice",
       "question": "A person is well if she is not sick. If is_sick = False, what should is_well = not(is_sick) produce?",
       "answer": "True",
       "explanation": "NOT reverses False to True, matching the chapter's example.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "False",
+        "A name associated with data (an object).",
+        "True",
+        "No. It is the assignment operator; it associates the name x with the object 10."
+      ],
+      "correct_option": 2
     }
   ]
 }
