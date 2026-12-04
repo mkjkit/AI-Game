@@ -8,30 +8,454 @@
     "show_explanation_with_answer": true
   },
   "questions": [
-    {"id":"ch1-q01","difficulty":"easy","topic":"Computer basics","question":"What is a computer?","answer":"A digital device that stores and processes data","explanation":"The chapter defines a computer as a digital device that stores and processes data. It can be programmed to perform different tasks."},
-    {"id":"ch1-q02","difficulty":"easy","topic":"Programmable devices","question":"What makes a device programmable?","answer":"It can be instructed to perform different tasks","explanation":"A programmable device can perform different tasks by changing the instructions or program given to it."},
-    {"id":"ch1-q03","difficulty":"easy","topic":"Pizza cutter analogy","question":"In the pizza-cutter example, what is the input besides the pizza?","answer":"The number of required pieces","explanation":"The machine receives a full-size pizza and the number of pieces required."},
-    {"id":"ch1-q04","difficulty":"easy","topic":"Hardware","question":"What is computer hardware?","answer":"The physical parts of a computer","explanation":"Hardware refers to the physical components of a computer, such as the CPU, memory, keyboard and screen."},
-    {"id":"ch1-q05","difficulty":"easy","topic":"Laptop components","question":"Which laptop component is used to enter text and commands?","answer":"Keyboard","explanation":"The keyboard is an input device used to enter text, commands and computer programs."},
-    {"id":"ch1-q06","difficulty":"easy","topic":"Laptop components","question":"Which laptop component displays text, images and videos?","answer":"Screen","explanation":"The screen, also called the display monitor, presents output from the computer."},
-    {"id":"ch1-q07","difficulty":"easy","topic":"Laptop components","question":"What does CPU stand for?","answer":"Central Processing Unit","explanation":"CPU stands for Central Processing Unit. It is also called the processor."},
-    {"id":"ch1-q08","difficulty":"easy","topic":"Processor","question":"Name the two broad kinds of operations performed by the processor.","answer":"Logical and arithmetic operations","explanation":"The processor performs logical and arithmetic operations on data."},
-    {"id":"ch1-q09","difficulty":"easy","topic":"Memory","question":"What does RAM stand for?","answer":"Random Access Memory","explanation":"RAM stands for Random Access Memory. It holds data and programs while the computer is powered on."},
-    {"id":"ch1-q10","difficulty":"easy","topic":"Memory","question":"Why is RAM called temporary memory?","answer":"Its data disappears when the computer is shut down","explanation":"RAM is active while the computer is powered on. Its contents are temporary and disappear after shutdown."},
-    {"id":"ch1-q11","difficulty":"easy","topic":"Storage","question":"Which component keeps saved data even when the computer is turned off?","answer":"Hard disk","explanation":"The hard disk is described as permanent storage; data remains there when the computer is turned off."},
-    {"id":"ch1-q12","difficulty":"medium","topic":"RAM and storage","question":"Which memory holds the programs and data that the processor is currently working with?","answer":"RAM","explanation":"Programs and data are transferred from permanent storage to RAM, from where they flow to the processor."},
-    {"id":"ch1-q13","difficulty":"easy","topic":"Motherboard","question":"What is the printed circuit board that holds the processor, memory and I/O controller called?","answer":"Motherboard","explanation":"The motherboard, also called the logicboard, carries key computer units including the processor, memory and I/O controller."},
-    {"id":"ch1-q14","difficulty":"easy","topic":"Buses","question":"What are the thin wires connecting computer devices called?","answer":"Buses","explanation":"The devices are connected through thin wires called buses."},
-    {"id":"ch1-q15","difficulty":"medium","topic":"Computer types","question":"What type of computer is embedded in a car to monitor systems such as the engine and brakes?","answer":"Embedded computer","explanation":"The chapter describes small embedded computers inside home devices and automobiles."},
-    {"id":"ch1-q16","difficulty":"easy","topic":"Hardware and software","question":"What is computer software?","answer":"Programs and data that run on a computer","explanation":"The chapter distinguishes changeable programs and data (software) from physical computer parts (hardware)."},
-    {"id":"ch1-q17","difficulty":"easy","topic":"Operating system","question":"What is the program that keeps a computer functioning and manages its basic operation called?","answer":"Operating system","explanation":"The operating system is loaded into RAM when the computer starts and enables the computer to respond to inputs and run other programs."},
-    {"id":"ch1-q18","difficulty":"easy","topic":"Python","question":"Is Python hardware or software?","answer":"Software","explanation":"Python is software: a programming language and interpreter used to write and execute programs."},
-    {"id":"ch1-q19","difficulty":"medium","topic":"Python","question":"Why is Python recommended as a first programming language in the chapter?","answer":"It is simple and easy to learn","explanation":"The chapter highlights Python's simplicity and its interactive way of developing programs piece by piece."},
-    {"id":"ch1-q20","difficulty":"medium","topic":"Python interpreter","question":"What is an interpreter language in the context of Python?","answer":"A language whose instructions can be executed interactively","explanation":"The Python interpreter lets a learner enter statements and see results immediately, supporting step-by-step experimentation."},
-    {"id":"ch1-q21","difficulty":"easy","topic":"Python modules","question":"Which Python module is used for numerical arrays?","answer":"NumPy","explanation":"NumPy, short for Numerical Python, contains mathematical functions and array operations."},
-    {"id":"ch1-q22","difficulty":"easy","topic":"Python modules","question":"Which Python module helps create plots?","answer":"Matplotlib","explanation":"Matplotlib is the library introduced in the chapter for creating plots."},
-    {"id":"ch1-q23","difficulty":"easy","topic":"Python modules","question":"Which Python module is useful for data analysis?","answer":"Pandas","explanation":"The chapter describes Pandas as useful for data analysis and plotting."},
-    {"id":"ch1-q24","difficulty":"easy","topic":"Python modules","question":"Which Python module can be used to create geometric objects?","answer":"Turtle","explanation":"The Turtle module is used to create geometrical objects."},
-    {"id":"ch1-q25","difficulty":"medium","topic":"Python interaction","question":"What is the output of print(10**2) in Python?","answer":"100","explanation":"The ** operator raises a number to a power. Therefore 10**2 is 10 multiplied by 10, which is 100."}
+    {
+      "id": "ch1-q01",
+      "difficulty": "easy",
+      "topic": "Computer basics",
+      "question": "What is a computer?",
+      "answer": "A digital device that stores and processes data",
+      "explanation": "The chapter defines a computer as a digital device that stores and processes data. It can be programmed to perform different tasks.",
+      "type": "multiple_choice",
+      "options": [
+        "It can be instructed to perform different tasks",
+        "A digital device that stores and processes data",
+        "The number of required pieces",
+        "The physical parts of a computer",
+        "Logical and arithmetic operations"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q02",
+      "difficulty": "easy",
+      "topic": "Programmable devices",
+      "question": "What makes a device programmable?",
+      "answer": "It can be instructed to perform different tasks",
+      "explanation": "A programmable device can perform different tasks by changing the instructions or program given to it.",
+      "type": "multiple_choice",
+      "options": [
+        "It can be instructed to perform different tasks",
+        "A digital device that stores and processes data",
+        "The number of required pieces",
+        "The physical parts of a computer",
+        "Logical and arithmetic operations"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q03",
+      "difficulty": "easy",
+      "topic": "Pizza cutter analogy",
+      "question": "In the pizza-cutter example, what is the input besides the pizza?",
+      "answer": "The number of required pieces",
+      "explanation": "The machine receives a full-size pizza and the number of pieces required.",
+      "type": "multiple_choice",
+      "options": [
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The physical parts of a computer",
+        "The number of required pieces",
+        "Logical and arithmetic operations"
+      ],
+      "correct_option": 3,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q04",
+      "difficulty": "easy",
+      "topic": "Hardware",
+      "question": "What is computer hardware?",
+      "answer": "The physical parts of a computer",
+      "explanation": "Hardware refers to the physical components of a computer, such as the CPU, memory, keyboard and screen.",
+      "type": "multiple_choice",
+      "options": [
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The physical parts of a computer",
+        "The number of required pieces",
+        "Logical and arithmetic operations"
+      ],
+      "correct_option": 2,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q05",
+      "difficulty": "easy",
+      "topic": "Laptop components",
+      "question": "Which laptop component is used to enter text and commands?",
+      "answer": "Keyboard",
+      "explanation": "The keyboard is an input device used to enter text, commands and computer programs.",
+      "type": "multiple_choice",
+      "options": [
+        "Screen",
+        "Keyboard",
+        "Central Processing Unit",
+        "Random Access Memory",
+        "Hard disk"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q06",
+      "difficulty": "easy",
+      "topic": "Laptop components",
+      "question": "Which laptop component displays text, images and videos?",
+      "answer": "Screen",
+      "explanation": "The screen, also called the display monitor, presents output from the computer.",
+      "type": "multiple_choice",
+      "options": [
+        "Screen",
+        "Keyboard",
+        "Central Processing Unit",
+        "Random Access Memory",
+        "Hard disk"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q07",
+      "difficulty": "easy",
+      "topic": "Laptop components",
+      "question": "What does CPU stand for?",
+      "answer": "Central Processing Unit",
+      "explanation": "CPU stands for Central Processing Unit. It is also called the processor.",
+      "type": "multiple_choice",
+      "options": [
+        "Keyboard",
+        "Screen",
+        "Random Access Memory",
+        "Central Processing Unit",
+        "Hard disk"
+      ],
+      "correct_option": 3,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q08",
+      "difficulty": "easy",
+      "topic": "Processor",
+      "question": "Name the two broad kinds of operations performed by the processor.",
+      "answer": "Logical and arithmetic operations",
+      "explanation": "The processor performs logical and arithmetic operations on data.",
+      "type": "multiple_choice",
+      "options": [
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "Logical and arithmetic operations",
+        "The number of required pieces",
+        "The physical parts of a computer"
+      ],
+      "correct_option": 2,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q09",
+      "difficulty": "easy",
+      "topic": "Memory",
+      "question": "What does RAM stand for?",
+      "answer": "Random Access Memory",
+      "explanation": "RAM stands for Random Access Memory. It holds data and programs while the computer is powered on.",
+      "type": "multiple_choice",
+      "options": [
+        "Its data disappears when the computer is shut down",
+        "Random Access Memory",
+        "Keyboard",
+        "Screen",
+        "Central Processing Unit"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q10",
+      "difficulty": "easy",
+      "topic": "Memory",
+      "question": "Why is RAM called temporary memory?",
+      "answer": "Its data disappears when the computer is shut down",
+      "explanation": "RAM is active while the computer is powered on. Its contents are temporary and disappear after shutdown.",
+      "type": "multiple_choice",
+      "options": [
+        "Its data disappears when the computer is shut down",
+        "Random Access Memory",
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q11",
+      "difficulty": "easy",
+      "topic": "Storage",
+      "question": "Which component keeps saved data even when the computer is turned off?",
+      "answer": "Hard disk",
+      "explanation": "The hard disk is described as permanent storage; data remains there when the computer is turned off.",
+      "type": "multiple_choice",
+      "options": [
+        "Keyboard",
+        "Screen",
+        "Central Processing Unit",
+        "Hard disk",
+        "Random Access Memory"
+      ],
+      "correct_option": 3,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q12",
+      "difficulty": "medium",
+      "topic": "RAM and storage",
+      "question": "Which memory holds the programs and data that the processor is currently working with?",
+      "answer": "RAM",
+      "explanation": "Programs and data are transferred from permanent storage to RAM, from where they flow to the processor.",
+      "type": "multiple_choice",
+      "options": [
+        "Keyboard",
+        "Screen",
+        "RAM",
+        "Central Processing Unit",
+        "Random Access Memory"
+      ],
+      "correct_option": 2,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q13",
+      "difficulty": "easy",
+      "topic": "Motherboard",
+      "question": "What is the printed circuit board that holds the processor, memory and I/O controller called?",
+      "answer": "Motherboard",
+      "explanation": "The motherboard, also called the logicboard, carries key computer units including the processor, memory and I/O controller.",
+      "type": "multiple_choice",
+      "options": [
+        "Keyboard",
+        "Motherboard",
+        "Screen",
+        "Central Processing Unit",
+        "Random Access Memory"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q14",
+      "difficulty": "easy",
+      "topic": "Buses",
+      "question": "What are the thin wires connecting computer devices called?",
+      "answer": "Buses",
+      "explanation": "The devices are connected through thin wires called buses.",
+      "type": "multiple_choice",
+      "options": [
+        "Buses",
+        "Keyboard",
+        "Screen",
+        "Central Processing Unit",
+        "Random Access Memory"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q15",
+      "difficulty": "medium",
+      "topic": "Computer types",
+      "question": "What type of computer is embedded in a car to monitor systems such as the engine and brakes?",
+      "answer": "Embedded computer",
+      "explanation": "The chapter describes small embedded computers inside home devices and automobiles.",
+      "type": "multiple_choice",
+      "options": [
+        "Keyboard",
+        "Screen",
+        "Central Processing Unit",
+        "Embedded computer",
+        "Random Access Memory"
+      ],
+      "correct_option": 3,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q16",
+      "difficulty": "easy",
+      "topic": "Hardware and software",
+      "question": "What is computer software?",
+      "answer": "Programs and data that run on a computer",
+      "explanation": "The chapter distinguishes changeable programs and data (software) from physical computer parts (hardware).",
+      "type": "multiple_choice",
+      "options": [
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "Programs and data that run on a computer",
+        "The number of required pieces",
+        "The physical parts of a computer"
+      ],
+      "correct_option": 2,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q17",
+      "difficulty": "easy",
+      "topic": "Operating system",
+      "question": "What is the program that keeps a computer functioning and manages its basic operation called?",
+      "answer": "Operating system",
+      "explanation": "The operating system is loaded into RAM when the computer starts and enables the computer to respond to inputs and run other programs.",
+      "type": "multiple_choice",
+      "options": [
+        "Keyboard",
+        "Operating system",
+        "Screen",
+        "Central Processing Unit",
+        "Random Access Memory"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q18",
+      "difficulty": "easy",
+      "topic": "Python",
+      "question": "Is Python hardware or software?",
+      "answer": "Software",
+      "explanation": "Python is software: a programming language and interpreter used to write and execute programs.",
+      "type": "multiple_choice",
+      "options": [
+        "Software",
+        "It is simple and easy to learn",
+        "Keyboard",
+        "Screen",
+        "Central Processing Unit"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q19",
+      "difficulty": "medium",
+      "topic": "Python",
+      "question": "Why is Python recommended as a first programming language in the chapter?",
+      "answer": "It is simple and easy to learn",
+      "explanation": "The chapter highlights Python's simplicity and its interactive way of developing programs piece by piece.",
+      "type": "multiple_choice",
+      "options": [
+        "Software",
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "It is simple and easy to learn",
+        "The number of required pieces"
+      ],
+      "correct_option": 3,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q20",
+      "difficulty": "medium",
+      "topic": "Python interpreter",
+      "question": "What is an interpreter language in the context of Python?",
+      "answer": "A language whose instructions can be executed interactively",
+      "explanation": "The Python interpreter lets a learner enter statements and see results immediately, supporting step-by-step experimentation.",
+      "type": "multiple_choice",
+      "options": [
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "A language whose instructions can be executed interactively",
+        "The number of required pieces",
+        "The physical parts of a computer"
+      ],
+      "correct_option": 2,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q21",
+      "difficulty": "easy",
+      "topic": "Python modules",
+      "question": "Which Python module is used for numerical arrays?",
+      "answer": "NumPy",
+      "explanation": "NumPy, short for Numerical Python, contains mathematical functions and array operations.",
+      "type": "multiple_choice",
+      "options": [
+        "Matplotlib",
+        "NumPy",
+        "Pandas",
+        "Turtle",
+        "Keyboard"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q22",
+      "difficulty": "easy",
+      "topic": "Python modules",
+      "question": "Which Python module helps create plots?",
+      "answer": "Matplotlib",
+      "explanation": "Matplotlib is the library introduced in the chapter for creating plots.",
+      "type": "multiple_choice",
+      "options": [
+        "Matplotlib",
+        "NumPy",
+        "Pandas",
+        "Turtle",
+        "Keyboard"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q23",
+      "difficulty": "easy",
+      "topic": "Python modules",
+      "question": "Which Python module is useful for data analysis?",
+      "answer": "Pandas",
+      "explanation": "The chapter describes Pandas as useful for data analysis and plotting.",
+      "type": "multiple_choice",
+      "options": [
+        "NumPy",
+        "Matplotlib",
+        "Turtle",
+        "Pandas",
+        "Keyboard"
+      ],
+      "correct_option": 3,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q24",
+      "difficulty": "easy",
+      "topic": "Python modules",
+      "question": "Which Python module can be used to create geometric objects?",
+      "answer": "Turtle",
+      "explanation": "The Turtle module is used to create geometrical objects.",
+      "type": "multiple_choice",
+      "options": [
+        "NumPy",
+        "Matplotlib",
+        "Turtle",
+        "Pandas",
+        "Keyboard"
+      ],
+      "correct_option": 2,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": "ch1-q25",
+      "difficulty": "medium",
+      "topic": "Python interaction",
+      "question": "What is the output of print(10**2) in Python?",
+      "answer": "100",
+      "explanation": "The ** operator raises a number to a power. Therefore 10**2 is 10 multiplied by 10, which is 100.",
+      "type": "multiple_choice",
+      "options": [
+        "None of these",
+        "100",
+        "All of these",
+        "The opposite result"
+      ],
+      "correct_option": 1,
+      "answer_visible_by_default": false
+    }
   ]
 }
