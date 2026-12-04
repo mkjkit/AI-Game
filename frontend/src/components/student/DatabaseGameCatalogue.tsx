@@ -45,6 +45,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
   const [activeGame, setActiveGame] = useState<Game | null>(null);
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [questionIndex, setQuestionIndex] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [hintVisible, setHintVisible] = useState(false);
@@ -73,6 +74,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
     setError("");
     setResult(null);
     setAnswers({});
+    setQuestionIndex(0);
     setHintVisible(false);
     try {
       const { data } = await api.post(`/learning/games/${game.id}/start/`);
@@ -106,8 +108,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
   if (loading) return <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500"><LoaderCircle className="animate-spin" size={18} />Loading games from the question bank…</div>;
 
   if (activeGame) {
-    const currentIndex = activeGame.questions.findIndex((item) => !answers[item.question_id]);
-    const answered = Object.keys(answers).length;
+    const answered = Object.values(answers).filter(Boolean).length;
     return <section className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <button onClick={() => { setActiveGame(null); setAttemptId(null); setResult(null); }} className="text-sm font-semibold text-blue-700">← All games</button>
@@ -123,7 +124,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
         <div className="mb-5 flex items-center justify-between text-xs text-slate-500"><span>Question {answered + 1} of {activeGame.questions.length}</span><span>{answered} answered</span></div>
         <div className="mb-5 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-blue-600" style={{ width: `${answered / activeGame.questions.length * 100}%` }} /></div>
         {activeGame.questions.map((question, index) => (
-          <div key={question.id} className={index === currentIndex ? "block" : "hidden"}>
+          <div key={question.id} className={index === questionIndex ? "block" : "hidden"}>
             <h3 className="text-lg font-semibold leading-8 text-slate-900">{question.prompt}</h3>
             {question.code_snippet && <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-emerald-100"><code>{question.code_snippet}</code></pre>}
             <div className="mt-5 space-y-3">
@@ -137,9 +138,9 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
             </div>
             {question.hint && <div className="mt-4"><button onClick={() => setHintVisible((old) => !old)} className="text-sm font-medium text-amber-700">{hintVisible ? "Hide hint" : "Need a hint?"}</button>{hintVisible && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{question.hint}</p>}</div>}
             <div className="mt-6 flex justify-between gap-3">
-              <button disabled={index === 0} onClick={() => { const previous = activeGame.questions[index - 1]; const next = { ...answers }; if (previous && !next[previous.question_id]) next[previous.question_id] = ""; setAnswers(next); }} className="rounded-lg border border-slate-200 px-4 py-2 text-sm disabled:opacity-40">Previous</button>
+              <button disabled={index === 0} onClick={() => setQuestionIndex((value) => Math.max(0, value - 1)) className="rounded-lg border border-slate-200 px-4 py-2 text-sm disabled:opacity-40">Previous</button>
               {index < activeGame.questions.length - 1
-                ? <button disabled={!answers[question.question_id]} onClick={() => { const next = activeGame.questions[index + 1]; setAnswers((old) => ({ ...old, [next.question_id]: old[next.question_id] ?? "" })); }} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Next question</button>
+                ? <button disabled={!answers[question.question_id]} onClick={() => setQuestionIndex((value) => Math.min(activeGame.questions.length - 1, value + 1)) className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Next question</button>
                 : <button onClick={() => void submitGame()} disabled={submitting} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{submitting ? "Submitting…" : "Submit game"}</button>}
             </div>
           </div>
