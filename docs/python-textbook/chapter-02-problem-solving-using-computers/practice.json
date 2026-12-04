@@ -26,7 +26,7 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "Because a computer follows instructions exactly and cannot guess the intended meaning.",
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Because computers understand vague instructions better than people.",
         "Because precise instructions make a program run without any input.",
         "Because computers automatically correct every missing step."
@@ -77,7 +77,7 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A not-found result, such as -1.",
+        "A not found result, such as -1.",
         "The index of the last element in the list.",
         "Zero, because the item is not at the first position.",
         "The first item in the list."
@@ -213,7 +213,7 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "Because comparisons use sorted order to decide which half can contain the target.",
+        "Because comparisons rely on sorted order to decide which half can contain the target.",
         "Because binary search can work only when every value is unique.",
         "Because sorting makes the list contain twice as many elements.",
         "Because binary search always starts by checking the final element."
