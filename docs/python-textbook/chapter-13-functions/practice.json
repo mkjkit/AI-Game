@@ -1,0 +1,185 @@
+{
+  "chapter": 13,
+  "title": "Functions in Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch13-q01",
+      "question": "What is the main purpose of a function in Python?",
+      "type": "multiple_choice",
+      "options": [
+        "To repeat code automatically forever",
+        "To group reusable instructions under a name",
+        "To store only numbers",
+        "To stop a program"
+      ],
+      "correct_option": 1,
+      "answer": "To group reusable instructions under a name",
+      "answer_visible_by_default": false,
+      "explanation": "A function groups instructions so they can be called whenever needed.",
+      "difficulty": "easy",
+      "topic": "function purpose"
+    },
+    {
+      "id": "ch13-q02",
+      "question": "Which keyword is used to define a function?",
+      "type": "multiple_choice",
+      "options": [
+        "func",
+        "define",
+        "def",
+        "function"
+      ],
+      "correct_option": 2,
+      "answer": "def",
+      "answer_visible_by_default": false,
+      "explanation": "Python uses the def keyword to start a function definition.",
+      "difficulty": "easy",
+      "topic": "def keyword"
+    },
+    {
+      "id": "ch13-q03",
+      "question": "Which statement calls the function named greet?",
+      "type": "multiple_choice",
+      "options": [
+        "def greet()",
+        "call greet",
+        "greet()",
+        "run greet"
+      ],
+      "correct_option": 2,
+      "answer": "greet()",
+      "answer_visible_by_default": false,
+      "explanation": "Writing the function name followed by parentheses calls it.",
+      "difficulty": "easy",
+      "topic": "function call"
+    },
+    {
+      "id": "ch13-q04",
+      "question": "What is a parameter?",
+      "type": "multiple_choice",
+      "options": [
+        "A value returned by a function",
+        "A variable listed in a function definition",
+        "A Python keyword",
+        "A comment inside a function"
+      ],
+      "correct_option": 1,
+      "answer": "A variable listed in a function definition",
+      "answer_visible_by_default": false,
+      "explanation": "Parameters receive values supplied when a function is called.",
+      "difficulty": "easy",
+      "topic": "parameters"
+    },
+    {
+      "id": "ch13-q05",
+      "question": "What does the return statement do?",
+      "type": "multiple_choice",
+      "options": [
+        "Displays text on the screen",
+        "Repeats the function",
+        "Sends a result back to the caller",
+        "Defines a parameter"
+      ],
+      "correct_option": 2,
+      "answer": "Sends a result back to the caller",
+      "answer_visible_by_default": false,
+      "explanation": "return sends a value from the function back to the code that called it.",
+      "difficulty": "easy",
+      "topic": "return"
+    },
+    {
+      "id": "ch13-q06",
+      "question": "What is the output of this code?",
+      "type": "multiple_choice",
+      "options": [
+        "2",
+        "5",
+        "7",
+        "12"
+      ],
+      "correct_option": 2,
+      "answer": "7",
+      "answer_visible_by_default": false,
+      "explanation": "The function returns 5 + 2, which is 7.",
+      "difficulty": "medium",
+      "topic": "return value",
+      "code_snippet": "def add(a, b):\n    return a + b\nprint(add(5, 2))"
+    },
+    {
+      "id": "ch13-q07",
+      "question": "What happens if a function has no return statement?",
+      "type": "multiple_choice",
+      "options": [
+        "It always returns 0",
+        "It returns None by default",
+        "It causes a syntax error",
+        "It returns False"
+      ],
+      "correct_option": 1,
+      "answer": "It returns None by default",
+      "answer_visible_by_default": false,
+      "explanation": "A Python function without an explicit return value returns None.",
+      "difficulty": "medium",
+      "topic": "default return"
+    },
+    {
+      "id": "ch13-q08",
+      "question": "Which is a valid function with a default parameter?",
+      "type": "multiple_choice",
+      "options": [
+        "def greet(name='Sam'):\n    print(name)",
+        "def greet(name='Sam')\n    print(name)",
+        "function greet(name='Sam'):",
+        "def greet = (name='Sam'):"
+      ],
+      "correct_option": 0,
+      "answer": "def greet(name='Sam'):\n    print(name)",
+      "answer_visible_by_default": false,
+      "explanation": "A default parameter is assigned in the function header, followed by a colon and an indented body.",
+      "difficulty": "medium",
+      "topic": "default parameter"
+    },
+    {
+      "id": "ch13-q09",
+      "question": "What will this code print?",
+      "type": "multiple_choice",
+      "options": [
+        "Hello",
+        "Hi",
+        "Nothing",
+        "NameError"
+      ],
+      "correct_option": 1,
+      "answer": "Hi",
+      "answer_visible_by_default": false,
+      "explanation": "The argument 'Hi' is passed to the parameter message, so the function prints Hi.",
+      "difficulty": "medium",
+      "topic": "argument",
+      "code_snippet": "def show(message):\n    print(message)\nshow('Hi')"
+    },
+    {
+      "id": "ch13-q10",
+      "question": "A variable created inside a function is normally called what?",
+      "type": "multiple_choice",
+      "options": [
+        "Global variable",
+        "Local variable",
+        "Module variable",
+        "Class variable"
+      ],
+      "correct_option": 1,
+      "answer": "Local variable",
+      "answer_visible_by_default": false,
+      "explanation": "A variable assigned inside a function is local to that function unless declared otherwise.",
+      "difficulty": "medium",
+      "topic": "local scope"
+    }
+  ]
+}
