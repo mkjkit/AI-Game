@@ -44,6 +44,25 @@ class GameCatalogSerializer(serializers.ModelSerializer):
         ).select_related("question").order_by("sequence", "id")
         return GameQuestionPublicSerializer(assignments, many=True).data
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data["configuration"] = _public_game_config(data.get("configuration", {}))
+        return data
+
+
+def _public_game_config(value):
+    """Strip answer-bearing keys from nested game configuration before delivery."""
+    blocked = ("answer", "correct", "solution", "expected")
+    if isinstance(value, dict):
+        return {
+            key: _public_game_config(item)
+            for key, item in value.items()
+            if not any(term in str(key).casefold() for term in blocked)
+        }
+    if isinstance(value, list):
+        return [_public_game_config(item) for item in value]
+    return value
+
 
 class GameAttemptHistorySerializer(serializers.ModelSerializer):
     game_title = serializers.CharField(source="game.title", read_only=True)
