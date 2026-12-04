@@ -1,7 +1,7 @@
-# Database Basics — Chapters 2–28 Publishing Plan
+# Database Basics — Chapters 2–48 Publishing Plan
 
 Branch: feature/database-basics-course
-Status: Chapter 1 remains published; Chapters 2–28 are draft-first.
+Status: Chapter 1 remains published; Chapters 2–48 are managed by the extended seeder; Chapter 1 remains unchanged.
 
 ## Publishing waves
 - Wave A — SQL foundations: Chapters 2–9
@@ -9,6 +9,9 @@ Status: Chapter 1 remains published; Chapters 2–28 are draft-first.
 - Wave C — Database programming: Chapters 14–18
 - Wave D — Design, performance and operations: Chapters 19–23
 - Wave E — Application development capstone: Chapters 24–28
+- Wave F — Data operations and advanced PostgreSQL: Chapters 29–36
+- Wave G — Security, deployment and application quality: Chapters 37–44
+- Wave H — Advanced Django, analytics and production capstone: Chapters 45–48
 
 ## Chapter sequence
 2. PostgreSQL Environment Setup — install/verify PostgreSQL, pgAdmin, psql, create smart_school.
@@ -39,6 +42,28 @@ Status: Chapter 1 remains published; Chapters 2–28 are draft-first.
 27. Frontend Connection: HTML or React — API calls, forms, validation, loading/error states.
 28. Complete School Management Application — integrate students, teachers, classes, attendance, exams and marks.
 
+
+29. Importing and Exporting Data — CSV, psql/pgAdmin import tools, validation.
+30. JSON and JSONB in PostgreSQL — JSON/JSONB, extraction, containment and updates.
+31. Full-Text Search — tsvector, tsquery, ranking and GIN indexes.
+32. Sequences and Identity Columns — sequences, identity columns, inspection and reset.
+33. Advanced Data Types — UUID, arrays, enums, range and network types.
+34. Partitioning Large Tables — partitioning concepts, range/list partitions and maintenance.
+35. PostgreSQL Performance Tuning — EXPLAIN ANALYZE, statistics, VACUUM and query patterns.
+36. Backup and Point-in-Time Recovery — logical/physical backup concepts, restore, WAL and recovery.
+37. Roles, Schemas and Row-Level Security — schemas, grants, role inheritance and RLS.
+38. Database Migrations and Version Control — versioned schema changes, safe rollout and rollback.
+39. Database Testing and Data Integrity — constraints, transactional tests and edge cases.
+40. PostgreSQL Extensions — discover, enable and use extensions.
+41. Connection Pooling and Database Connections — connection lifecycle, pools, limits and timeouts.
+42. Monitoring and Database Maintenance — activity, locks, database size, VACUUM and ANALYZE.
+43. Replication and High Availability Basics — streaming replication, read replicas, failover and lag.
+44. Application Security and SQL Injection Prevention — parameterized SQL, least privilege and secrets.
+45. Django ORM: Advanced Queries — related-object loading, annotations, transactions and bulk operations.
+46. Building Reports and Analytics — reporting queries, views and dashboard datasets.
+47. Deploying a PostgreSQL Application — environment settings, migrations and operational readiness.
+48. Capstone: Production-Ready School Database — schema, integrated workflows, testing, security and reporting.
+
 ## Minimum release gate per topic
 - Clear learning objective and beginner-friendly explanation.
 - PostgreSQL example with expected result and common mistakes.
@@ -48,4 +73,4 @@ Status: Chapter 1 remains published; Chapters 2–28 are draft-first.
 - Review SQL on PostgreSQL, verify answer keys, test student UI, then publish.
 
 ## Safe seeding policy
-Run the new command without flags to create unpublished draft chapters. Review before using --publish. Chapter 1 is not modified.
+Run the seeder without flags to create or refresh drafts. Use --chapter N --publish to publish one chapter, or --chapter 3 through --chapter 48 in controlled batches. Chapter 1 is not modified. The seeder explicitly enforces publication on chapters, topics, materials, flashcards, questions, quizzes and games.
