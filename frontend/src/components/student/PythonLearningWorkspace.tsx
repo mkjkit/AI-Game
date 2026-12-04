@@ -10,6 +10,7 @@ import {
 import api from "@/services/api";
 import ChapterOneGames from "@/components/student/ChapterOneGames";
 import ChapterGames from "@/components/student/ChapterGames";
+import ChapterGames6to9 from "@/components/student/ChapterGames6to9";
 
 type Material = {
   id: number; title: string; material_type: string; content: unknown;
@@ -211,6 +212,9 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
     if (section === "games" && chapter?.chapter_number === 1) return <ChapterOneGames />;
     if (section === "games" && chapter?.chapter_number && chapter.chapter_number >= 2 && chapter.chapter_number <= 5) {
       return <ChapterGames chapterNumber={chapter.chapter_number as 2 | 3 | 4 | 5} />;
+    }
+    if (section === "games" && chapter?.chapter_number && chapter.chapter_number >= 6 && chapter.chapter_number <= 9) {
+      return <ChapterGames6to9 chapterNumber={chapter.chapter_number as 6 | 7 | 8 | 9} />;
     }
     if (activityLoading) return <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500"><LoaderCircle className="animate-spin" size={18} />Loading this section…</div>;
     if (section === "code-lab") return <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
