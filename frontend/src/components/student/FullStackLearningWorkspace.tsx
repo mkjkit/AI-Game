@@ -65,7 +65,7 @@ const projectGuides:ProjectGuide[] = [
 ];
 const flowNodes = ["Student action","React frontend","HTTP request / JSON","Django REST API","Validation + business rules","Django ORM","PostgreSQL database","HTTP response / JSON","React updates the screen"];
 
-export default function FullStackLearningWorkspace({selectedChapterId=null}:{selectedChapterId?:number|null}){
+export default function FullStackLearningWorkspace({selectedChapterId=null,projectsOnly=false}:{selectedChapterId?:number|null;projectsOnly?:boolean}){
  const [chapters,setChapters]=useState<Chapter[]>([]);
  const [chapterId,setChapterId]=useState<number|null>(selectedChapterId);
  const [topicId,setTopicId]=useState<number|null>(null);
@@ -122,7 +122,7 @@ export default function FullStackLearningWorkspace({selectedChapterId=null}:{sel
 
  if(loading)return <div className="rounded-2xl border bg-white p-8 text-sm text-slate-500">Loading Full Stack course…</div>;
  if(error)return <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{error}</div>;
- return <div className="min-h-screen bg-slate-50 lg:flex">{sidebar}<main className="min-w-0 flex-1 mx-auto max-w-6xl p-4 sm:p-7">{activeProject?renderProjectGuide(selectedProject??projectGuides[0]):chapterId===null?renderProjectLanding():<>
+ return projectsOnly ? <main className="mx-auto w-full max-w-6xl p-4 sm:p-7">{activeProject?renderProjectGuide(selectedProject??projectGuides[0]):renderProjectLanding()}</main> : <div className="min-h-screen bg-slate-50 lg:flex">{sidebar}<main className="min-w-0 flex-1 mx-auto max-w-6xl p-4 sm:p-7">{activeProject?renderProjectGuide(selectedProject??projectGuides[0]):chapterId===null?renderProjectLanding():<>
   <div className="mb-6"><p className="text-sm font-medium text-indigo-700">Beginner · Full Stack</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Full Stack</h1><p className="mt-2 text-base text-slate-600">Discover how frontend, backend, APIs, databases, ORM and MVC work together to build a complete application.</p><div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50 p-4 text-sm leading-6 text-indigo-950"><strong>Our running example:</strong> A school library application where students search for books and request to borrow them. Each chapter explains another part of how this application works.</div></div>
   {chapter&&<div className="mb-5 flex flex-wrap gap-2">{chapter.topics.map(t=><button key={t.id} onClick={()=>{setTopicId(t.id);setTab("learn");}} className={`rounded-full px-3 py-1.5 text-sm ${topicId===t.id?"bg-indigo-600 text-white":"bg-white text-slate-600 ring-1 ring-slate-200"}`}>{t.title}</button>)}</div>}
   <div className="mb-6 grid grid-cols-3 gap-2 sm:grid-cols-6">{tabs.map(({id,label,icon:Icon})=><button key={id} onClick={()=>setTab(id)} className={`flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-xs font-semibold ${tab===id?"border-indigo-200 bg-indigo-50 text-indigo-800":"border-slate-200 bg-white text-slate-600 hover:bg-indigo-50"}`}><Icon size={19}/>{label}</button>)}</div>
