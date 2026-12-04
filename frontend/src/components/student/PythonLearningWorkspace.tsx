@@ -210,7 +210,7 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
   function renderActivities() {
     if (section === "games" && chapter?.chapter_number === 1) return <ChapterOneGames />;
     if (section === "games" && chapter?.chapter_number && chapter.chapter_number >= 2 && chapter.chapter_number <= 17) {
-      return <DatabaseGameCatalogue chapterNumber={chapter.chapter_number} />;
+      return course ? <DatabaseGameCatalogue chapterNumber={chapter.chapter_number} courseId={course.id} /> : <EmptyState message="Loading course details…" />;
     }
     if (activityLoading) return <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500"><LoaderCircle className="animate-spin" size={18} />Loading this section…</div>;
     if (section === "code-lab") return <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
