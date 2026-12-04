@@ -1,0 +1,183 @@
+{
+  "chapter": 9,
+  "title": "Solving Problems Using Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch9-q01",
+      "question": "What should a programmer generally do before writing code to solve a problem?",
+      "type": "multiple_choice",
+      "options": [
+        "Start typing code immediately.",
+        "Understand the problem and design an algorithm.",
+        "Choose variable names before reading the problem.",
+        "Run random examples until one works."
+      ],
+      "correct_option": 1,
+      "answer": "Understand the problem and design an algorithm.",
+      "answer_visible_by_default": false,
+      "explanation": "A clear problem understanding and algorithm help avoid unnecessary coding errors.",
+      "difficulty": "easy",
+      "topic": "problem solving"
+    },
+    {
+      "id": "ch9-q02",
+      "question": "Which condition is necessary for an integer n greater than 1 to be prime?",
+      "type": "multiple_choice",
+      "options": [
+        "It is odd.",
+        "It has no positive divisors other than 1 and itself.",
+        "It is divisible by 2.",
+        "It has exactly two digits."
+      ],
+      "correct_option": 1,
+      "answer": "It has no positive divisors other than 1 and itself.",
+      "answer_visible_by_default": false,
+      "explanation": "A prime number has exactly two distinct positive divisors: 1 and itself.",
+      "difficulty": "easy",
+      "topic": "prime numbers"
+    },
+    {
+      "id": "ch9-q03",
+      "question": "Why is it sufficient to test possible factors only up to √n when checking primality?",
+      "type": "multiple_choice",
+      "options": [
+        "All factors are smaller than √n.",
+        "If n has a factor greater than √n, its paired factor is less than √n.",
+        "A prime number is always less than √n.",
+        "The square root is always an integer."
+      ],
+      "correct_option": 1,
+      "answer": "If n has a factor greater than √n, its paired factor is less than √n.",
+      "answer_visible_by_default": false,
+      "explanation": "Factors occur in pairs; if both were greater than √n, their product would exceed n.",
+      "difficulty": "medium",
+      "topic": "primality test"
+    },
+    {
+      "id": "ch9-q04",
+      "question": "What should a primality test do when it finds an integer i greater than 1 that divides n exactly?",
+      "type": "multiple_choice",
+      "options": [
+        "Declare n as prime.",
+        "Continue testing every larger integer.",
+        "Declare n as not prime.",
+        "Change n to i."
+      ],
+      "correct_option": 2,
+      "answer": "Declare n as not prime.",
+      "answer_visible_by_default": false,
+      "explanation": "A divisor other than 1 and n proves that n is composite.",
+      "difficulty": "easy",
+      "topic": "primality test"
+    },
+    {
+      "id": "ch9-q05",
+      "question": "What is the best-case number of comparisons for a linear search when the target is the first item?",
+      "type": "multiple_choice",
+      "options": [
+        "0",
+        "1",
+        "n",
+        "n/2"
+      ],
+      "correct_option": 1,
+      "answer": "1",
+      "answer_visible_by_default": false,
+      "explanation": "The first comparison finds the target immediately.",
+      "difficulty": "easy",
+      "topic": "linear search"
+    },
+    {
+      "id": "ch9-q06",
+      "question": "What is the worst-case number of comparisons for linear search in a list of n items?",
+      "type": "multiple_choice",
+      "options": [
+        "1",
+        "log₂(n)",
+        "n",
+        "n²"
+      ],
+      "correct_option": 2,
+      "answer": "n",
+      "answer_visible_by_default": false,
+      "explanation": "The target may be last or absent, requiring inspection of all n items.",
+      "difficulty": "easy",
+      "topic": "linear search"
+    },
+    {
+      "id": "ch9-q07",
+      "question": "What requirement must be met before using binary search on a list?",
+      "type": "multiple_choice",
+      "options": [
+        "The list must contain only strings.",
+        "The list must be sorted.",
+        "The list must have an even length.",
+        "The list must contain unique values."
+      ],
+      "correct_option": 1,
+      "answer": "The list must be sorted.",
+      "answer_visible_by_default": false,
+      "explanation": "Binary search relies on sorted order to discard half the remaining search range each step.",
+      "difficulty": "easy",
+      "topic": "binary search"
+    },
+    {
+      "id": "ch9-q08",
+      "question": "Approximately how many comparisons does binary search need in the worst case for 16 sorted items?",
+      "type": "multiple_choice",
+      "options": [
+        "At most 4",
+        "At most 5",
+        "At most 8",
+        "At most 16"
+      ],
+      "correct_option": 1,
+      "answer": "At most 5",
+      "answer_visible_by_default": false,
+      "explanation": "In the worst case, binary search may need one comparison at each level: for 16 items, that is at most 5 comparisons.",
+      "difficulty": "medium",
+      "topic": "binary search"
+    },
+    {
+      "id": "ch9-q09",
+      "question": "What is the main operation performed by bubble sort in each pass?",
+      "type": "multiple_choice",
+      "options": [
+        "Select a random element as pivot.",
+        "Compare adjacent elements and swap them when they are in the wrong order.",
+        "Divide the list into two equal halves.",
+        "Search for a value without changing the list."
+      ],
+      "correct_option": 1,
+      "answer": "Compare adjacent elements and swap them when they are in the wrong order.",
+      "answer_visible_by_default": false,
+      "explanation": "Bubble sort repeatedly compares neighboring items and swaps out-of-order pairs.",
+      "difficulty": "easy",
+      "topic": "bubble sort"
+    },
+    {
+      "id": "ch9-q10",
+      "question": "What is the result of sorting [8, 3, 6] in ascending order?",
+      "type": "multiple_choice",
+      "options": [
+        "[8, 6, 3]",
+        "[3, 6, 8]",
+        "[3, 8, 6]",
+        "[6, 3, 8]"
+      ],
+      "correct_option": 1,
+      "answer": "[3, 6, 8]",
+      "answer_visible_by_default": false,
+      "explanation": "Ascending order arranges values from smallest to largest.",
+      "difficulty": "easy",
+      "topic": "sorting"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "chapter": 15,
+  "title": "File Handling in Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch15-q01",
+      "question": "Which built-in function is used to open a file?",
+      "type": "multiple_choice",
+      "options": [
+        "file()",
+        "open()",
+        "read()",
+        "load()"
+      ],
+      "correct_option": 1,
+      "answer": "open()",
+      "answer_visible_by_default": false,
+      "explanation": "open() opens a file and returns a file object.",
+      "difficulty": "easy",
+      "topic": "open"
+    },
+    {
+      "id": "ch15-q02",
+      "question": "Which file mode is used to read an existing file?",
+      "type": "multiple_choice",
+      "options": [
+        "w",
+        "a",
+        "r",
+        "x"
+      ],
+      "correct_option": 2,
+      "answer": "r",
+      "answer_visible_by_default": false,
+      "explanation": "The r mode opens a file for reading.",
+      "difficulty": "easy",
+      "topic": "read mode"
+    },
+    {
+      "id": "ch15-q03",
+      "question": "Which mode opens a file for writing and replaces existing content?",
+      "type": "multiple_choice",
+      "options": [
+        "r",
+        "w",
+        "a",
+        "x"
+      ],
+      "correct_option": 1,
+      "answer": "w",
+      "answer_visible_by_default": false,
+      "explanation": "The w mode writes to a file and truncates existing content.",
+      "difficulty": "easy",
+      "topic": "write mode"
+    },
+    {
+      "id": "ch15-q04",
+      "question": "Which method reads the entire remaining file content as one string?",
+      "type": "multiple_choice",
+      "options": [
+        "read()",
+        "readline()",
+        "write()",
+        "close()"
+      ],
+      "correct_option": 0,
+      "answer": "read()",
+      "answer_visible_by_default": false,
+      "explanation": "read() returns the remaining file content as a string.",
+      "difficulty": "easy",
+      "topic": "read method"
+    },
+    {
+      "id": "ch15-q05",
+      "question": "What does readline() return?",
+      "type": "multiple_choice",
+      "options": [
+        "Every line as a list",
+        "One line from the file",
+        "The file name",
+        "The file size"
+      ],
+      "correct_option": 1,
+      "answer": "One line from the file",
+      "answer_visible_by_default": false,
+      "explanation": "readline() reads one line at a time.",
+      "difficulty": "easy",
+      "topic": "readline"
+    },
+    {
+      "id": "ch15-q06",
+      "question": "Why is the with statement useful when working with files?",
+      "type": "multiple_choice",
+      "options": [
+        "It encrypts the file",
+        "It closes the file automatically after the block",
+        "It deletes the file",
+        "It changes file format"
+      ],
+      "correct_option": 1,
+      "answer": "It closes the file automatically after the block",
+      "answer_visible_by_default": false,
+      "explanation": "A with block manages the file context and closes it when the block exits.",
+      "difficulty": "medium",
+      "topic": "with statement"
+    },
+    {
+      "id": "ch15-q07",
+      "question": "Which method writes a string to an open file?",
+      "type": "multiple_choice",
+      "options": [
+        "append()",
+        "put()",
+        "write()",
+        "send()"
+      ],
+      "correct_option": 2,
+      "answer": "write()",
+      "answer_visible_by_default": false,
+      "explanation": "The write() method writes the supplied string to the file.",
+      "difficulty": "easy",
+      "topic": "write method"
+    },
+    {
+      "id": "ch15-q08",
+      "question": "What does file mode 'a' mean?",
+      "type": "multiple_choice",
+      "options": [
+        "Read only",
+        "Append to the end of a file",
+        "Create a read-only copy",
+        "Always erase the file"
+      ],
+      "correct_option": 1,
+      "answer": "Append to the end of a file",
+      "answer_visible_by_default": false,
+      "explanation": "Append mode adds new content at the end and creates the file if it does not exist.",
+      "difficulty": "medium",
+      "topic": "append mode"
+    },
+    {
+      "id": "ch15-q09",
+      "question": "What is the output if a file contains the text 'Python' and this code runs?",
+      "type": "multiple_choice",
+      "options": [
+        "Python",
+        "6",
+        "P",
+        "Error"
+      ],
+      "correct_option": 1,
+      "answer": "6",
+      "answer_visible_by_default": false,
+      "explanation": "len(f.read()) counts the six characters in the word Python.",
+      "difficulty": "medium",
+      "topic": "file length",
+      "code_snippet": "with open('note.txt', 'r') as f:\n    print(len(f.read()))"
+    },
+    {
+      "id": "ch15-q10",
+      "question": "What should a program generally do after finishing file operations when it did not use with?",
+      "type": "multiple_choice",
+      "options": [
+        "Call close()",
+        "Call open() again",
+        "Rename the file",
+        "Delete the file"
+      ],
+      "correct_option": 0,
+      "answer": "Call close()",
+      "answer_visible_by_default": false,
+      "explanation": "Calling close() releases the file resource; with handles this automatically.",
+      "difficulty": "easy",
+      "topic": "close"
+    }
+  ]
+}

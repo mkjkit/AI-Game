@@ -1,0 +1,438 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is an algorithm?",
+      "answer": "A finite sequence of clear, ordered steps for solving a problem.",
+      "explanation": "An algorithm describes the steps needed to solve a problem.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "A finite sequence of clear, ordered steps for solving a problem.",
+        "A computer program that runs forever without stopping.",
+        "A list of random actions performed without a goal.",
+        "A description of the computer's physical components."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 2,
+      "question": "Why should instructions to a computer be precise and unambiguous?",
+      "answer": "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+      "explanation": "Clear steps prevent the computer from interpreting instructions incorrectly.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
+        "Because computers understand vague instructions better than people.",
+        "Because precise instructions make a program run without any input.",
+        "Because computers automatically correct every missing step."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 3,
+      "question": "Write the indices of Rohit, Sita, Ahilya and Laxmi in that order, starting at zero.",
+      "answer": "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
+      "explanation": "List indexing starts at zero in this example.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
+        "Rohit: 1, Sita: 2, Ahilya: 3, Laxmi: 4.",
+        "Rohit: 0, Sita: 2, Ahilya: 4, Laxmi: 6.",
+        "Rohit: 3, Sita: 2, Ahilya: 1, Laxmi: 0."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 4,
+      "question": "What is linear search?",
+      "answer": "Checking list elements one by one until the item is found or the list ends.",
+      "explanation": "Linear search examines elements sequentially.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Checking list elements one by one until the item is found or the list ends.",
+        "Checking only the first and last elements of a list.",
+        "Dividing an unsorted list into two equal parts repeatedly.",
+        "Sorting the list before comparing every pair of elements."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 5,
+      "question": "What should a search return when the requested item is absent?",
+      "answer": "A not found result, such as -1.",
+      "explanation": "The result must clearly indicate that no matching item exists.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "A not found result, such as -1.",
+        "The index of the last element in the list.",
+        "Zero, because the item is not at the first position.",
+        "The first item in the list."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 6,
+      "question": "What is the largest number in 12, 7, 19, 4, 15?",
+      "answer": "19",
+      "explanation": "Compare each value with the current largest value.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "19",
+        "15",
+        "12",
+        "7"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 7,
+      "question": "What is the tallest height in 151, 160, 154, 167, 162 centimetres?",
+      "answer": "167 cm",
+      "explanation": "The maximum of the five heights is 167 cm.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "167 cm",
+        "162 cm",
+        "160 cm",
+        "154 cm"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 8,
+      "question": "What is the largest number in 31, 8, 25, 42, 17, 39?",
+      "answer": "42",
+      "explanation": "The largest value encountered is 42.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "42",
+        "39",
+        "31",
+        "25"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 9,
+      "question": "In [Aman, Diya, Kabir, Mira, Neha], what is Mira's zero-based index?",
+      "answer": "3",
+      "explanation": "The indices are 0, 1, 2, 3 and 4.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 10,
+      "question": "In [Aman, Diya, Kabir, Mira, Neha], is Ravi present?",
+      "answer": "No",
+      "explanation": "Ravi does not appear in the list.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "No",
+        "Yes, because every name is assumed to be present.",
+        "Yes, because Ravi is alphabetically before Neha.",
+        "It cannot be determined without sorting the list."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 11,
+      "question": "What is the worst-case number of sequential guesses in a linear search of eight items?",
+      "answer": "8",
+      "explanation": "In the worst case every item is checked.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "8",
+        "7",
+        "4",
+        "3"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 12,
+      "question": "What is the main idea of binary search?",
+      "answer": "Repeatedly divide the sorted search range in half.",
+      "explanation": "Each comparison discards about half of the remaining range.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Repeatedly divide the sorted search range in half.",
+        "Check every element from the beginning to the end.",
+        "Swap neighbouring elements until the list is sorted.",
+        "Choose a random element and stop after one comparison."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 13,
+      "question": "Why must data be ordered for ordinary binary search?",
+      "answer": "Because comparisons rely on sorted order to decide which half can contain the target.",
+      "explanation": "Without sorted order, discarding one half may discard the target.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Because comparisons rely on sorted order to decide which half can contain the target.",
+        "Because binary search can work only when every value is unique.",
+        "Because sorting makes the list contain twice as many elements.",
+        "Because binary search always starts by checking the final element."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 14,
+      "question": "A hidden number is from 1 to 8. The answers to <=4, <=6 and =5 are No, Yes and No. What is it?",
+      "answer": "6",
+      "explanation": "It is greater than 4, no greater than 6, and not 5.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 15,
+      "question": "What is a prime number?",
+      "answer": "A whole number greater than 1 with exactly two positive divisors: 1 and itself.",
+      "explanation": "A prime has no other positive divisors.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "A whole number greater than 1 with exactly two positive divisors: 1 and itself.",
+        "Any whole number that is divisible by 2.",
+        "A whole number that has exactly three positive divisors.",
+        "Any number that can be written as a product of two different numbers."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 16,
+      "question": "Is 17 prime?",
+      "answer": "Yes",
+      "explanation": "No integer from 2 up to the square root of 17 divides it.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Yes",
+        "No, because 17 is divisible by 3.",
+        "No, because every odd number is composite.",
+        "It is neither prime nor composite because it is odd."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 17,
+      "question": "Is 21 prime?",
+      "answer": "No",
+      "explanation": "21 is divisible by 3 and 7.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "No",
+        "Yes, because 21 is odd.",
+        "Yes, because 21 is greater than 20.",
+        "It is prime because it has exactly two digits."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 18,
+      "question": "Is 29 prime?",
+      "answer": "Yes",
+      "explanation": "Testing possible divisors 2, 3, 4 and 5 finds none.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Yes",
+        "No, because 29 is divisible by 2.",
+        "No, because 29 is divisible by 3.",
+        "It is composite because it is an odd number."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 19,
+      "question": "Is 35 prime?",
+      "answer": "No",
+      "explanation": "35 is divisible by 5 and 7.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "No",
+        "Yes, because 35 ends in 5 but is odd.",
+        "Yes, because 35 is greater than  prime number 29.",
+        "It is prime because it is not divisible by 2."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 20,
+      "question": "Why is it sufficient to test possible prime divisors up to the square root of n?",
+      "answer": "If n has a factor greater than its square root, it must have a paired factor smaller than its square root.",
+      "explanation": "A composite number always has a factor at or below its square root.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "If n has a factor greater than its square root, it must have a paired factor smaller than its square root.",
+        "Every number greater than its square root is prime.",
+        "A number has no factors greater than its square root.",
+        "The square root of n is always the largest factor of n."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 21,
+      "question": "What are the prime factors of 40, including repeated factors?",
+      "answer": "2, 2, 2 and 5",
+      "explanation": "40 = 2 × 2 × 2 × 5.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "2, 2, 2 and 5",
+        "2, 4 and 5",
+        "2, 2 and 10",
+        "4, 10 and 1"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 22,
+      "question": "What is the GCD of 12 and 18?",
+      "answer": "6",
+      "explanation": "The greatest positive integer dividing both numbers is 6.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "6",
+        "3",
+        "12",
+        "30"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 23,
+      "question": "What is the LCM of 4 and 6?",
+      "answer": "12",
+      "explanation": "12 is the smallest positive number divisible by both 4 and 6.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "12",
+        "10",
+        "18",
+        "24"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 24,
+      "question": "How many queens are placed in the four-queens problem?",
+      "answer": "4",
+      "explanation": "The problem places four queens on a 4 by 4 chessboard.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    },
+    {
+      "id": 25,
+      "question": "What is the goal of a knight's tour?",
+      "answer": "Visit every square of the chessboard exactly once.",
+      "explanation": "A tour is a sequence of legal knight moves that visits each square once.",
+      "difficulty": "easy",
+      "topic": "Chapter 2 — Problem Solving",
+      "type": "multiple_choice",
+      "options": [
+        "Visit every square of the chessboard exactly once.",
+        "Capture every opposing piece on the chessboard.",
+        "Move the knight to the same square after every turn.",
+        "Visit only the four corner squares of the chessboard."
+      ],
+      "correct_option": 0,
+      "answer_visible_by_default": false
+    }
+  ],
+  "chapter": 2,
+  "title": "Problem Solving Using Computers",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  }
+}

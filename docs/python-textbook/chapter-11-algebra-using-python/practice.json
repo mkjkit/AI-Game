@@ -1,0 +1,183 @@
+{
+  "chapter": 11,
+  "title": "Algebra Using Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch11-q01",
+      "question": "What is the Python operator for exponentiation?",
+      "type": "multiple_choice",
+      "options": [
+        "^",
+        "//",
+        "**",
+        "%%"
+      ],
+      "correct_option": 2,
+      "answer": "**",
+      "answer_visible_by_default": false,
+      "explanation": "Python uses ** for powers, for example 2**3 evaluates to 8.",
+      "difficulty": "easy",
+      "topic": "exponentiation"
+    },
+    {
+      "id": "ch11-q02",
+      "question": "What is the value of 2**6?",
+      "type": "multiple_choice",
+      "options": [
+        "12",
+        "32",
+        "64",
+        "128"
+      ],
+      "correct_option": 2,
+      "answer": "64",
+      "answer_visible_by_default": false,
+      "explanation": "2 raised to the sixth power is 64.",
+      "difficulty": "easy",
+      "topic": "powers"
+    },
+    {
+      "id": "ch11-q03",
+      "question": "Which NumPy function gives the base-2 logarithm?",
+      "type": "multiple_choice",
+      "options": [
+        "log10()",
+        "log2()",
+        "exp()",
+        "sqrt()"
+      ],
+      "correct_option": 1,
+      "answer": "log2()",
+      "answer_visible_by_default": false,
+      "explanation": "log2(y) returns the exponent to which 2 must be raised to obtain y.",
+      "difficulty": "easy",
+      "topic": "logarithms"
+    },
+    {
+      "id": "ch11-q04",
+      "question": "If y = 10**0.6, which expression approximately recovers 0.6?",
+      "type": "multiple_choice",
+      "options": [
+        "log2(y)",
+        "log(y)",
+        "log10(y)",
+        "exp(y)"
+      ],
+      "correct_option": 2,
+      "answer": "log10(y)",
+      "answer_visible_by_default": false,
+      "explanation": "log10 is the inverse of raising 10 to a power.",
+      "difficulty": "medium",
+      "topic": "logarithms"
+    },
+    {
+      "id": "ch11-q05",
+      "question": "What is the value of exp(log(5)) for positive 5 using natural logarithm functions?",
+      "type": "multiple_choice",
+      "options": [
+        "0",
+        "1",
+        "5",
+        "25"
+      ],
+      "correct_option": 2,
+      "answer": "5",
+      "answer_visible_by_default": false,
+      "explanation": "exp and natural log are inverse functions for positive real inputs.",
+      "difficulty": "medium",
+      "topic": "exponential and logarithm"
+    },
+    {
+      "id": "ch11-q06",
+      "question": "In NumPy trigonometric functions, what unit is used for angles?",
+      "type": "multiple_choice",
+      "options": [
+        "Degrees",
+        "Radians",
+        "Gradians only",
+        "Revolutions"
+      ],
+      "correct_option": 1,
+      "answer": "Radians",
+      "answer_visible_by_default": false,
+      "explanation": "NumPy sin, cos and related functions expect angles in radians.",
+      "difficulty": "easy",
+      "topic": "trigonometry"
+    },
+    {
+      "id": "ch11-q07",
+      "question": "What is sin(pi/2) approximately equal to?",
+      "type": "multiple_choice",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "-1"
+      ],
+      "correct_option": 2,
+      "answer": "1",
+      "answer_visible_by_default": false,
+      "explanation": "π/2 radians is 90 degrees, and sine of 90 degrees is 1.",
+      "difficulty": "easy",
+      "topic": "sine"
+    },
+    {
+      "id": "ch11-q08",
+      "question": "Which function computes the inverse sine in NumPy?",
+      "type": "multiple_choice",
+      "options": [
+        "sin()",
+        "arcsin()",
+        "cos()",
+        "arccos()"
+      ],
+      "correct_option": 1,
+      "answer": "arcsin()",
+      "answer_visible_by_default": false,
+      "explanation": "arcsin returns an angle whose sine is the supplied value.",
+      "difficulty": "easy",
+      "topic": "inverse trigonometry"
+    },
+    {
+      "id": "ch11-q09",
+      "question": "Which library is commonly used in the textbook examples for numerical arrays and mathematical functions?",
+      "type": "multiple_choice",
+      "options": [
+        "Turtle",
+        "NumPy",
+        "tkinter",
+        "sqlite3"
+      ],
+      "correct_option": 1,
+      "answer": "NumPy",
+      "answer_visible_by_default": false,
+      "explanation": "NumPy supplies arrays and mathematical functions used in these examples.",
+      "difficulty": "easy",
+      "topic": "NumPy"
+    },
+    {
+      "id": "ch11-q10",
+      "question": "Which plotting command is commonly used to draw y against x in Matplotlib-style pylab examples?",
+      "type": "multiple_choice",
+      "options": [
+        "draw(x, y)",
+        "graph(x, y)",
+        "plot(x, y)",
+        "showline(x, y)"
+      ],
+      "correct_option": 2,
+      "answer": "plot(x, y)",
+      "answer_visible_by_default": false,
+      "explanation": "plot(x, y) creates a plot of y values against corresponding x values.",
+      "difficulty": "easy",
+      "topic": "plotting"
+    }
+  ]
+}

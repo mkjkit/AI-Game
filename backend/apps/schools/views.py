@@ -8,7 +8,7 @@ import secrets
 import string
 
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Avg, Max
 from django.contrib.auth import get_user_model
 from rest_framework.parsers import MultiPartParser, FormParser
 
@@ -431,7 +431,7 @@ class StudentCSVImportView(APIView):
         "section",
         "student_first_name",
         "parent_name",
-        "parent_email",
+        "parent_phone",
     ]
 
     def post(self, request):
@@ -527,7 +527,10 @@ class StudentCSVImportView(APIView):
                 last_name = row.get("student_last_name", "")
                 parent_name = row.get("parent_name", "")
                 parent_email = row.get("parent_email", "").lower()
-                parent_phone = row.get("parent_phone", "")
+                parent_phone = "".join(
+                    character for character in row.get("parent_phone", "")
+                    if character.isdigit()
+                )
                 relationship = row.get("relationship", "GUARDIAN").upper()
 
                 if not all([username, first_name, parent_name, parent_email]):
@@ -563,9 +566,22 @@ class StudentCSVImportView(APIView):
                         is_active=True,
                     )
 
-                    parent = User.objects.filter(
-                        email__iexact=parent_email
-                    ).first()
+                    # Match an existing parent by normalized phone number
+                    # within this school. This allows one parent account to
+                    # be linked to multiple children in the same CSV or later imports.
+                    parent = None
+                    existing_links = ParentStudentLink.objects.filter(
+                        school=school
+                    ).select_related("parent")
+
+                    for existing_link in existing_links:
+                        linked_phone = "".join(
+                            character for character in (existing_link.parent_phone or "")
+                            if character.isdigit()
+                        )
+                        if linked_phone == parent_phone:
+                            parent = existing_link.parent
+                            break
 
                     parent_created = False
                     parent_password = None
@@ -573,14 +589,22 @@ class StudentCSVImportView(APIView):
                     if parent:
                         if parent.role != User.Role.PARENT:
                             raise ValueError(
-                                "Parent email belongs to a non-parent account."
+                                "The phone number is already linked to a non-parent account."
                             )
                     else:
                         parent_password = generate_temporary_password()
                         names = parent_name.split(maxsplit=1)
+                        username_base = f"parent_{parent_phone[-10:]}"
+                        parent_username = username_base
+                        while User.objects.filter(
+                            username__iexact=parent_username
+                        ).exists():
+                            parent_username = (
+                                f"{username_base}_{secrets.token_hex(3)}"
+                            )
 
                         parent = User.objects.create_user(
-                            username=generate_parent_username(User, parent_email),
+                            username=parent_username,
                             email=parent_email,
                             first_name=names[0],
                             last_name=names[1] if len(names) > 1 else "",
@@ -661,7 +685,7 @@ class StudentCSVImportView(APIView):
         "section",
         "student_first_name",
         "parent_name",
-        "parent_email",
+        "parent_phone",
     ]
 
     def post(self, request):
@@ -760,7 +784,10 @@ class StudentCSVImportView(APIView):
                 last_name = row.get("student_last_name", "")
                 parent_name = row.get("parent_name", "")
                 parent_email = row.get("parent_email", "").lower()
-                parent_phone = row.get("parent_phone", "")
+                parent_phone = "".join(
+                    character for character in row.get("parent_phone", "")
+                    if character.isdigit()
+                )
                 relationship = row.get("relationship", "GUARDIAN").upper()
 
                 if not all([
@@ -770,7 +797,7 @@ class StudentCSVImportView(APIView):
                     section_name,
                     first_name,
                     parent_name,
-                    parent_email,
+                    parent_phone,
                 ]):
                     raise ValueError("One or more required fields are empty.")
 
@@ -859,9 +886,21 @@ class StudentCSVImportView(APIView):
                         status=StudentEnrollment.Status.ACTIVE,
                     )
 
-                    parent = User.objects.filter(
-                        email__iexact=parent_email
-                    ).first()
+                    # Reuse a parent account when this phone number is
+                    # already linked to a child in this school.
+                    parent = None
+                    existing_links = ParentStudentLink.objects.filter(
+                        school=school
+                    ).select_related("parent")
+
+                    for existing_link in existing_links:
+                        linked_phone = "".join(
+                            character for character in (existing_link.parent_phone or "")
+                            if character.isdigit()
+                        )
+                        if linked_phone == parent_phone:
+                            parent = existing_link.parent
+                            break
 
                     parent_created = False
                     parent_password = None
@@ -869,14 +908,22 @@ class StudentCSVImportView(APIView):
                     if parent:
                         if parent.role != User.Role.PARENT:
                             raise ValueError(
-                                "Parent email belongs to a non-parent account."
+                                "This phone number is linked to a non-parent account."
                             )
                     else:
                         parent_password = generate_temporary_password()
                         names = parent_name.split(maxsplit=1)
+                        username_base = f"parent_{parent_phone[-10:]}"
+                        parent_username = username_base
+                        while User.objects.filter(
+                            username__iexact=parent_username
+                        ).exists():
+                            parent_username = (
+                                f"{username_base}_{secrets.token_hex(3)}"
+                            )
 
                         parent = User.objects.create_user(
-                            username=generate_parent_username(User, parent_email),
+                            username=parent_username,
                             email=parent_email,
                             first_name=names[0],
                             last_name=names[1] if len(names) > 1 else "",
@@ -1269,3 +1316,231 @@ class TeacherAssignmentView(APIView):
         )
 
 
+
+
+class TeacherDashboardView(APIView):
+    """Teacher-scoped overview of assigned classes and enrolled learners."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        User = get_user_model()
+        if request.user.role != User.Role.TEACHER:
+            return Response({"detail": "Teacher access required."}, status=status.HTTP_403_FORBIDDEN)
+
+        assignments = TeacherAssignment.objects.filter(
+            teacher=request.user,
+            is_active=True,
+            school__status=School.Status.APPROVED,
+        ).select_related(
+            "school", "academic_session", "school_class", "section"
+        ).order_by("academic_session__start_date", "school_class__grade_level", "subject_name")
+
+        from apps.learning_content.models import GameAttempt
+
+        assignment_rows = []
+        all_student_ids = set()
+        enrollment_scope = Q(pk__in=[])
+        for assignment in assignments:
+            enrollments = StudentEnrollment.objects.filter(
+                school=assignment.school,
+                academic_session=assignment.academic_session,
+                school_class=assignment.school_class,
+                status=StudentEnrollment.Status.ACTIVE,
+                student__is_active=True,
+            ).select_related("student", "section")
+            if assignment.section_id:
+                enrollments = enrollments.filter(section_id=assignment.section_id)
+
+            student_ids = list(enrollments.values_list("student_id", flat=True))
+            all_student_ids.update(student_ids)
+            scope = Q(school=assignment.school, academic_session=assignment.academic_session, school_class=assignment.school_class, status=StudentEnrollment.Status.ACTIVE)
+            if assignment.section_id:
+                scope &= Q(section_id=assignment.section_id)
+            enrollment_scope |= scope
+            attempts = GameAttempt.objects.filter(
+                student_id__in=student_ids,
+                status=GameAttempt.Status.COMPLETED,
+            )
+            attempt_stats = attempts.aggregate(
+                attempts=Count("id"),
+                average_score=Avg("score"),
+                average_max_score=Avg("max_score"),
+            )
+            average_percentage = (
+                (attempt_stats["average_score"] or 0) * 100.0 / attempt_stats["average_max_score"]
+                if attempt_stats["average_max_score"] else 0
+            )
+            assignment_rows.append({
+                "assignment_id": assignment.id,
+                "academic_session": assignment.academic_session.name,
+                "class_name": assignment.school_class.name,
+                "grade_level": assignment.school_class.grade_level,
+                "section": assignment.section.name if assignment.section_id else "All sections",
+                "subject_name": assignment.subject_name,
+                "student_count": len(student_ids),
+                "completed_game_attempts": attempt_stats["attempts"] or 0,
+                "average_score": round(attempt_stats["average_score"] or 0, 2),
+                "average_percentage": round(average_percentage, 2),
+            })
+
+        students = []
+        if all_student_ids:
+            student_enrollments = StudentEnrollment.objects.filter(
+                student_id__in=all_student_ids,
+            ).filter(enrollment_scope).select_related("student", "school_class", "section").order_by(
+                "school_class__grade_level", "section__name", "student__first_name"
+            )
+            seen = set()
+            for enrollment in student_enrollments:
+                if enrollment.student_id in seen:
+                    continue
+                seen.add(enrollment.student_id)
+                attempts = GameAttempt.objects.filter(
+                    student_id=enrollment.student_id,
+                    status=GameAttempt.Status.COMPLETED,
+                )
+                aggregate = attempts.aggregate(
+                    total=Count("id"),
+                    average_score=Avg("score"),
+                    average_max_score=Avg("max_score"),
+                    best=Max("score"),
+                )
+                average_percentage = (
+                    aggregate["average_score"] * 100.0 / aggregate["average_max_score"]
+                    if aggregate["average_max_score"] else 0
+                )
+                students.append({
+                    "student_id": enrollment.student_id,
+                    "first_name": enrollment.student.first_name,
+                    "last_name": enrollment.student.last_name,
+                    "username": enrollment.student.username,
+                    "class_name": enrollment.school_class.name,
+                    "section": enrollment.section.name,
+                    "attempt_count": aggregate["total"] or 0,
+                    "average_percentage": round(average_percentage, 2),
+                    "best_score": aggregate["best"] or 0,
+                })
+
+        total_attempts = sum(row["completed_game_attempts"] for row in assignment_rows)
+        return Response({
+            "teacher": {
+                "first_name": request.user.first_name,
+                "last_name": request.user.last_name,
+                "username": request.user.username,
+            },
+            "summary": {
+                "assigned_classes": len(assignment_rows),
+                "students": len(all_student_ids),
+                "completed_game_attempts": total_attempts,
+            },
+            "assignments": assignment_rows,
+            "students": students,
+        })
+
+
+class ParentDashboardView(APIView):
+    """Return learning information only for children linked to the signed-in parent."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        User = get_user_model()
+        if request.user.role != User.Role.PARENT:
+            return Response(
+                {"detail": "Parent access required."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        from apps.learning_content.models import GameAttempt
+
+        links = ParentStudentLink.objects.filter(
+            parent=request.user,
+            is_active=True,
+            student__is_active=True,
+            school__status=School.Status.APPROVED,
+        ).select_related(
+            "school", "student"
+        ).order_by("student__first_name", "student__last_name")
+
+        children = []
+        recent_attempts = []
+        total_attempts = 0
+        total_completed = 0
+
+        for link in links:
+            attempts = GameAttempt.objects.filter(student=link.student)
+            completed = attempts.filter(status=GameAttempt.Status.COMPLETED)
+            stats = completed.aggregate(
+                count=Count("id"),
+                average_score=Avg("score"),
+                average_max_score=Avg("max_score"),
+            )
+            average_percentage = (
+                stats["average_score"] * 100.0 / stats["average_max_score"]
+                if stats["average_max_score"] else 0
+            )
+            enrollment = StudentEnrollment.objects.filter(
+                school=link.school,
+                student=link.student,
+                status=StudentEnrollment.Status.ACTIVE,
+            ).select_related("school_class", "section", "academic_session").order_by(
+                "-academic_session__start_date"
+            ).first()
+
+            child_attempts = list(
+                completed.select_related("game").order_by("-completed_at", "-id")[:5]
+            )
+            for attempt in child_attempts:
+                recent_attempts.append({
+                    "student_name": " ".join(
+                        part for part in [link.student.first_name, link.student.last_name]
+                        if part
+                    ) or link.student.username,
+                    "game_title": attempt.game.title,
+                    "score": attempt.score,
+                    "max_score": attempt.max_score,
+                    "percentage": round(
+                        attempt.score * 100.0 / attempt.max_score, 1
+                    ) if attempt.max_score else 0,
+                    "completed_at": attempt.completed_at.isoformat() if attempt.completed_at else None,
+                })
+
+            child_total = attempts.count()
+            total_attempts += child_total
+            total_completed += stats["count"] or 0
+            children.append({
+                "student_id": link.student_id,
+                "name": " ".join(
+                    part for part in [link.student.first_name, link.student.last_name]
+                    if part
+                ) or link.student.username,
+                "username": link.student.username,
+                "relationship": link.relationship,
+                "school": link.school.name,
+                "class_name": enrollment.school_class.name if enrollment else "Not enrolled",
+                "section": enrollment.section.name if enrollment else "",
+                "academic_session": enrollment.academic_session.name if enrollment else "",
+                "total_attempts": child_total,
+                "completed_attempts": stats["count"] or 0,
+                "average_percentage": round(average_percentage, 1),
+            })
+
+        recent_attempts.sort(
+            key=lambda item: item["completed_at"] or "",
+            reverse=True,
+        )
+        return Response({
+            "parent": {
+                "name": " ".join(
+                    part for part in [request.user.first_name, request.user.last_name]
+                    if part
+                ) or request.user.username,
+                "username": request.user.username,
+            },
+            "summary": {
+                "children": len(children),
+                "total_attempts": total_attempts,
+                "completed_attempts": total_completed,
+            },
+            "children": children,
+            "recent_activity": recent_attempts[:10],
+        })

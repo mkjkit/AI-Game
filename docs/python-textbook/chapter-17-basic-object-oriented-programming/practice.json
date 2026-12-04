@@ -1,0 +1,184 @@
+{
+  "chapter": 17,
+  "title": "Basic Object-Oriented Programming",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch17-q01",
+      "question": "What is a class in Python?",
+      "type": "multiple_choice",
+      "options": [
+        "A blueprint for creating objects",
+        "A loop that repeats code",
+        "A file mode",
+        "A built-in exception"
+      ],
+      "correct_option": 0,
+      "answer": "A blueprint for creating objects",
+      "answer_visible_by_default": false,
+      "explanation": "A class defines the structure and behaviour that its objects can have.",
+      "difficulty": "easy",
+      "topic": "class"
+    },
+    {
+      "id": "ch17-q02",
+      "question": "What is an object?",
+      "type": "multiple_choice",
+      "options": [
+        "A comment in a program",
+        "An instance of a class",
+        "A Python keyword",
+        "A module name"
+      ],
+      "correct_option": 1,
+      "answer": "An instance of a class",
+      "answer_visible_by_default": false,
+      "explanation": "An object is an instance created from a class.",
+      "difficulty": "easy",
+      "topic": "object"
+    },
+    {
+      "id": "ch17-q03",
+      "question": "Which keyword is used to define a class?",
+      "type": "multiple_choice",
+      "options": [
+        "object",
+        "define",
+        "class",
+        "new"
+      ],
+      "correct_option": 2,
+      "answer": "class",
+      "answer_visible_by_default": false,
+      "explanation": "Python uses the class keyword to define a class.",
+      "difficulty": "easy",
+      "topic": "class keyword"
+    },
+    {
+      "id": "ch17-q04",
+      "question": "What does self usually refer to inside an instance method?",
+      "type": "multiple_choice",
+      "options": [
+        "The current object",
+        "The parent module",
+        "The class file",
+        "The next object"
+      ],
+      "correct_option": 0,
+      "answer": "The current object",
+      "answer_visible_by_default": false,
+      "explanation": "self refers to the current instance and is used to access its attributes and methods.",
+      "difficulty": "easy",
+      "topic": "self"
+    },
+    {
+      "id": "ch17-q05",
+      "question": "Which special method is commonly used to initialise a new object's attributes?",
+      "type": "multiple_choice",
+      "options": [
+        "__start__()",
+        "__init__()",
+        "__newfile__()",
+        "__main__()"
+      ],
+      "correct_option": 1,
+      "answer": "__init__()",
+      "answer_visible_by_default": false,
+      "explanation": "__init__() is called to initialise an instance after it is created.",
+      "difficulty": "easy",
+      "topic": "constructor"
+    },
+    {
+      "id": "ch17-q06",
+      "question": "In a class, what is an attribute?",
+      "type": "multiple_choice",
+      "options": [
+        "A value associated with an object or class",
+        "A Python comment",
+        "A loop condition",
+        "An imported package"
+      ],
+      "correct_option": 0,
+      "answer": "A value associated with an object or class",
+      "answer_visible_by_default": false,
+      "explanation": "Attributes store data associated with a class or its instances.",
+      "difficulty": "easy",
+      "topic": "attribute"
+    },
+    {
+      "id": "ch17-q07",
+      "question": "What is a method?",
+      "type": "multiple_choice",
+      "options": [
+        "A function defined inside a class",
+        "A variable outside Python",
+        "A file extension",
+        "A type of exception"
+      ],
+      "correct_option": 0,
+      "answer": "A function defined inside a class",
+      "answer_visible_by_default": false,
+      "explanation": "A method is a function defined in a class and typically operates on its objects.",
+      "difficulty": "easy",
+      "topic": "method"
+    },
+    {
+      "id": "ch17-q08",
+      "question": "What will this code print?",
+      "type": "multiple_choice",
+      "options": [
+        "Riya",
+        "Student",
+        "self",
+        "Nothing"
+      ],
+      "correct_option": 0,
+      "answer": "Riya",
+      "answer_visible_by_default": false,
+      "explanation": "The Student object stores 'Riya' in its name attribute, which is printed through s.name.",
+      "difficulty": "medium",
+      "topic": "object attribute",
+      "code_snippet": "class Student:\n    def __init__(self, name):\n        self.name = name\ns = Student('Riya')\nprint(s.name)"
+    },
+    {
+      "id": "ch17-q09",
+      "question": "What is inheritance in object-oriented programming?",
+      "type": "multiple_choice",
+      "options": [
+        "Deleting a class",
+        "Creating a class based on another class",
+        "Calling a function twice",
+        "Importing a file"
+      ],
+      "correct_option": 1,
+      "answer": "Creating a class based on another class",
+      "answer_visible_by_default": false,
+      "explanation": "Inheritance lets a new class reuse or extend features of an existing class.",
+      "difficulty": "medium",
+      "topic": "inheritance"
+    },
+    {
+      "id": "ch17-q10",
+      "question": "Which expression creates an object of a class named Car?",
+      "type": "multiple_choice",
+      "options": [
+        "Car",
+        "new Car",
+        "Car()",
+        "class Car"
+      ],
+      "correct_option": 2,
+      "answer": "Car()",
+      "answer_visible_by_default": false,
+      "explanation": "Calling the class name with parentheses creates an instance, optionally passing arguments to its constructor.",
+      "difficulty": "easy",
+      "topic": "create object"
+    }
+  ]
+}

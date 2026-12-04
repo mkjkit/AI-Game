@@ -116,13 +116,17 @@ export default function StudentsPage() {
                 <strong>Required CSV columns</strong>
 
                 <p className="mt-2">
-                  student_username, student_first_name, parent_name,
-                  parent_email
+                  admission_id, academic_session, class, section,
+                  student_first_name, parent_name, parent_phone
                 </p>
 
                 <p className="mt-2">
-                  Optional: student_email, student_last_name,
-                  parent_phone, relationship
+                  Optional: student_email, student_last_name, parent_email,
+                  relationship
+                </p>
+                <p className="mt-2">
+                  Parent accounts are matched by phone number. The same parent
+                  account is reused for all children with that phone number.
                 </p>
               </div>
 
@@ -165,9 +169,9 @@ export default function StudentsPage() {
               <ol className="mt-4 list-inside list-decimal space-y-3 text-sm text-slate-600">
                 <li>School Admin uploads the student CSV file.</li>
                 <li>Student accounts are created.</li>
-                <li>Parent accounts are created or reused by email.</li>
-                <li>Parent and student accounts are linked.</li>
-                <li>Students can subsequently be enrolled into classes and sections.</li>
+                <li>Parent accounts are found or created using the parent's phone number.</li>
+                <li>One parent account is reused and linked to every child with that phone number.</li>
+                <li>Student enrollment in the selected class and section is created during CSV import.</li>
               </ol>
             </section>
           </div>
