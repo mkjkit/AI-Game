@@ -385,11 +385,11 @@ class GameAttempt(models.Model):
         indexes = [
             models.Index(
                 fields=["student", "status", "-started_at"],
-                name="game_attempt_student_status_idx",
+                name="ga_student_status_idx",
             ),
             models.Index(
                 fields=["game", "status", "-started_at"],
-                name="game_attempt_game_status_idx",
+                name="ga_game_status_idx",
             ),
         ]
 
@@ -431,7 +431,7 @@ class GameQuestionResponse(models.Model):
         indexes = [
             models.Index(
                 fields=["attempt", "is_correct"],
-                name="game_response_attempt_correct_idx",
+                name="gr_attempt_correct_idx",
             ),
         ]
 
