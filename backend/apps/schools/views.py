@@ -685,7 +685,7 @@ class StudentCSVImportView(APIView):
         "section",
         "student_first_name",
         "parent_name",
-        "parent_email",
+        "parent_phone",
     ]
 
     def post(self, request):
@@ -784,7 +784,10 @@ class StudentCSVImportView(APIView):
                 last_name = row.get("student_last_name", "")
                 parent_name = row.get("parent_name", "")
                 parent_email = row.get("parent_email", "").lower()
-                parent_phone = row.get("parent_phone", "")
+                parent_phone = "".join(
+                    character for character in row.get("parent_phone", "")
+                    if character.isdigit()
+                )
                 relationship = row.get("relationship", "GUARDIAN").upper()
 
                 if not all([
@@ -883,9 +886,21 @@ class StudentCSVImportView(APIView):
                         status=StudentEnrollment.Status.ACTIVE,
                     )
 
-                    parent = User.objects.filter(
-                        email__iexact=parent_email
-                    ).first()
+                    # Reuse a parent account when this phone number is
+                    # already linked to a child in this school.
+                    parent = None
+                    existing_links = ParentStudentLink.objects.filter(
+                        school=school
+                    ).select_related("parent")
+
+                    for existing_link in existing_links:
+                        linked_phone = "".join(
+                            character for character in (existing_link.parent_phone or "")
+                            if character.isdigit()
+                        )
+                        if linked_phone == parent_phone:
+                            parent = existing_link.parent
+                            break
 
                     parent_created = False
                     parent_password = None
@@ -893,14 +908,22 @@ class StudentCSVImportView(APIView):
                     if parent:
                         if parent.role != User.Role.PARENT:
                             raise ValueError(
-                                "Parent email belongs to a non-parent account."
+                                "This phone number is linked to a non-parent account."
                             )
                     else:
                         parent_password = generate_temporary_password()
                         names = parent_name.split(maxsplit=1)
+                        username_base = f"parent_{parent_phone[-10:]}"
+                        parent_username = username_base
+                        while User.objects.filter(
+                            username__iexact=parent_username
+                        ).exists():
+                            parent_username = (
+                                f"{username_base}_{secrets.token_hex(3)}"
+                            )
 
                         parent = User.objects.create_user(
-                            username=generate_parent_username(User, parent_email),
+                            username=parent_username,
                             email=parent_email,
                             first_name=names[0],
                             last_name=names[1] if len(names) > 1 else "",
