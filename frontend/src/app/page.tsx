@@ -201,7 +201,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex items-center gap-2 font-semibold text-slate-700"><GraduationCap size={18} className="text-blue-700" /> School Learning Platform</div>
           <p>Learn with curiosity. Grow with confidence.</p>
-          <p>© {new Date().getFullYear()} School Learning Platform</p>
+          <p>© School Learning Platform</p>
         </div>
       </footer>
     </main>
