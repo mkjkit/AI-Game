@@ -49,15 +49,17 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 
 export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: { selectedChapter?: number }) {
   const [tab, setTab] = useState<Tab>("learn");
-  const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [checked, setChecked] = useState(false);
+  const [practiceIndex, setPracticeIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [practiceResults, setPracticeResults] = useState<boolean[]>([]);
+  const [answerSubmitted, setAnswerSubmitted] = useState(false);
   const [cardIndex, setCardIndex] = useState(0);
   const [cardFlipped, setCardFlipped] = useState(false);
   const [gameChoice, setGameChoice] = useState<number | null>(null);
   const [challengeChoice, setChallengeChoice] = useState<number | null>(null);
 
-  const score = useMemo(() => questions.reduce((total, question, index) => total + (answers[index] === question.answer ? 1 : 0), 0), [answers]);
-  const resetPractice = () => { setAnswers({}); setChecked(false); };
+  const score = practiceResults.filter(Boolean).length;
+  const resetPractice = () => { setPracticeIndex(0); setSelectedAnswer(null); setPracticeResults([]); setAnswerSubmitted(false); };
 
   return <div className="space-y-6">
     <div className="rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-700 p-6 text-white sm:p-8">
@@ -65,14 +67,6 @@ export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: 
       <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Computational Thinking</h1>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-blue-100">Learn to think clearly, recognize patterns and solve problems step by step. Start with logic before moving to algorithms and programming.</p>
       <div className="mt-5 flex flex-wrap gap-2 text-xs"><span className="rounded-full bg-white/15 px-3 py-1.5">Module 1 · Logical Reasoning</span><span className="rounded-full bg-white/15 px-3 py-1.5">Chapter {selectedChapter} of 48 · Draft</span></div>
-    </div>
-
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">Module 1</p><h2 className="mt-1 text-lg font-semibold text-slate-900">Logical Reasoning</h2></div><span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Beginner</span></div>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <div className="rounded-lg bg-indigo-50 p-3"><p className="text-xs text-indigo-700">Chapter 1 · Current</p><p className="mt-1 text-sm font-semibold text-indigo-950">Understanding Logic and Logical Statements</p></div>
-        <div className="rounded-lg border border-slate-100 p-3"><p className="text-xs text-slate-500">Next chapter</p><p className="mt-1 text-sm font-medium text-slate-700">True, False and Conditional Statements</p><p className="mt-1 text-xs text-slate-400">Locked until Chapter 1 is completed</p></div>
-      </div>
     </div>
 
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -104,12 +98,43 @@ export default function ComputationalThinkingWorkspace({ selectedChapter = 1 }: 
         <button type="button" onClick={() => setCardFlipped((value) => !value)} className="mt-3 flex min-h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50 p-6 text-center hover:bg-indigo-100"><span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">{cardFlipped ? "Answer" : "Question"}</span><span className="mt-3 text-lg font-semibold text-indigo-950">{cardFlipped ? flashcards[cardIndex].back : flashcards[cardIndex].front}</span><span className="mt-4 text-xs text-indigo-600">Click to {cardFlipped ? "see question" : "reveal answer"}</span></button>
         <div className="mt-3 flex items-center justify-between"><button type="button" onClick={() => {setCardIndex((cardIndex + flashcards.length - 1) % flashcards.length);setCardFlipped(false);}} className="rounded-lg border px-3 py-2 text-sm text-slate-600">Previous</button><button type="button" onClick={() => {setCardIndex((cardIndex + 1) % flashcards.length);setCardFlipped(false);}} className="rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">Next card</button></div>
       </Panel>
-    </div>}\n\n    {tab === "practice" && <div className="space-y-4">
-      <Panel title="Practice Questions">
-        <p className="text-sm text-slate-600">Choose one answer for each question, then check your result.</p>
-        <div className="mt-4 space-y-5">{questions.map((question, index) => <div key={question.prompt}><p className="text-sm font-semibold text-slate-900">{index + 1}. {question.prompt}</p><div className="mt-2 grid gap-2 sm:grid-cols-2">{question.options.map((option, optionIndex) => <button key={option} type="button" onClick={() => {setAnswers((current) => ({...current,[index]:optionIndex}));setChecked(false);}} className={`rounded-lg border px-3 py-2.5 text-left text-sm ${answers[index] === optionIndex ? "border-indigo-300 bg-indigo-50 text-indigo-900" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`}>{String.fromCharCode(65 + optionIndex)}. {option}</button>)}</div>{checked && <p className={`mt-2 text-xs ${answers[index] === question.answer ? "text-emerald-700" : "text-rose-700"}`}>{answers[index] === question.answer ? "Correct. " : "Not quite. "}{question.explanation}</p>}</div>)}</div>
-        <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" onClick={() => setChecked(true)} disabled={Object.keys(answers).length !== questions.length} className="rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Check answers</button><button type="button" onClick={resetPractice} className="inline-flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm text-slate-600"><RotateCcw size={14}/>Reset</button>{checked && <span className="text-sm font-semibold text-slate-800">Score: {score}/{questions.length}</span>}</div>
-      </Panel>
+    </div>}\n\n    {tab === "practice" && <div className="mx-auto max-w-3xl">
+      {practiceIndex < questions.length ? (() => {
+        const question = questions[practiceIndex];
+        const isCorrect = selectedAnswer === question.answer;
+        return <Panel title="Practice">
+          <div className="flex items-center justify-between gap-3">
+            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-800">Question {practiceIndex + 1} of {questions.length}</span>
+            <span className="text-xs font-medium text-slate-500">Choose one answer</span>
+          </div>
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: String(((practiceIndex + 1) / questions.length) * 100) + "%" }} /></div>
+          <h3 className="mt-6 text-lg font-semibold leading-8 text-slate-900">{question.prompt}</h3>
+          <fieldset className="mt-5 space-y-3" disabled={answerSubmitted}>
+            <legend className="sr-only">Answer options</legend>
+            {question.options.map((option, optionIndex) => <label key={option} className={"flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition " + (selectedAnswer === optionIndex ? "border-indigo-500 bg-indigo-50" : "border-slate-200 bg-white hover:border-indigo-300") + (answerSubmitted && optionIndex === question.answer ? " border-emerald-400 bg-emerald-50" : "")}>
+              <input type="radio" name={"ct-practice-" + practiceIndex} value={optionIndex} checked={selectedAnswer === optionIndex} onChange={() => setSelectedAnswer(optionIndex)} className="mt-0.5 h-4 w-4 accent-indigo-700" />
+              <span>{String.fromCharCode(65 + optionIndex)}. {option}</span>
+            </label>)}
+          </fieldset>
+          {!answerSubmitted ? <button type="button" disabled={selectedAnswer === null} onClick={() => { if (selectedAnswer === null) return; setPracticeResults((old) => [...old.slice(0, practiceIndex), selectedAnswer === question.answer]); setAnswerSubmitted(true); }} className="mt-5 rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-40">Submit Answer</button> : <div className="mt-5 space-y-3" aria-live="polite">
+            <div className={isCorrect ? "rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800" : "rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-800"}>
+              <p className="font-semibold">{isCorrect ? "✓ Correct answer!" : "✕ Not quite — review the correct answer."}</p>
+              {!isCorrect && <p className="mt-2 text-sm"><strong>Correct answer:</strong> {question.options[question.answer]}</p>}
+            </div>
+            <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4 text-sm leading-6 text-indigo-900"><p className="font-semibold">Explanation</p><p className="mt-1">{question.explanation}</p></div>
+            <button type="button" onClick={() => { setPracticeIndex((index) => index + 1); setSelectedAnswer(null); setAnswerSubmitted(false); }} className="rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-800">{practiceIndex + 1 < questions.length ? "Next Question" : "Finish Practice"}</button>
+          </div>}
+        </Panel>;
+      })() : <Panel title="Practice Completed!">
+        <div className="text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-3xl">🏆</div>
+          <h3 className="mt-4 text-2xl font-bold text-slate-900">Well done!</h3>
+          <p className="mt-2 text-sm text-slate-500">You have completed all the practice questions.</p>
+          <p className="mt-6 text-5xl font-bold text-indigo-700">{score}/{questions.length}</p>
+          <p className="mt-1 text-sm font-medium text-slate-500">Correct answers</p>
+        </div>
+        <div className="mt-6 flex justify-center"><button type="button" onClick={resetPractice} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"><RotateCcw size={15}/>Try Again</button></div>
+      </Panel>}
     </div>}
 
     {tab === "games" && <Panel title="Game: Statement or Not?">
