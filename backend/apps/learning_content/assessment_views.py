@@ -31,8 +31,11 @@ class IsAuthenticatedReadAndSuperAdminWrite(BasePermission):
             return False
         if request.method in ("GET", "HEAD", "OPTIONS"):
             return True
-        if getattr(view, "action", None) == "check_answer" and request.method == "POST":
+        action = getattr(view, "action", None)
+        if action == "check_answer" and request.method == "POST":
             return getattr(user, "role", None) == "STUDENT" or user.is_superuser
+        if action == "start" and request.method == "POST":
+            return getattr(user, "role", None) == "STUDENT"
         return user.is_superuser or getattr(user, "role", None) == "SUPER_ADMIN"
 
 
