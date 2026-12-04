@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Users, ClipboardList, TrendingUp, RefreshCw } from "lucide-react";
 import api from "@/services/api";
+import TeacherShell from "@/components/teacher/TeacherShell";
 
 type Assignment = {
   assignment_id: number;
@@ -69,21 +70,18 @@ export default function TeacherDashboardPage() {
   const fullName = [data?.teacher.first_name, data?.teacher.last_name].filter(Boolean).join(" ") || data?.teacher.username || "Teacher";
 
   return (
-    <main className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
+    <TeacherShell>
+      <div className="space-y-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">Teacher workspace</p>
-            <h1 className="mt-1 text-2xl font-bold text-slate-900">Welcome, {fullName}</h1>
+            <h2 className="mt-1 text-2xl font-bold text-slate-900">Welcome, {fullName}</h2>
             <p className="mt-1 text-sm text-slate-500">Your assigned classes and student exercise performance</p>
           </div>
-          <button onClick={() => void loadDashboard()} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+          <button onClick={() => void loadDashboard()} className="inline-flex items-center justify-center gap-2 self-start rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
             <RefreshCw size={15}/> Refresh
           </button>
         </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl space-y-6 px-5 py-7">
         {loading && <div className="rounded-xl border bg-white p-8 text-center text-sm text-slate-500">Loading teacher dashboard…</div>}
         {error && !loading && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
         {data && !loading && <>
@@ -93,7 +91,7 @@ export default function TeacherDashboardPage() {
             <SummaryCard icon={<ClipboardList size={20}/>} label="Completed game attempts" value={data.summary.completed_game_attempts}/>
           </section>
 
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <section id="my-classes" className="scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="border-b border-slate-100 px-5 py-4">
               <h2 className="font-semibold text-slate-900">My classes and subjects</h2>
               <p className="mt-1 text-sm text-slate-500">Only classes assigned to your teacher account are shown.</p>
@@ -110,7 +108,7 @@ export default function TeacherDashboardPage() {
               </table></div>}
           </section>
 
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <section id="student-performance" className="scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="border-b border-slate-100 px-5 py-4">
               <div className="flex items-center gap-2"><TrendingUp size={18} className="text-blue-700"/><h2 className="font-semibold text-slate-900">Student exercise performance</h2></div>
               <p className="mt-1 text-sm text-slate-500">Completed game attempts across your assigned classes.</p>
@@ -128,7 +126,7 @@ export default function TeacherDashboardPage() {
           </section>
         </>}
       </div>
-    </main>
+    </TeacherShell>
   );
 }
 
