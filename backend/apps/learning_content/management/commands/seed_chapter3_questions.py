@@ -43,7 +43,7 @@ class Command(BaseCommand):
                     "question_text": item["question"],
                     "question_type": Question.QuestionType.MCQ,
                     "code_snippet": "",
-                    "options": [],
+                    "options": item.get("options", []),
                     "correct_answer": str(item["answer"]),
                     "explanation": item.get("explanation", ""),
                     "difficulty": difficulty_map.get(item.get("difficulty", "easy"), "beginner"),
