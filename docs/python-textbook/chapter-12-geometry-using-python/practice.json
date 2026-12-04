@@ -1,0 +1,183 @@
+{
+  "chapter": 12,
+  "title": "Geometry Using Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch12-q01",
+      "question": "Which Python module is used in this chapter to draw geometric patterns?",
+      "type": "multiple_choice",
+      "options": [
+        "random",
+        "turtle",
+        "math",
+        "csv"
+      ],
+      "correct_option": 1,
+      "answer": "turtle",
+      "answer_visible_by_default": false,
+      "explanation": "The Turtle module provides commands for drawing by moving a cursor.",
+      "difficulty": "easy",
+      "topic": "turtle module"
+    },
+    {
+      "id": "ch12-q02",
+      "question": "What does turtle.forward(100) do?",
+      "type": "multiple_choice",
+      "options": [
+        "Turns the turtle by 100 degrees.",
+        "Moves the turtle forward by 100 units.",
+        "Moves the turtle to coordinate (100, 100).",
+        "Lifts the pen."
+      ],
+      "correct_option": 1,
+      "answer": "Moves the turtle forward by 100 units.",
+      "answer_visible_by_default": false,
+      "explanation": "forward(distance) moves the turtle in its current heading by the specified distance.",
+      "difficulty": "easy",
+      "topic": "forward"
+    },
+    {
+      "id": "ch12-q03",
+      "question": "What does turtle.left(90) do?",
+      "type": "multiple_choice",
+      "options": [
+        "Moves 90 units left.",
+        "Turns the turtle 90 degrees to the left.",
+        "Draws a 90-unit line.",
+        "Moves to x = 90."
+      ],
+      "correct_option": 1,
+      "answer": "Turns the turtle 90 degrees to the left.",
+      "answer_visible_by_default": false,
+      "explanation": "left(angle) changes the turtle's heading counter-clockwise by the given angle.",
+      "difficulty": "easy",
+      "topic": "turning"
+    },
+    {
+      "id": "ch12-q04",
+      "question": "What is the purpose of turtle.goto(x, y)?",
+      "type": "multiple_choice",
+      "options": [
+        "Changes the window size.",
+        "Moves the turtle to the specified coordinate.",
+        "Turns the turtle by x degrees.",
+        "Changes the pen colour to y."
+      ],
+      "correct_option": 1,
+      "answer": "Moves the turtle to the specified coordinate.",
+      "answer_visible_by_default": false,
+      "explanation": "goto(x, y) moves the turtle to the point with coordinates x and y.",
+      "difficulty": "easy",
+      "topic": "coordinates"
+    },
+    {
+      "id": "ch12-q05",
+      "question": "What does turtle.penup() do?",
+      "type": "multiple_choice",
+      "options": [
+        "Erases the whole drawing.",
+        "Moves the turtle without drawing a line.",
+        "Makes the turtle move faster only.",
+        "Stops the Python program."
+      ],
+      "correct_option": 1,
+      "answer": "Moves the turtle without drawing a line.",
+      "answer_visible_by_default": false,
+      "explanation": "penup lifts the pen so movement does not draw.",
+      "difficulty": "easy",
+      "topic": "pen control"
+    },
+    {
+      "id": "ch12-q06",
+      "question": "Which command makes the turtle draw again after penup()?",
+      "type": "multiple_choice",
+      "options": [
+        "penup()",
+        "pendown()",
+        "stop()",
+        "drawon()"
+      ],
+      "correct_option": 1,
+      "answer": "pendown()",
+      "answer_visible_by_default": false,
+      "explanation": "pendown lowers the pen so subsequent movement draws lines.",
+      "difficulty": "easy",
+      "topic": "pen control"
+    },
+    {
+      "id": "ch12-q07",
+      "question": "How many sides does a regular hexagon have?",
+      "type": "multiple_choice",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_option": 1,
+      "answer": "6",
+      "answer_visible_by_default": false,
+      "explanation": "A hexagon has six sides; a regular hexagon has equal sides and angles.",
+      "difficulty": "easy",
+      "topic": "polygons"
+    },
+    {
+      "id": "ch12-q08",
+      "question": "What turn angle is needed at each vertex to draw a regular square using forward and left commands?",
+      "type": "multiple_choice",
+      "options": [
+        "45 degrees",
+        "60 degrees",
+        "90 degrees",
+        "120 degrees"
+      ],
+      "correct_option": 2,
+      "answer": "90 degrees",
+      "answer_visible_by_default": false,
+      "explanation": "A square's exterior turning angle is 360°/4 = 90°.",
+      "difficulty": "medium",
+      "topic": "turtle geometry"
+    },
+    {
+      "id": "ch12-q09",
+      "question": "In a standard Cartesian coordinate plane, what does the point (3, -2) represent?",
+      "type": "multiple_choice",
+      "options": [
+        "3 units left and 2 units up from the origin.",
+        "3 units right and 2 units down from the origin.",
+        "2 units right and 3 units down from the origin.",
+        "3 units up and 2 units right from the origin."
+      ],
+      "correct_option": 1,
+      "answer": "3 units right and 2 units down from the origin.",
+      "answer_visible_by_default": false,
+      "explanation": "The x-coordinate moves horizontally and the y-coordinate vertically; negative y is downward.",
+      "difficulty": "easy",
+      "topic": "coordinate geometry"
+    },
+    {
+      "id": "ch12-q10",
+      "question": "If a turtle starts at (0, 0) and uses goto(4, 3), what is its destination?",
+      "type": "multiple_choice",
+      "options": [
+        "(0, 0)",
+        "(3, 4)",
+        "(4, 3)",
+        "(-4, -3)"
+      ],
+      "correct_option": 2,
+      "answer": "(4, 3)",
+      "answer_visible_by_default": false,
+      "explanation": "goto(4, 3) specifies x = 4 and y = 3.",
+      "difficulty": "easy",
+      "topic": "goto"
+    }
+  ]
+}
