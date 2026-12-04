@@ -1292,6 +1292,7 @@ class TeacherDashboardView(APIView):
 
         assignment_rows = []
         all_student_ids = set()
+        enrollment_scope = Q(pk__in=[])
         for assignment in assignments:
             enrollments = StudentEnrollment.objects.filter(
                 school=assignment.school,
@@ -1305,6 +1306,10 @@ class TeacherDashboardView(APIView):
 
             student_ids = list(enrollments.values_list("student_id", flat=True))
             all_student_ids.update(student_ids)
+            scope = Q(school=assignment.school, academic_session=assignment.academic_session, school_class=assignment.school_class, status=StudentEnrollment.Status.ACTIVE)
+            if assignment.section_id:
+                scope &= Q(section_id=assignment.section_id)
+            enrollment_scope |= scope
             attempts = GameAttempt.objects.filter(
                 student_id__in=student_ids,
                 status=GameAttempt.Status.COMPLETED,
@@ -1335,8 +1340,7 @@ class TeacherDashboardView(APIView):
         if all_student_ids:
             student_enrollments = StudentEnrollment.objects.filter(
                 student_id__in=all_student_ids,
-                status=StudentEnrollment.Status.ACTIVE,
-            ).select_related("student", "school_class", "section").order_by(
+            ).filter(enrollment_scope).select_related("student", "school_class", "section").order_by(
                 "school_class__grade_level", "section__name", "student__first_name"
             )
             seen = set()
