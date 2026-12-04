@@ -17,12 +17,12 @@
       "explanation": "The chapter defines a computer as a digital device that stores and processes data. It can be programmed to perform different tasks.",
       "type": "multiple_choice",
       "options": [
-        "It can be instructed to perform different tasks",
         "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
         "The number of required pieces",
         "The physical parts of a computer"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -35,11 +35,11 @@
       "type": "multiple_choice",
       "options": [
         "A digital device that stores and processes data",
-        "The number of required pieces",
         "It can be instructed to perform different tasks",
+        "The number of required pieces",
         "The physical parts of a computer"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -53,10 +53,10 @@
       "options": [
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The physical parts of a computer",
-        "The number of required pieces"
+        "The number of required pieces",
+        "The physical parts of a computer"
       ],
-      "correct_option": 3,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -68,12 +68,12 @@
       "explanation": "Hardware refers to the physical components of a computer, such as the CPU, memory, keyboard and screen.",
       "type": "multiple_choice",
       "options": [
-        "The physical parts of a computer",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "The number of required pieces",
+        "The physical parts of a computer"
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -85,12 +85,12 @@
       "explanation": "The keyboard is an input device used to enter text, commands and computer programs.",
       "type": "multiple_choice",
       "options": [
-        "Screen",
         "Keyboard",
-        "Central Processing Unit",
-        "Random Access Memory"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -102,12 +102,12 @@
       "explanation": "The screen, also called the display monitor, presents output from the computer.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
-        "Central Processing Unit",
+        "A digital device that stores and processes data",
         "Screen",
-        "Random Access Memory"
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -119,12 +119,12 @@
       "explanation": "CPU stands for Central Processing Unit. It is also called the processor.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
-        "Screen",
-        "Random Access Memory",
-        "Central Processing Unit"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "Central Processing Unit",
+        "The number of required pieces"
       ],
-      "correct_option": 3,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -136,12 +136,12 @@
       "explanation": "The processor performs logical and arithmetic operations on data.",
       "type": "multiple_choice",
       "options": [
-        "Logical and arithmetic operations",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "The number of required pieces",
+        "Logical and arithmetic operations"
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -153,12 +153,12 @@
       "explanation": "RAM stands for Random Access Memory. It holds data and programs while the computer is powered on.",
       "type": "multiple_choice",
       "options": [
-        "Its data disappears when the computer is shut down",
         "Random Access Memory",
-        "Keyboard",
-        "Screen"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -170,12 +170,12 @@
       "explanation": "RAM is active while the computer is powered on. Its contents are temporary and disappear after shutdown.",
       "type": "multiple_choice",
       "options": [
-        "Random Access Memory",
         "A digital device that stores and processes data",
         "Its data disappears when the computer is shut down",
-        "It can be instructed to perform different tasks"
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -187,12 +187,12 @@
       "explanation": "The hard disk is described as permanent storage; data remains there when the computer is turned off.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
-        "Screen",
-        "Central Processing Unit",
-        "Hard disk"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "Hard disk",
+        "The number of required pieces"
       ],
-      "correct_option": 3,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -204,12 +204,12 @@
       "explanation": "Programs and data are transferred from permanent storage to RAM, from where they flow to the processor.",
       "type": "multiple_choice",
       "options": [
-        "RAM",
-        "Keyboard",
-        "Screen",
-        "Central Processing Unit"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces",
+        "RAM"
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -221,12 +221,12 @@
       "explanation": "The motherboard, also called the logicboard, carries key computer units including the processor, memory and I/O controller.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
         "Motherboard",
-        "Screen",
-        "Central Processing Unit"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -238,12 +238,12 @@
       "explanation": "The devices are connected through thin wires called buses.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
-        "Screen",
+        "A digital device that stores and processes data",
         "Buses",
-        "Central Processing Unit"
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -255,12 +255,12 @@
       "explanation": "The chapter describes small embedded computers inside home devices and automobiles.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
-        "Screen",
-        "Central Processing Unit",
-        "Embedded computer"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "Embedded computer",
+        "The number of required pieces"
       ],
-      "correct_option": 3,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -272,12 +272,12 @@
       "explanation": "The chapter distinguishes changeable programs and data (software) from physical computer parts (hardware).",
       "type": "multiple_choice",
       "options": [
-        "Programs and data that run on a computer",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "The number of required pieces",
+        "Programs and data that run on a computer"
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -289,12 +289,12 @@
       "explanation": "The operating system is loaded into RAM when the computer starts and enables the computer to respond to inputs and run other programs.",
       "type": "multiple_choice",
       "options": [
-        "Keyboard",
         "Operating system",
-        "Screen",
-        "Central Processing Unit"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -306,12 +306,12 @@
       "explanation": "Python is software: a programming language and interpreter used to write and execute programs.",
       "type": "multiple_choice",
       "options": [
-        "It is simple and easy to learn",
-        "Keyboard",
+        "A digital device that stores and processes data",
         "Software",
-        "Screen"
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -323,12 +323,12 @@
       "explanation": "The chapter highlights Python's simplicity and its interactive way of developing programs piece by piece.",
       "type": "multiple_choice",
       "options": [
-        "Software",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "It is simple and easy to learn"
+        "It is simple and easy to learn",
+        "The number of required pieces"
       ],
-      "correct_option": 3,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -340,12 +340,12 @@
       "explanation": "The Python interpreter lets a learner enter statements and see results immediately, supporting step-by-step experimentation.",
       "type": "multiple_choice",
       "options": [
-        "A language whose instructions can be executed interactively",
         "A digital device that stores and processes data",
         "It can be instructed to perform different tasks",
-        "The number of required pieces"
+        "The number of required pieces",
+        "A language whose instructions can be executed interactively"
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -357,12 +357,12 @@
       "explanation": "NumPy, short for Numerical Python, contains mathematical functions and array operations.",
       "type": "multiple_choice",
       "options": [
-        "Matplotlib",
         "NumPy",
-        "Pandas",
-        "Turtle"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -374,12 +374,12 @@
       "explanation": "Matplotlib is the library introduced in the chapter for creating plots.",
       "type": "multiple_choice",
       "options": [
-        "NumPy",
-        "Pandas",
+        "A digital device that stores and processes data",
         "Matplotlib",
-        "Turtle"
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer_visible_by_default": false
     },
     {
@@ -391,12 +391,12 @@
       "explanation": "The chapter describes Pandas as useful for data analysis and plotting.",
       "type": "multiple_choice",
       "options": [
-        "NumPy",
-        "Matplotlib",
-        "Turtle",
-        "Pandas"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "Pandas",
+        "The number of required pieces"
       ],
-      "correct_option": 3,
+      "correct_option": 2,
       "answer_visible_by_default": false
     },
     {
@@ -408,12 +408,12 @@
       "explanation": "The Turtle module is used to create geometrical objects.",
       "type": "multiple_choice",
       "options": [
-        "Turtle",
-        "NumPy",
-        "Matplotlib",
-        "Pandas"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces",
+        "Turtle"
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer_visible_by_default": false
     },
     {
@@ -425,12 +425,12 @@
       "explanation": "The ** operator raises a number to a power. Therefore 10**2 is 10 multiplied by 10, which is 100.",
       "type": "multiple_choice",
       "options": [
-        "None of these",
         "100",
-        "All of these",
-        "The opposite result"
+        "A digital device that stores and processes data",
+        "It can be instructed to perform different tasks",
+        "The number of required pieces"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     }
   ]
