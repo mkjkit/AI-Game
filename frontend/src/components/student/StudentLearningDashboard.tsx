@@ -53,7 +53,8 @@ export default function StudentLearningDashboard() {
   const [jsWorkspaceOpen, setJsWorkspaceOpen] = useState(false);
   const [selectedJsChapterId, setSelectedJsChapterId] = useState<number | null>(null);
   const [jsChaptersExpanded, setJsChaptersExpanded] = useState(false);
-  const [fullStackWorkspaceOpen, setFullStackWorkspaceOpen] = useState(false);\n  const [buildApplicationsOpen, setBuildApplicationsOpen] = useState(false);
+  const [fullStackWorkspaceOpen, setFullStackWorkspaceOpen] = useState(false);
+  const [buildApplicationsOpen, setBuildApplicationsOpen] = useState(false);
   const [selectedFullStackChapterId, setSelectedFullStackChapterId] = useState<number | null>(null);
   const [fullStackChaptersExpanded, setFullStackChaptersExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
