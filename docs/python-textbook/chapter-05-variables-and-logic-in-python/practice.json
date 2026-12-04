@@ -4,10 +4,11 @@
   "source": "Python Programming for School Students, Chapter Five, Section 5.1",
   "interaction": {
     "answer_visible_by_default": false,
-    "button_label": "Show Answer",
+    "button_label": "Submit Answer",
     "hide_after_reveal": false,
     "show_explanation_with_answer": true,
-    "per_question_reveal": true
+    "per_question_reveal": true,
+    "question_mode": "single_select_multiple_choice"
   },
   "questions": [
     {
@@ -20,12 +21,12 @@
       "explanation": "The chapter describes a variable as a name associated with data; for example, x=10 associates x with the integer object 10.",
       "answer_visible_by_default": false,
       "options": [
-        "10",
+        "A Python function.",
+        "A data type.",
         "A name associated with data (an object).",
-        "10 1000",
-        "x = 5, y = 6, z = 30."
+        "A value stored only in a CPU register."
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q02",
@@ -37,12 +38,12 @@
       "explanation": "The chapter explicitly distinguishes assignment from mathematical equality.",
       "answer_visible_by_default": false,
       "options": [
-        "No. Python variable names are case-sensitive, so a and A are different names.",
-        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
+        "It declares x as a constant.",
         "No. It is the assignment operator; it associates the name x with the object 10.",
-        "Because True is a reserved Python keyword and cannot be assigned to as a variable name."
+        "It compares x and 10 for equality.",
+        "It assigns 10 to x."
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch5-q03",
@@ -54,12 +55,12 @@
       "explanation": "The name x refers to the value 10 until it is reassigned.",
       "answer_visible_by_default": false,
       "options": [
+        "10",
+        "A value stored only in a CPU register.",
         "A name associated with data (an object).",
-        "1000",
-        "5.5",
-        "10"
+        "A Python function."
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch5-q04",
@@ -71,12 +72,12 @@
       "explanation": "The exponentiation operator ** raises x to the power 3: 10 × 10 × 10.",
       "answer_visible_by_default": false,
       "options": [
-        "1000",
-        "10",
-        "5.5",
-        "A name associated with data (an object)."
+        "A value stored only in a CPU register.",
+        "A name associated with data (an object).",
+        "A Python function.",
+        "1000"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch5-q05",
@@ -89,11 +90,11 @@
       "answer_visible_by_default": false,
       "options": [
         "A name associated with data (an object).",
+        "A Python function.",
         "10 1000",
-        "x = 5, y = 6, z = 30.",
-        "A letter (A–Z or a–z) or an underscore (_)."
+        "A value stored only in a CPU register."
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q06",
@@ -105,12 +106,12 @@
       "explanation": "A variable can be reassigned; after the second assignment, x refers to 5.5.",
       "answer_visible_by_default": false,
       "options": [
-        "10",
-        "1000",
+        "It declares x as a constant.",
         "5.5",
-        "A name associated with data (an object)."
+        "It compares x and 10 for equality.",
+        "It assigns 10 to x."
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch5-q07",
@@ -122,12 +123,12 @@
       "explanation": "Semicolons allow multiple simple statements on one line. The multiplication gives 5 × 6 = 30.",
       "answer_visible_by_default": false,
       "options": [
-        "A name associated with data (an object).",
-        "10 1000",
-        "A letter (A–Z or a–z) or an underscore (_).",
-        "x = 5, y = 6, z = 30."
+        "x = 5, y = 6, z = 30.",
+        "True",
+        "False",
+        "None"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch5-q08",
@@ -139,12 +140,12 @@
       "explanation": "A variable name cannot start with a digit.",
       "answer_visible_by_default": false,
       "options": [
-        "A letter (A–Z or a–z) or an underscore (_).",
-        "year_beyond_2000",
         "3sons",
-        "Dollar sign ($)."
+        "year_beyond_2000",
+        "man power",
+        "A letter (A–Z or a–z) or an underscore (_)."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch5-q09",
@@ -153,12 +154,12 @@
       "type": "multiple_choice",
       "question": "Which of these is a valid Python variable name?",
       "options": [
-        "3sons",
-        "year_beyond_2000",
         "man power",
-        "total$"
+        "total$",
+        "year_beyond_2000",
+        "3sons"
       ],
-      "correct_option": 1,
+      "correct_option": 2,
       "answer": "year_beyond_2000",
       "explanation": "Letters, digits and underscores are allowed, provided the name does not start with a digit. Spaces and $ are not allowed.",
       "answer_visible_by_default": false
@@ -170,12 +171,12 @@
       "type": "multiple_choice",
       "question": "Which variable name is invalid because it starts with a number?",
       "options": [
-        "temp",
-        "_partial_sum",
+        "total$",
         "3sons",
-        "year2"
+        "year_beyond_2000",
+        "man power"
       ],
-      "correct_option": 2,
+      "correct_option": 1,
       "answer": "3sons",
       "explanation": "A Python variable name must start with a letter or underscore, not a digit.",
       "answer_visible_by_default": false
@@ -190,12 +191,12 @@
       "explanation": "The chapter also gives India and india as different variable names.",
       "answer_visible_by_default": false,
       "options": [
-        "No. It is the assignment operator; it associates the name x with the object 10.",
-        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
-        "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
-        "No. Python variable names are case-sensitive, so a and A are different names."
+        "No. Python variable names are case-sensitive, so a and A are different names.",
+        "3sons",
+        "year_beyond_2000",
+        "man power"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch5-q12",
@@ -204,12 +205,12 @@
       "type": "multiple_choice",
       "question": "Which character is not allowed inside an ordinary Python variable name?",
       "options": [
-        "Dollar sign ($).",
-        "Underscore (_)",
-        "Digit (0–9)",
-        "Dollar sign ($)"
+        "3sons",
+        "year_beyond_2000",
+        "man power",
+        "Dollar sign ($)."
       ],
-      "correct_option": 0,
+      "correct_option": 3,
       "answer": "Dollar sign ($).",
       "explanation": "The chapter permits letters, digits and underscore, but not special characters such as $ or %.",
       "answer_visible_by_default": false
@@ -224,12 +225,12 @@
       "explanation": "The chapter uses True as an example of a keyword.",
       "answer_visible_by_default": false,
       "options": [
-        "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
+        "A reserved word with a special meaning in Python.",
+        "A comment ignored by Python.",
         "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
-        "No. It is the assignment operator; it associates the name x with the object 10.",
-        "No. Python variable names are case-sensitive, so a and A are different names."
+        "A user-defined variable name."
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q14",
@@ -241,12 +242,12 @@
       "explanation": "True is one of Python's Boolean values.",
       "answer_visible_by_default": false,
       "options": [
-        "A reserved word that has a special meaning in Python and cannot be used as a variable name.",
-        "No. It is the assignment operator; it associates the name x with the object 10.",
+        "A comment ignored by Python.",
         "Because True is a reserved Python keyword and cannot be assigned to as a variable name.",
-        "No. Python variable names are case-sensitive, so a and A are different names."
+        "A user-defined variable name.",
+        "A reserved word with a special meaning in Python."
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch5-q15",
@@ -258,12 +259,12 @@
       "explanation": "The chapter also calls logical variables Boolean variables, after George Boole.",
       "answer_visible_by_default": false,
       "options": [
-        "A name associated with data (an object).",
-        "10 1000",
-        "x = 5, y = 6, z = 30.",
-        "True or False."
+        "True or False.",
+        "True",
+        "False",
+        "None"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch5-q16",
@@ -275,12 +276,12 @@
       "explanation": "The expression asks whether 5 is less than 6; the statement is true.",
       "answer_visible_by_default": false,
       "options": [
-        "True",
         "False",
-        "!=",
-        "A name associated with data (an object)."
+        "None",
+        "0",
+        "True"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch5-q17",
@@ -292,12 +293,12 @@
       "explanation": "The expression asks whether 5 is greater than 6; it is not.",
       "answer_visible_by_default": false,
       "options": [
-        "True",
+        "None",
+        "0",
         "False",
-        "!=",
-        "A name associated with data (an object)."
+        "True"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q18",
@@ -309,12 +310,12 @@
       "explanation": "A single = assigns a value; == compares two values for equality.",
       "answer_visible_by_default": false,
       "options": [
-        "A name associated with data (an object).",
-        "10 1000",
+        "None",
         "==",
-        "x = 5, y = 6, z = 30."
+        "True",
+        "False"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch5-q19",
@@ -323,12 +324,12 @@
       "type": "multiple_choice",
       "question": "Which operator means 'not equal to'?",
       "options": [
-        "=",
-        "==",
-        ">=",
-        "!="
+        "!=",
+        "True",
+        "False",
+        "None"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer": "!=",
       "explanation": "The chapter lists ==, !=, >, <, >= and <= as comparison operators.",
       "answer_visible_by_default": false
@@ -343,12 +344,12 @@
       "explanation": "The first condition is true because month is 5. An OR expression is true when at least one condition is true.",
       "answer_visible_by_default": false,
       "options": [
-        "True",
         "False",
-        "A name associated with data (an object).",
-        "No. It is the assignment operator; it associates the name x with the object 10."
+        "None",
+        "0",
+        "True"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch5-q21",
@@ -360,12 +361,12 @@
       "explanation": "AND is true only when both operands are true.",
       "answer_visible_by_default": false,
       "options": [
-        "True",
+        "None",
+        "0",
         "False",
-        "A name associated with data (an object).",
-        "No. It is the assignment operator; it associates the name x with the object 10."
+        "True"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q22",
@@ -377,12 +378,12 @@
       "explanation": "NOT reverses a Boolean value: not True is False.",
       "answer_visible_by_default": false,
       "options": [
-        "True",
-        "A name associated with data (an object).",
+        "0",
         "False",
-        "No. It is the assignment operator; it associates the name x with the object 10."
+        "True",
+        "None"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch5-q23",
@@ -394,12 +395,12 @@
       "explanation": "The chapter notes that XOR appears in its truth table but is not available as a Python Boolean operator.",
       "answer_visible_by_default": false,
       "options": [
-        "A name associated with data (an object).",
-        "10 1000",
-        "x = 5, y = 6, z = 30.",
-        "When exactly one of A and B is True, but not both."
+        "When exactly one of A and B is True, but not both.",
+        "True",
+        "False",
+        "None"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch5-q24",
@@ -411,12 +412,12 @@
       "explanation": "Comparison is evaluated first; NOT has higher precedence than AND, and AND has higher precedence than OR.",
       "answer_visible_by_default": false,
       "options": [
-        "Comparison operators, then not, then and, then or.",
-        "A name associated with data (an object).",
-        "10 1000",
-        "x = 5, y = 6, z = 30."
+        "True",
+        "False",
+        "None",
+        "Comparison operators, then not, then and, then or."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch5-q25",
@@ -428,12 +429,12 @@
       "explanation": "The chapter states that nonzero integers and floats, and non-empty strings, have Boolean value True.",
       "answer_visible_by_default": false,
       "options": [
-        "(False, False, False)",
+        "False",
+        "None",
         "(True, True, True)",
-        "A name associated with data (an object).",
-        "10 1000"
+        "True"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q26",
@@ -445,12 +446,12 @@
       "explanation": "Zero, 0.0 and an empty string have Boolean value False.",
       "answer_visible_by_default": false,
       "options": [
-        "(True, True, True)",
-        "A name associated with data (an object).",
+        "None",
         "(False, False, False)",
-        "10 1000"
+        "True",
+        "False"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch5-q27",
@@ -462,12 +463,12 @@
       "explanation": "True AND False is False; True OR False is True; NOT True is False.",
       "answer_visible_by_default": false,
       "options": [
-        "A name associated with data (an object).",
-        "10 1000",
-        "x = 5, y = 6, z = 30.",
-        "False, True, False."
+        "False, True, False.",
+        "True",
+        "False",
+        "None"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch5-q28",
@@ -479,12 +480,12 @@
       "explanation": "7 is greater than or equal to 7, and 7 is not equal to 5.",
       "answer_visible_by_default": false,
       "options": [
-        "True and True.",
-        "A name associated with data (an object).",
-        "10 1000",
-        "x = 5, y = 6, z = 30."
+        "True",
+        "False",
+        "None",
+        "True and True."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch5-q29",
@@ -496,12 +497,12 @@
       "explanation": "The chapter's example uses AND: a square is identified when both the equal-angles and equal-sides conditions are true.",
       "answer_visible_by_default": false,
       "options": [
-        "False",
+        "None",
+        "0",
         "True",
-        "A name associated with data (an object).",
-        "No. It is the assignment operator; it associates the name x with the object 10."
+        "False"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch5-q30",
@@ -513,12 +514,12 @@
       "explanation": "NOT reverses False to True, matching the chapter's example.",
       "answer_visible_by_default": false,
       "options": [
-        "False",
-        "A name associated with data (an object).",
+        "0",
         "True",
-        "No. It is the assignment operator; it associates the name x with the object 10."
+        "False",
+        "None"
       ],
-      "correct_option": 2
+      "correct_option": 1
     }
   ]
 }
