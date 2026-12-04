@@ -1350,8 +1350,13 @@ class TeacherDashboardView(APIView):
                 )
                 aggregate = attempts.aggregate(
                     total=Count("id"),
-                    average=Avg("score"),
+                    average_score=Avg("score"),
+                    average_max_score=Avg("max_score"),
                     best=Max("score"),
+                )
+                average_percentage = (
+                    aggregate["average_score"] * 100.0 / aggregate["average_max_score"]
+                    if aggregate["average_max_score"] else 0
                 )
                 students.append({
                     "student_id": enrollment.student_id,
@@ -1361,7 +1366,7 @@ class TeacherDashboardView(APIView):
                     "class_name": enrollment.school_class.name,
                     "section": enrollment.section.name,
                     "attempt_count": aggregate["total"] or 0,
-                    "average_score": round(aggregate["average"] or 0, 2),
+                    "average_percentage": round(average_percentage, 2),
                     "best_score": aggregate["best"] or 0,
                 })
 
