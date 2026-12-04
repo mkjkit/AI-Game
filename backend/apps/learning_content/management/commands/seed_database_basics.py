@@ -8,6 +8,11 @@ from apps.learning_content.models import (
     LearningArea,
     LearningMaterial,
     Topic,
+    Question,
+    Quiz,
+    QuizQuestion,
+    GameActivity,
+    GameQuestion,
 )
 
 
@@ -219,7 +224,98 @@ class Command(BaseCommand):
                 )
                 card_count += 1
 
+
+        # Reusable MCQs are stored in the existing Question bank. The same
+        # questions are linked to a topic quiz and the chapter game.
+        question_bank = {
+            "Why do we need databases?": [
+                ("What is the main purpose of a database?", ["To organise and manage information", "To decorate a computer screen", "To replace every computer program", "To print documents only"], 0, "A database stores related information so it can be searched, updated and managed."),
+                ("Which is a problem with keeping school records in many separate registers?", ["Information may be duplicated or inconsistent", "Records become automatically encrypted", "Searching always becomes faster", "No information can be stored"], 0, "Separate copies can become inconsistent and make records harder to find."),
+            ],
+            "Tables, rows and columns": [
+                ("In a students table, what does one row usually represent?", ["One student record", "Every student in the school", "A column heading", "The database software"], 0, "A row contains the values describing one student."),
+                ("Which item is most likely to be a column in a students table?", ["full_name", "Asha Verma, Class 8A", "The whole students table", "A database server"], 0, "A column stores one property, such as a student's full name."),
+            ],
+            "Database, DBMS and PostgreSQL": [
+                ("What does DBMS stand for?", ["Database Management System", "Data Backup Memory Store", "Digital Binary Management Software", "Database Markup Syntax"], 0, "A DBMS is software used to create and manage databases."),
+                ("Which database system will this course use?", ["PostgreSQL", "Oracle Database", "Microsoft Access only", "A spreadsheet"], 0, "This course uses PostgreSQL, along with pgAdmin 4 and psql."),
+            ],
+            "Your Smart School project": [
+                ("What is the name of our course project?", ["Smart School Management System", "Online Shopping Cart", "Hospital Appointment System", "Weather Forecast App"], 0, "We will build a Smart School Management System throughout the course."),
+                ("Which information will our school database manage?", ["Students, teachers, classes and attendance", "Only computer wallpapers", "Only music files", "Only internet passwords"], 0, "The project will manage school records such as students, teachers, classes, attendance and marks."),
+            ],
+        }
+        chapter_questions = []
+        for topic_title, question_rows in question_bank.items():
+            topic = Topic.objects.get(chapter=chapter, title=topic_title)
+            for question_order, (prompt, options, correct_index, explanation) in enumerate(question_rows, start=1):
+                question, _ = Question.objects.update_or_create(
+                    topic=topic,
+                    question_text=prompt,
+                    defaults={
+                        "question_type": Question.QuestionType.MCQ,
+                        "code_snippet": "",
+                        "options": options,
+                        "correct_answer": {"option_index": correct_index},
+                        "explanation": explanation,
+                        "difficulty": Question.Difficulty.BEGINNER,
+                        "default_marks": 1,
+                        "tags": ["database-basics", "chapter-1"],
+                        "published": True,
+                        "archived": False,
+                    },
+                )
+                chapter_questions.append((topic, question, question_order))
+
+            quiz, _ = Quiz.objects.update_or_create(
+                topic=topic,
+                title="Quick Check: " + topic.title,
+                defaults={
+                    "instructions": "Choose the best answer for each question.",
+                    "time_limit_minutes": 3,
+                    "pass_marks": len(question_rows),
+                    "randomize_questions": False,
+                    "published": True,
+                    "archived": False,
+                },
+            )
+            for quiz_order, (_, question, _) in enumerate(
+                [row for row in chapter_questions if row[0].id == topic.id], start=1
+            ):
+                QuizQuestion.objects.update_or_create(
+                    quiz=quiz,
+                    question=question,
+                    defaults={"order": quiz_order, "marks": 1},
+                )
+
+        game, _ = GameActivity.objects.update_or_create(
+            topic=Topic.objects.get(chapter=chapter, title="Your Smart School project"),
+            game_key="database-basics-chapter-1-challenge",
+            defaults={
+                "title": "Database Detective",
+                "description": "Answer questions about databases, tables, PostgreSQL and the Smart School project.",
+                "game_type": "quiz",
+                "version": 1,
+                "configuration": {"instructions": "Choose the best answer for each question."},
+                "order": 1,
+                "published": True,
+                "archived": False,
+            },
+        )
+        for sequence, (_, question, _) in enumerate(chapter_questions, start=1):
+            GameQuestion.objects.update_or_create(
+                game=game,
+                question=question,
+                defaults={
+                    "sequence": sequence,
+                    "points": 1,
+                    "configuration": {"hint": "Think about how a school organises its information."},
+                    "is_active": True,
+                },
+            )
+
         self.stdout.write(self.style.SUCCESS(
             f"Database Basics ready: Chapter 1, {len(CHAPTER_ONE['topics'])} topics, "
-            f"{lesson_count} learning materials and {card_count} flashcards."
+            f"{lesson_count} learning materials, {card_count} flashcards, "
+            f"{len(chapter_questions)} MCQs, 4 topic quizzes and 1 game."
         ))
