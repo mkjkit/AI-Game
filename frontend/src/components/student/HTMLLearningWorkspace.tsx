@@ -152,7 +152,7 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
         const correctCount = Object.values(answerResults).filter((result) => result.is_correct).length;
         const attemptedCount = Object.keys(answerResults).length;
         const incorrectCount = attemptedCount - correctCount;
-        const totalMarks = activities.length;
+        const totalMarks = items.length;
         const percentage = totalMarks ? Math.round((correctCount / totalMarks) * 100) : 0;
         return <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="text-center">
@@ -163,13 +163,13 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
             <p className="mt-1 text-sm font-medium text-slate-500">Overall score</p>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-50 p-4 text-center"><p className="text-2xl font-bold text-slate-900">{activities.length}</p><p className="mt-1 text-xs text-slate-500">Total questions</p></div>
+            <div className="rounded-xl bg-slate-50 p-4 text-center"><p className="text-2xl font-bold text-slate-900">{items.length}</p><p className="mt-1 text-xs text-slate-500">Total questions</p></div>
             <div className="rounded-xl bg-green-50 p-4 text-center"><p className="text-2xl font-bold text-green-700">{correctCount}</p><p className="mt-1 text-xs text-green-700">Correct</p></div>
             <div className="rounded-xl bg-red-50 p-4 text-center"><p className="text-2xl font-bold text-red-700">{incorrectCount}</p><p className="mt-1 text-xs text-red-700">Incorrect</p></div>
             <div className="rounded-xl bg-blue-50 p-4 text-center"><p className="text-2xl font-bold text-blue-700">{correctCount}/{totalMarks}</p><p className="mt-1 text-xs text-blue-700">Marks</p></div>
           </div>
           <div className="mt-6 h-3 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-600" style={{ width: percentage + "%" }} /></div>
-          <p className="mt-3 text-center text-sm text-slate-600">You answered {attemptedCount} of {activities.length} questions.</p>
+          <p className="mt-3 text-center text-sm text-slate-600">You answered {attemptedCount} of {items.length} questions.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <button onClick={() => { setPracticeIndex(0); setAnswer({}); setAnswerResults({}); setFeedback(""); }} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800">Try Again</button>
             <button onClick={() => { setTab("learn"); setPracticeIndex(0); }} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Review Lesson</button>
