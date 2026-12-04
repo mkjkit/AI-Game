@@ -139,6 +139,11 @@ class Command(BaseCommand):
             help="LearningArea name to use when locating chapters (default: Python Programming).",
         )
         parser.add_argument(
+            "--course-title",
+            default="Python Programming for School Students",
+            help="Exact course title to use (default: Python Programming for School Students).",
+        )
+        parser.add_argument(
             "--include-unpublished",
             action="store_true",
             help="Allow chapters that are not published.",
@@ -147,6 +152,7 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         area_name = options["learning_area"]
+        course_title = options["course_title"]
         try:
             area = LearningArea.objects.get(name__iexact=area_name)
         except LearningArea.DoesNotExist as exc:
@@ -159,6 +165,7 @@ class Command(BaseCommand):
         for chapter_number, entries in GAMES.items():
             chapters = Chapter.objects.filter(
                 course__learning_area=area,
+                course__title__iexact=course_title,
                 chapter_number=chapter_number,
                 archived=False,
             )
