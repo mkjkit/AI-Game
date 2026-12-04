@@ -94,8 +94,10 @@ export default function StudentLearningDashboard() {
     setSelectedCourseId(course.id);
     const isPython = course.title.toLowerCase().includes("python");
     const isHtml = course.title.toLowerCase().includes("html");
+    const isJavaScript = course.title.toLowerCase().includes("javascript");
     setPythonWorkspaceOpen(isPython);
     setHtmlWorkspaceOpen(isHtml);
+    setJsWorkspaceOpen(isJavaScript);
     if (isPython) {
       setPythonChaptersExpanded((expanded) => !expanded);
       setSelectedPythonChapterId(course.chapters[0]?.id ?? null);
@@ -103,6 +105,10 @@ export default function StudentLearningDashboard() {
     if (isHtml) {
       setHtmlChaptersExpanded((expanded) => !expanded);
       setSelectedHtmlChapterId(course.chapters[0]?.id ?? null);
+    }
+    if (isJavaScript) {
+      setJsChaptersExpanded((expanded) => !expanded);
+      setSelectedJsChapterId(course.chapters[0]?.id ?? null);
     }
     setSidebarOpen(false);
   }
