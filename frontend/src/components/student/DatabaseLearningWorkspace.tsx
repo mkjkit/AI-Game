@@ -24,7 +24,7 @@ function materialText(value: unknown) {
   return value == null ? "" : JSON.stringify(value, null, 2);
 }
 
-export default function DatabaseLearningWorkspace() {
+export default function DatabaseLearningWorkspace({ selectedChapterId = null }: { selectedChapterId?: number | null }) {
   const [course, setCourse] = useState<Course | null>(null);
   const [chapterId, setChapterId] = useState<number | null>(null);
   const [topicId, setTopicId] = useState<number | null>(null);
@@ -53,12 +53,13 @@ export default function DatabaseLearningWorkspace() {
     return () => { active = false; };
   }, []);
 
-  function chooseChapter(id: number) {
-    const selected = course?.chapters.find((item) => item.id === id);
-    setChapterId(id);
+  useEffect(() => {
+    if (!selectedChapterId || !course?.chapters.some((item) => item.id === selectedChapterId)) return;
+    const selected = course.chapters.find((item) => item.id === selectedChapterId);
+    setChapterId(selectedChapterId);
     setTopicId(selected?.topics[0]?.id ?? null);
     setTab("learn");
-  }
+  }, [selectedChapterId, course]);
 
   if (loading) return <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-500">Loading Database Basics…</div>;
   if (error) return <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{error}</div>;
@@ -69,10 +70,6 @@ export default function DatabaseLearningWorkspace() {
       <p className="text-sm font-medium text-cyan-700">{course.difficulty || "Beginner"} · Grade {grade ?? "—"}</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{course.title}</h1>
       <p className="mt-2 text-base text-slate-600">{course.description || "Learn database concepts step by step, chapter by chapter."}</p>
-    </div>
-
-    <div className="mb-5 flex flex-wrap gap-2" aria-label="Database chapters">
-      {course.chapters.map((item) => <button key={item.id} type="button" onClick={() => chooseChapter(item.id)} className={`rounded-full px-3 py-1.5 text-sm transition ${chapterId === item.id ? "bg-cyan-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-cyan-50"}`}>Chapter {item.chapter_number}: {item.title}</button>)}
     </div>
 
     {chapter && <div className="mb-5 flex flex-wrap gap-2" aria-label="Chapter topics">
