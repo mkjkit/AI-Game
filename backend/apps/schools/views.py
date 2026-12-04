@@ -1389,3 +1389,111 @@ class TeacherDashboardView(APIView):
             "assignments": assignment_rows,
             "students": students,
         })
+
+
+class ParentDashboardView(APIView):
+    """Return learning information only for children linked to the signed-in parent."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        User = get_user_model()
+        if request.user.role != User.Role.PARENT:
+            return Response(
+                {"detail": "Parent access required."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        from apps.learning_content.models import GameAttempt
+
+        links = ParentStudentLink.objects.filter(
+            parent=request.user,
+            is_active=True,
+            student__is_active=True,
+            school__status=School.Status.APPROVED,
+        ).select_related(
+            "school", "student"
+        ).order_by("student__first_name", "student__last_name")
+
+        children = []
+        recent_attempts = []
+        total_attempts = 0
+        total_completed = 0
+
+        for link in links:
+            attempts = GameAttempt.objects.filter(student=link.student)
+            completed = attempts.filter(status=GameAttempt.Status.COMPLETED)
+            stats = completed.aggregate(
+                count=Count("id"),
+                average_score=Avg("score"),
+                average_max_score=Avg("max_score"),
+            )
+            average_percentage = (
+                stats["average_score"] * 100.0 / stats["average_max_score"]
+                if stats["average_max_score"] else 0
+            )
+            enrollment = StudentEnrollment.objects.filter(
+                school=link.school,
+                student=link.student,
+                status=StudentEnrollment.Status.ACTIVE,
+            ).select_related("school_class", "section", "academic_session").order_by(
+                "-academic_session__start_date"
+            ).first()
+
+            child_attempts = list(
+                completed.select_related("game").order_by("-completed_at", "-id")[:5]
+            )
+            for attempt in child_attempts:
+                recent_attempts.append({
+                    "student_name": " ".join(
+                        part for part in [link.student.first_name, link.student.last_name]
+                        if part
+                    ) or link.student.username,
+                    "game_title": attempt.game.title,
+                    "score": attempt.score,
+                    "max_score": attempt.max_score,
+                    "percentage": round(
+                        attempt.score * 100.0 / attempt.max_score, 1
+                    ) if attempt.max_score else 0,
+                    "completed_at": attempt.completed_at,
+                })
+
+            child_total = attempts.count()
+            total_attempts += child_total
+            total_completed += stats["count"] or 0
+            children.append({
+                "student_id": link.student_id,
+                "name": " ".join(
+                    part for part in [link.student.first_name, link.student.last_name]
+                    if part
+                ) or link.student.username,
+                "username": link.student.username,
+                "relationship": link.relationship,
+                "school": link.school.name,
+                "class_name": enrollment.school_class.name if enrollment else "Not enrolled",
+                "section": enrollment.section.name if enrollment else "",
+                "academic_session": enrollment.academic_session.name if enrollment else "",
+                "total_attempts": child_total,
+                "completed_attempts": stats["count"] or 0,
+                "average_percentage": round(average_percentage, 1),
+            })
+
+        recent_attempts.sort(
+            key=lambda item: item["completed_at"] or "",
+            reverse=True,
+        )
+        return Response({
+            "parent": {
+                "name": " ".join(
+                    part for part in [request.user.first_name, request.user.last_name]
+                    if part
+                ) or request.user.username,
+                "username": request.user.username,
+            },
+            "summary": {
+                "children": len(children),
+                "total_attempts": total_attempts,
+                "completed_attempts": total_completed,
+            },
+            "children": children,
+            "recent_activity": recent_attempts[:10],
+        })
