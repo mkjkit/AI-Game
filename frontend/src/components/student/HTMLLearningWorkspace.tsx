@@ -140,3 +140,4 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
     {!loading && !activityLoading && tab !== "learn" && tab !== "code-lab" && items.length === 0 && <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center text-sm text-slate-500">{feedback || "Content for this section is being prepared for this chapter."}</div>}
     {feedback && <p role="status" className="mt-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-800">{feedback}</p>}
   </main>;
+}
