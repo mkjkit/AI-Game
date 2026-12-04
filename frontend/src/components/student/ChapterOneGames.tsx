@@ -77,7 +77,7 @@ export default function ChapterOneGames() {
     </div>
     <div className="grid gap-4 md:grid-cols-2">
       {games.map((game, index) => { const Icon = game.icon; return <button key={game.id} onClick={() => { resetGame(); setActive(game.id); }} className="group rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md">
-        <div className="flex items-start justify-between gap-3"><span className="rounded-xl bg-slate-100 p-3 text-slate-800"><Icon size={24}/></span>{completed.includes(game.id) ? <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700"><CheckCircle2 size={13}/> Completed</span> : <span className="text-xs font-semibold text-slate-400">MISSION {index+1}</span>}</div>
+        <div className="flex items-start justify-between gap-3"><span className="rounded-xl bg-slate-100 p-3 text-slate-800"><Icon size={24}/></span>{completed.includes(game.id) ? <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700"><CheckCircle2 size={13}/> Completed</span> : <span className="text-xs font-semibold text-slate-400">GAME {String(index + 1).padStart(2, "0")}</span>}</div>
         <h3 className="mt-4 text-lg font-bold text-slate-900">{game.title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{game.subtitle}</p><p className="mt-3 text-xs font-semibold text-blue-700">{game.skill}</p>
         <p className="mt-4 text-sm font-semibold text-slate-800 group-hover:text-blue-700">{completed.includes(game.id) ? "Play again" : "Start mission"} →</p>
       </button>; })}
