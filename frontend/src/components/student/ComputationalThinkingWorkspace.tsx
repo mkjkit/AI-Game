@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BookOpen, Brain, Gamepad2, Trophy, ClipboardCheck, CheckCircle2, Lightbulb, RotateCcw } from "lucide-react";
 
 type Tab = "learn" | "practice" | "flashcards" | "games" | "challenges" | "assessment";
@@ -297,7 +297,7 @@ const chapterPacks: Record<number, ChapterPack> = {
     questions:[
       {prompt:"What comes next: 2, 4, 6, 8, …?",options:["9","10","11","12"],answer:1,explanation:"Add 2 each time; 8 + 2 = 10."},
       {prompt:"What comes next: 5, 10, 15, 20, …?",options:["22","24","25","30"],answer:2,explanation:"The sequence adds 5 each time."},
-      {prompt:"Find the next term: 3, 6, 12, 24, …",options:["27","36"," forty-eight","30"],answer:2,explanation:"Each term is doubled; 24 × 2 = 48."},
+      {prompt:"Find the next term: 3, 6, 12, 24, …",options:["27","36","48","30"],answer:2,explanation:"Each term is doubled; 24 × 2 = 48."},
       {prompt:"What is the rule for 9, 13, 17, 21, …?",options:["Add 2","Add 4","Multiply by 2","Subtract 4"],answer:1,explanation:"Each term increases by 4."},
       {prompt:"Which number is missing: 1, 4, 9, __, 25?",options:["12","15","16","20"],answer:2,explanation:"These are square numbers: 1², 2², 3², 4², 5²."},
       {prompt:"What comes next: 30, 27, 24, 21, …?",options:["20","19","18","17"],answer:2,explanation:"Subtract 3 each time; 21 − 3 = 18."},
