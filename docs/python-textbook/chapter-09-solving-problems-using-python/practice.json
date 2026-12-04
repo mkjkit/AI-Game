@@ -133,15 +133,15 @@
       "question": "Approximately how many comparisons does binary search need in the worst case for 16 sorted items?",
       "type": "multiple_choice",
       "options": [
-        "About 2",
-        "About 4",
-        "About 8",
-        "About 16"
+        "At most 4",
+        "At most 5",
+        "At most 8",
+        "At most 16"
       ],
       "correct_option": 1,
-      "answer": "About 4",
+      "answer": "At most 5",
       "answer_visible_by_default": false,
-      "explanation": "Each comparison halves the search range; log₂(16) = 4 (up to boundary details).",
+      "explanation": "In the worst case, binary search may need one comparison at each level: for 16 items, that is at most 5 comparisons.",
       "difficulty": "medium",
       "topic": "binary search"
     },
