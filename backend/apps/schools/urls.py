@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import SchoolAdminCreateView, SchoolAdminDetailsView
-from .views import TeacherCreateView
+from .views import TeacherCreateView, TeacherDashboardView
 from .views import StudentCSVImportView
 from .views import (
     SchoolRegistrationView,
@@ -23,6 +23,7 @@ urlpatterns = [
     path("<int:pk>/admin-details/", SchoolAdminDetailsView.as_view(), name="school-admin-details"),
     path("", SchoolListView.as_view(), name="school-list"),
     path("teachers/", TeacherCreateView.as_view(), name="teacher-create"),
+    path("teacher-dashboard/", TeacherDashboardView.as_view(), name="teacher-dashboard"),
     path("<int:pk>/", SchoolDetailView.as_view(), name="school-detail"),
     path(
         "<int:pk>/approve/",
