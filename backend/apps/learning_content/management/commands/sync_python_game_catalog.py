@@ -135,8 +135,8 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
             "--learning-area",
-            default="Python",
-            help="LearningArea name to use when locating chapters (default: Python).",
+            default="Python Programming",
+            help="LearningArea name to use when locating chapters (default: Python Programming).",
         )
         parser.add_argument(
             "--include-unpublished",
