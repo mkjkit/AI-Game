@@ -88,30 +88,55 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
   if (loading) return <div className="rounded-2xl border bg-white p-8 text-sm text-slate-500">Loading HTML course…</div>;
   if (error) return <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{error}</div>;
 
-  return <div className="grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
-    <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-3">
-      <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-400">HTML chapters</p>
-      <nav className="space-y-1">{chapters.map((item) => <button key={item.id} onClick={() => selectChapter(item.id)} className={`w-full rounded-lg px-3 py-2.5 text-left text-sm ${chapterId === item.id ? "bg-blue-50 font-semibold text-blue-800" : "text-slate-600 hover:bg-slate-50"}`}>Chapter {item.chapter_number}<span className="mt-0.5 block text-xs leading-5">{item.title}</span></button>)}</nav>
-    </aside>
-    <section className="min-w-0 space-y-4">
-      <div className="rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-600 p-5 text-white sm:p-7">
-        <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">HTML for School Students</p>
-        <h1 className="mt-2 text-2xl font-bold">{chapter ? `Chapter ${chapter.chapter_number}: ${chapter.title}` : "HTML learning"}</h1>
-        <p className="mt-2 text-sm leading-6 text-blue-100">{chapter?.description || "Learn to create webpages step by step."}</p>
-      </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{tabs.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setTab(id); setFeedback(""); }} className={`flex items-center gap-2 rounded-xl border px-3 py-3 text-sm font-medium ${tab === id ? "border-blue-600 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}><Icon size={17}/>{label}</button>)}</div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
-        <div className="mb-5"><h2 className="text-lg font-semibold text-slate-900">{tabs.find((t) => t.id === tab)?.label}</h2><p className="mt-1 text-sm text-slate-500">{tabs.find((t) => t.id === tab)?.help}</p></div>
-        {tab === "learn" && <div className="space-y-4">{chapter?.topics.map((t) => <div key={t.id} className="space-y-3"><div><h3 className="font-semibold text-slate-900">{t.title}</h3><p className="text-sm text-slate-500">{t.description}</p></div>{t.materials.map((m) => { const body = textOf(m.content); const code = m.code || (["code_example","syntax"].includes(m.material_type) ? body : ""); return <article key={m.id} className="rounded-xl border border-slate-100 bg-slate-50 p-4"><p className="text-[10px] font-semibold uppercase tracking-wider text-blue-700">{m.material_type.replaceAll("_"," ")}</p><h4 className="mt-1 font-semibold text-slate-800">{m.title}</h4>{body && !code && <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-600">{body}</p>}{code && <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-6 text-emerald-100"><code>{code}</code></pre>}</article>; })}</div>)}</div>}
-        {tab === "code-lab" && <div className="space-y-3"><label className="block text-sm font-medium text-slate-700" htmlFor="html-editor">HTML editor</label><textarea id="html-editor" value={htmlCode} onChange={(e) => setHtmlCode(e.target.value)} spellCheck={false} className="min-h-[300px] w-full rounded-xl bg-slate-950 p-4 font-mono text-sm leading-6 text-emerald-100 outline-none focus:ring-2 focus:ring-blue-500"/><div className="rounded-xl border border-slate-200 p-3"><p className="mb-2 text-sm font-semibold text-slate-700">Live webpage preview</p><iframe title="HTML preview" sandbox="" srcDoc={htmlCode} className="h-72 w-full rounded-lg border bg-white"/></div></div>}
-        {tab === "practice" && <div className="space-y-3">{items.map((item, index) => <article key={item.id} className="rounded-xl border border-slate-200 p-4"><p className="text-xs text-slate-400">Question {index+1}</p><h3 className="mt-1 font-medium text-slate-800">{item.question_text || item.title}</h3>{item.code_snippet && <pre className="mt-2 rounded bg-slate-950 p-3 text-xs text-emerald-100">{item.code_snippet}</pre>}<input value={answer[item.id] || ""} onChange={(e) => setAnswer((old) => ({...old,[item.id]:e.target.value}))} placeholder="Type your answer" className="mt-3 w-full rounded-lg border px-3 py-2 text-sm"/><button onClick={async () => { try { const {data} = await api.post("/learning/questions/"+item.id+"/check-answer/",{answer:answer[item.id] || ""}); setFeedback(data.message || (data.is_correct ? "Correct!" : "Try again.")); } catch { setFeedback("Could not check this answer. Please try again."); } }} className="mt-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white">Check answer</button></article>)}</div>}
-        {tab === "flashcards" && <div className="grid gap-3 sm:grid-cols-2">{items.map((item,index) => <button key={item.id} onClick={() => setRevealed((old) => old.includes(item.id) ? old.filter((id)=>id!==item.id) : [...old,item.id])} className="min-h-36 rounded-xl border border-slate-200 p-5 text-left hover:border-blue-300"><p className="text-xs font-semibold uppercase text-blue-700">Card {index+1} · {revealed.includes(item.id) ? "Answer" : "Question"}</p><p className="mt-3 text-sm leading-6 text-slate-800">{revealed.includes(item.id) ? item.answer : item.question}</p><p className="mt-3 text-xs text-slate-400">{revealed.includes(item.id) ? "Click to see question" : "Click to reveal answer"}</p></button>)}</div>}
-        {tab === "games" && <div className="grid gap-3 sm:grid-cols-2">{items.map((item) => <article key={item.id} className="rounded-xl border p-4"><h3 className="font-semibold">{item.title}</h3><p className="mt-2 text-sm text-slate-500">{item.description || item.game_type || "Interactive HTML activity"}</p></article>)}</div>}
-        {tab === "challenge" && <div className="space-y-3">{items.map((item,index) => <article key={item.id} className="rounded-xl border border-slate-200 p-5"><p className="text-xs font-semibold uppercase text-indigo-700">Challenge {index+1}</p><h3 className="mt-1 font-semibold text-slate-900">{item.title}</h3><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{item.problem_statement || item.instructions}</p>{item.starter_code && <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs text-emerald-100">{item.starter_code}</pre>}{item.hints?.length ? <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium text-blue-700">Show hints</summary><ul className="mt-2 list-disc pl-5">{item.hints.map((hint,i)=><li key={i}>{hint}</li>)}</ul></details> : null}</article>)}</div>}
-        {activityLoading && <p className="text-sm text-slate-500">Loading activities…</p>}
-        {!activityLoading && tab !== "learn" && tab !== "code-lab" && items.length === 0 && <p className="rounded-lg bg-slate-50 p-4 text-sm text-slate-500">Content for this section is being prepared for this chapter.</p>}
-        {feedback && <p role="status" className="mt-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-800">{feedback}</p>}
-      </div>
-    </section>
-  </div>;
-}
+  return <main className="mx-auto max-w-6xl p-4 sm:p-7">
+    <div className="mb-6">
+      <p className="text-sm font-medium text-blue-700">Beginner · HTML for School Students</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">HTML for School Students</h1>
+      <p className="mt-2 text-base text-slate-600">Learn to create webpages step by step, chapter by chapter.</p>
+    </div>
+
+    {chapter && <div className="mb-5 flex flex-wrap gap-2">
+      {chapter.topics.map((item) => <button key={item.id} onClick={() => { setTopicId(item.id); setTab("learn"); setFeedback(""); }} className={`rounded-full px-3 py-1.5 text-sm ${topicId === item.id ? "bg-blue-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"}`}>{item.title}</button>)}
+    </div>}
+
+    <div className="mb-6 grid grid-cols-3 gap-2 sm:grid-cols-6">
+      {tabs.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setTab(id); setFeedback(""); }} className={`flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-xs font-semibold transition ${tab === id ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm" : "border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:bg-blue-50/50"}`}><Icon size={19}/>{label}</button>)}
+    </div>
+
+    <div className="mb-4">
+      <h2 className="text-lg font-semibold text-slate-900">{tabs.find((item) => item.id === tab)?.label}</h2>
+      <p className="mt-1 text-sm text-slate-500">{topic?.title ? topic.title + " · " : ""}{tabs.find((item) => item.id === tab)?.help}</p>
+    </div>
+
+    {tab === "learn" && (topic ? <div className="space-y-4">
+      {topic.materials.length ? topic.materials.map((m) => {
+        const body = textOf(m.content);
+        const code = m.code || (["code_example", "syntax", "expected_output"].includes(m.material_type) ? body : "");
+        return <article key={m.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3"><span className="text-xs font-semibold uppercase tracking-wider text-blue-700">{m.material_type.replaceAll("_", " ")}</span><span className="text-xs text-slate-400">{m.difficulty}</span></div>
+          <h3 className="mt-2 text-lg font-semibold text-slate-900">{m.title}</h3>
+          {body && !code && <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{body}</p>}
+          {code && <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-emerald-100"><code>{code}</code></pre>}
+        </article>;
+      }) : <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center text-sm text-slate-500">Lesson notes for this topic are being prepared.</div>}
+    </div> : <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center text-sm text-slate-500">Choose a topic from the chapter list to start learning.</div>)}
+
+    {tab === "code-lab" && <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <h3 className="font-semibold text-slate-900">HTML Code Lab</h3><p className="mt-1 text-sm text-slate-500">Write HTML and see your webpage update in the live preview.</p>
+      <label className="mt-4 block text-sm font-medium text-slate-700" htmlFor="html-editor">HTML editor</label>
+      <textarea id="html-editor" value={htmlCode} onChange={(e) => setHtmlCode(e.target.value)} spellCheck={false} className="mt-2 min-h-[300px] w-full rounded-xl border border-slate-700 bg-slate-950 p-4 font-mono text-sm leading-6 text-emerald-100 outline-none focus:ring-2 focus:ring-blue-500"/>
+      <div className="mt-4 rounded-xl border border-slate-200 p-3"><p className="mb-2 text-sm font-semibold text-slate-700">Live webpage preview</p><iframe title="HTML preview" sandbox="" srcDoc={htmlCode} className="h-72 w-full rounded-lg border bg-white"/></div>
+    </div>}
+
+    {tab === "practice" && <div className="space-y-4">{items.map((item, index) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><p className="text-xs text-slate-400">Question {index+1} of {items.length}</p><h3 className="mt-2 font-semibold text-slate-900">{item.question_text || item.title || item.question}</h3>{item.code_snippet && <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-emerald-100">{item.code_snippet}</pre>}<input value={answer[item.id] || ""} onChange={(e) => setAnswer((old) => ({...old,[item.id]:e.target.value}))} placeholder="Type your answer" className="mt-4 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><button onClick={async () => { try { const {data} = await api.post("/learning/questions/"+item.id+"/check-answer/",{answer:answer[item.id] || ""}); setFeedback(data.message || (data.is_correct ? "Correct!" : "Try again.")); } catch { setFeedback("Could not check this answer. Please try again."); } }} className="mt-3 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white">Check answer</button></article>)}</div>}
+
+    {tab === "flashcards" && <div className="grid gap-4 sm:grid-cols-2">{items.map((item,index) => { const flipped = revealed.includes(item.id); return <button key={item.id} type="button" aria-pressed={flipped} onClick={() => setRevealed((old) => flipped ? old.filter((id)=>id!==item.id) : [...old,item.id])} className={`min-h-40 rounded-2xl border p-6 text-left shadow-sm ${flipped ? "border-green-300 bg-green-50" : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50"}`}><span className="text-xs font-semibold uppercase tracking-wider text-blue-700">{flipped ? "Answer · Tap to flip" : "Question · Tap to flip"}</span><p className="mt-5 text-lg font-semibold leading-7 text-slate-900">{flipped ? item.answer : item.question}</p></button>; })}</div>}
+
+    {tab === "games" && <div className="grid gap-4 sm:grid-cols-2">{items.map((item) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-semibold text-slate-900">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.description || item.game_type || "Interactive HTML activity"}</p></article>)}</div>}
+
+    {tab === "challenge" && <div className="space-y-4">{items.map((item,index) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><p className="text-xs font-semibold uppercase tracking-wider text-blue-700">Challenge {index+1}</p><h3 className="mt-2 font-semibold text-slate-900">{item.title}</h3><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{item.problem_statement || item.instructions}</p>{item.starter_code && <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-emerald-100">{item.starter_code}</pre>}{item.hints?.length ? <details className="mt-4 text-sm"><summary className="cursor-pointer font-medium text-blue-700">Show hints</summary><ul className="mt-2 list-disc pl-5">{item.hints.map((hint,i)=><li key={i}>{hint}</li>)}</ul></details> : null}</article>)}</div>}
+
+    {activityLoading && <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-500">Loading activities…</div>}
+    {!loading && !activityLoading && tab !== "learn" && tab !== "code-lab" && items.length === 0 && <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center text-sm text-slate-500">{feedback || "Content for this section is being prepared for this chapter."}</div>}
+    {feedback && <p role="status" className="mt-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-800">{feedback}</p>}
+  </main>;
