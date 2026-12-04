@@ -1,0 +1,185 @@
+{
+  "chapter": 8,
+  "title": "Functions in Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch8-q01",
+      "question": "Which keyword is used to define a function in Python?",
+      "type": "multiple_choice",
+      "options": [
+        "function",
+        "define",
+        "def",
+        "fun"
+      ],
+      "correct_option": 2,
+      "answer": "def",
+      "answer_visible_by_default": false,
+      "explanation": "Python function definitions begin with the def keyword.",
+      "difficulty": "easy",
+      "topic": "function definition"
+    },
+    {
+      "id": "ch8-q02",
+      "question": "In def square(x):, what is x called?",
+      "type": "multiple_choice",
+      "options": [
+        "An argument",
+        "A parameter",
+        "A return value",
+        "A module"
+      ],
+      "correct_option": 1,
+      "answer": "A parameter",
+      "answer_visible_by_default": false,
+      "explanation": "x is a parameter named in the function definition; a value supplied when calling it is an argument.",
+      "difficulty": "easy",
+      "topic": "parameters"
+    },
+    {
+      "id": "ch8-q03",
+      "question": "What does return do in a function?",
+      "type": "multiple_choice",
+      "options": [
+        "Displays a value on the screen only.",
+        "Sends a result back to the caller and ends that function call.",
+        "Repeats the function.",
+        "Defines a parameter."
+      ],
+      "correct_option": 1,
+      "answer": "Sends a result back to the caller and ends that function call.",
+      "answer_visible_by_default": false,
+      "explanation": "return passes a result to the calling code; print displays text but does not return it.",
+      "difficulty": "easy",
+      "topic": "return"
+    },
+    {
+      "id": "ch8-q04",
+      "question": "What is printed?",
+      "type": "multiple_choice",
+      "options": [
+        "10",
+        "5",
+        "25",
+        "125"
+      ],
+      "correct_option": 2,
+      "answer": "25",
+      "answer_visible_by_default": false,
+      "explanation": "square(5) returns 5 * 5, which is 25.",
+      "difficulty": "easy",
+      "topic": "function call",
+      "code_snippet": "def square(x):\n    return x * x\nprint(square(5))"
+    },
+    {
+      "id": "ch8-q05",
+      "question": "What is the difference between a parameter and an argument?",
+      "type": "multiple_choice",
+      "options": [
+        "They always mean different data types.",
+        "A parameter is in the function definition; an argument is supplied in the function call.",
+        "An argument is the function name.",
+        "A parameter is always a global variable."
+      ],
+      "correct_option": 1,
+      "answer": "A parameter is in the function definition; an argument is supplied in the function call.",
+      "answer_visible_by_default": false,
+      "explanation": "Parameters are placeholders in the definition; arguments are actual values passed during a call.",
+      "difficulty": "medium",
+      "topic": "parameters and arguments"
+    },
+    {
+      "id": "ch8-q06",
+      "question": "What is returned by a function with no explicit return statement?",
+      "type": "multiple_choice",
+      "options": [
+        "0",
+        "False",
+        "None",
+        "An empty string"
+      ],
+      "correct_option": 2,
+      "answer": "None",
+      "answer_visible_by_default": false,
+      "explanation": "Python functions return None when execution reaches the end without a return value.",
+      "difficulty": "medium",
+      "topic": "return value"
+    },
+    {
+      "id": "ch8-q07",
+      "question": "What is a local variable?",
+      "type": "multiple_choice",
+      "options": [
+        "A variable available in every Python program.",
+        "A variable created inside a function and normally available only within that function.",
+        "A variable stored only in a file.",
+        "A variable that cannot change."
+      ],
+      "correct_option": 1,
+      "answer": "A variable created inside a function and normally available only within that function.",
+      "answer_visible_by_default": false,
+      "explanation": "A local variable is bound within the function's local scope.",
+      "difficulty": "easy",
+      "topic": "variable scope"
+    },
+    {
+      "id": "ch8-q08",
+      "question": "What is recursion?",
+      "type": "multiple_choice",
+      "options": [
+        "A loop that never ends.",
+        "A function calling itself to solve a smaller version of a problem.",
+        "A function calling only built-in functions.",
+        "Defining two functions with the same name."
+      ],
+      "correct_option": 1,
+      "answer": "A function calling itself to solve a smaller version of a problem.",
+      "answer_visible_by_default": false,
+      "explanation": "A recursive function calls itself, typically reducing the problem each time.",
+      "difficulty": "easy",
+      "topic": "recursion"
+    },
+    {
+      "id": "ch8-q09",
+      "question": "Why does a recursive function need a base case?",
+      "type": "multiple_choice",
+      "options": [
+        "To make the function run faster in every case.",
+        "To stop further recursive calls.",
+        "To define global variables.",
+        "To import a module."
+      ],
+      "correct_option": 1,
+      "answer": "To stop further recursive calls.",
+      "answer_visible_by_default": false,
+      "explanation": "The base case stops recursion and prevents calls from continuing indefinitely.",
+      "difficulty": "medium",
+      "topic": "base case"
+    },
+    {
+      "id": "ch8-q10",
+      "question": "What does this function return for fact(4)?",
+      "type": "multiple_choice",
+      "options": [
+        "10",
+        "16",
+        "20",
+        "24"
+      ],
+      "correct_option": 3,
+      "answer": "24",
+      "answer_visible_by_default": false,
+      "explanation": "4! = 4 × 3 × 2 × 1 = 24; fact(1) is the base case.",
+      "difficulty": "medium",
+      "topic": "recursive function",
+      "code_snippet": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))"
+    }
+  ]
+}
