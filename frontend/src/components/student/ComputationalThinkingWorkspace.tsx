@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { BookOpen, Brain, Gamepad2, Trophy, ClipboardCheck, CheckCircle2, Lightbulb, RotateCcw } from "lucide-react";
 
 type Tab = "learn" | "practice" | "games" | "challenges" | "assessment";
@@ -42,7 +42,7 @@ const flashcards = [
   { front: "Is ‘Please sit down’ a statement?", back: "No. It is a command, so it is not true or false." },
 ];
 
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+function Panel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><h3 className="text-lg font-semibold text-slate-900">{title}</h3><div className="mt-4">{children}</div></section>;
 }
 
