@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BookOpen, Code2, Gamepad2, Brain, Lightbulb, Sparkles } from "lucide-react";
 import api from "@/services/api";
 import HTMLChapter1Game from "@/components/student/HTMLChapter1Game";
+import HTMLChapterGame from "@/components/student/HTMLChapterGame";
 
 type Material = { id: number; title: string; material_type: string; content: unknown; code: string; difficulty: string; order: number };
 type Topic = { id: number; title: string; description: string; materials: Material[] };
@@ -203,7 +204,7 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
 
     {tab === "flashcards" && <div className="grid gap-4 sm:grid-cols-2">{items.map((item,index) => { const flipped = revealed.includes(item.id); return <button key={item.id} type="button" aria-pressed={flipped} onClick={() => setRevealed((old) => flipped ? old.filter((id)=>id!==item.id) : [...old,item.id])} className={`min-h-40 rounded-2xl border p-6 text-left shadow-sm ${flipped ? "border-green-300 bg-green-50" : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50"}`}><span className="text-xs font-semibold uppercase tracking-wider text-blue-700">{flipped ? "Answer · Tap to flip" : "Question · Tap to flip"}</span><p className="mt-5 text-lg font-semibold leading-7 text-slate-900">{flipped ? item.answer : item.question}</p></button>; })}</div>}
 
-    {tab === "games" && (chapter?.chapter_number === 1 ? <HTMLChapter1Game /> : <div className="grid gap-4 sm:grid-cols-2">{items.map((item) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-semibold text-slate-900">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.description || item.game_type || "Interactive HTML activity"}</p></article>)}</div>)}
+    {tab === "games" && (chapter?.chapter_number === 1 ? <HTMLChapter1Game /> : chapter && chapter.chapter_number >= 2 && chapter.chapter_number <= 10 ? <HTMLChapterGame chapterNumber={chapter.chapter_number} /> : <div className="rounded-xl border bg-white p-5 text-sm text-slate-600">Select a chapter to play its game.</div>)}
 
     {tab === "challenge" && <div className="space-y-4">{items.map((item,index) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><p className="text-xs font-semibold uppercase tracking-wider text-blue-700">Challenge {index+1}</p><h3 className="mt-2 font-semibold text-slate-900">{item.title}</h3><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{item.problem_statement || item.instructions}</p>{item.starter_code && <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-emerald-100">{item.starter_code}</pre>}{item.hints?.length ? <details className="mt-4 text-sm"><summary className="cursor-pointer font-medium text-blue-700">Show hints</summary><ul className="mt-2 list-disc pl-5">{item.hints.map((hint,i)=><li key={i}>{hint}</li>)}</ul></details> : null}</article>)}</div>}
 
