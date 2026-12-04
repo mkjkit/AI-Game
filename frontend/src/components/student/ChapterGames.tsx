@@ -140,6 +140,7 @@ export default function ChapterGames({ chapterNumber }: { chapterNumber: 2 | 3 |
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState("");
   const [checked, setChecked] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [scores, setScores] = useState<Record<string, number>>({});
   const [completed, setCompleted] = useState<string[]>([]);
@@ -148,10 +149,10 @@ export default function ChapterGames({ chapterNumber }: { chapterNumber: 2 | 3 |
   const totalPoints = useMemo(() => Object.values(scores).reduce((sum, score) => sum + score, 0), [scores]);
 
   function openGame(id: string) {
-    setActiveId(id); setQuestionIndex(0); setSelected(""); setChecked(false); setCorrectCount(0);
+    setActiveId(id); setQuestionIndex(0); setSelected(""); setChecked(false); setShowHint(false); setCorrectCount(0);
   }
   function resetGame() {
-    setQuestionIndex(0); setSelected(""); setChecked(false); setCorrectCount(0);
+    setQuestionIndex(0); setSelected(""); setChecked(false); setShowHint(false); setCorrectCount(0);
   }
   function checkAnswer() {
     if (!question || !selected || checked) return;
@@ -161,7 +162,7 @@ export default function ChapterGames({ chapterNumber }: { chapterNumber: 2 | 3 |
   function nextQuestion() {
     if (!activeGame || !question) return;
     if (questionIndex + 1 < activeGame.questions.length) {
-      setQuestionIndex((value) => value + 1); setSelected(""); setChecked(false);
+      setQuestionIndex((value) => value + 1); setSelected(""); setChecked(false); setShowHint(false);
     } else {
       const finalScore = correctCount * 10 + (selected === question.answer ? 10 : 0);
       setScores((old) => ({ ...old, [activeGame.id]: finalScore }));
@@ -196,7 +197,8 @@ export default function ChapterGames({ chapterNumber }: { chapterNumber: 2 | 3 |
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: ((questionIndex + 1) / activeGame.questions.length * 100) + "%" }}/></div>
       <div className="mt-6 rounded-xl bg-slate-50 p-4 sm:p-5"><h3 className="text-lg font-semibold leading-7 text-slate-900">{question.prompt}</h3></div>
       <div className="mt-4 grid gap-3">{question.options.map((option, index) => <button key={option} type="button" disabled={checked} onClick={() => setSelected(option)} className={"rounded-xl border p-4 text-left text-sm font-medium transition " + (selected === option ? "border-blue-500 bg-blue-50 text-blue-950" : "border-slate-200 text-slate-700 hover:border-blue-300") + (checked && option === question.answer ? " border-green-500 bg-green-50 text-green-950" : "") + (checked && selected === option && !isCorrect ? " border-amber-400 bg-amber-50 text-amber-950" : "")}><span className="mr-3 inline-grid h-7 w-7 place-items-center rounded-full bg-slate-100 text-xs font-bold">{String.fromCharCode(65 + index)}</span>{option}</button>)}</div>
-      <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => setChecked(false)} disabled={checked || !selected} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 disabled:opacity-40"><Lightbulb size={15}/> Hint: {question.hint}</button><button type="button" onClick={checkAnswer} disabled={!selected || checked} className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40">Check answer</button></div>
+      <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => setShowHint((value) => !value)} disabled={checked} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 disabled:opacity-40"><Lightbulb size={15}/>{showHint ? "Hide hint" : "Show hint"}</button><button type="button" onClick={checkAnswer} disabled={!selected || checked} className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40">Check answer</button></div>
+      {showHint && !checked && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Hint: {question.hint}</p>}
       {checked && <div role="status" className={"mt-4 rounded-xl border p-4 text-sm " + (isCorrect ? "border-green-200 bg-green-50 text-green-900" : "border-amber-200 bg-amber-50 text-amber-950")}><p className="font-bold">{isCorrect ? "Correct! +10 points" : "Not quite — learn and try the next one."}</p><p className="mt-1 leading-6">{question.explanation}</p><button type="button" onClick={nextQuestion} className="mt-3 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white">{questionIndex + 1 < activeGame.questions.length ? "Next question" : "Finish game"}</button></div>}
     </div>
   </section>;
