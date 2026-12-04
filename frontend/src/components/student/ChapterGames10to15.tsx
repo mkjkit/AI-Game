@@ -68,7 +68,7 @@ const packs: Record<10 | 11 | 12 | 13 | 14 | 15, Pack> = {
       { id:"budget-algebra", title:"Budget Algebra Challenge", subtitle:"Solve shopping and savings problems with expressions.", skill:"Modelling with variables", questions:[
         q("A notebook costs p rupees. What is the cost of 6 notebooks?",["p+6","p**6","6*p","p/6"],2,"Repeated equal cost is multiplication: 6 × p.","Six groups of p."),
         q("You have ₹500 and spend x rupees. Which expression is the balance?",["500+x","x-500","500-x","500*x"],2,"Subtract spending from the starting amount.","Money left = start − spend."),
-        q("If x=25, what is 4*x - 30?",["40","70","100","130"],0,"4 × 25 − 30 = 100 − 30 = 70.","Check arithmetic carefully.")
+        q("If x=25, what is 4*x - 30?",["40","70","100","130"],1,"4 × 25 − 30 = 100 − 30 = 70.","Check arithmetic carefully.")
       ]}
     ]
   },
