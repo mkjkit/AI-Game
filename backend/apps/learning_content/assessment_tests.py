@@ -2,7 +2,10 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
-from .models import Chapter, Course, LearningArea, Topic, Question, PracticeExercise
+from .models import (
+    Chapter, Course, LearningArea, Topic, Question, PracticeExercise,
+    GameActivity, GameQuestion, GameAttempt, GameQuestionResponse,
+)
 
 
 class LearningAssessmentApiTests(APITestCase):
@@ -82,3 +85,80 @@ class LearningAssessmentApiTests(APITestCase):
             "quiz": quiz.data["id"], "question": question.id, "marks": 1,
         }, format="json")
         self.assertEqual(response.status_code, 400)
+
+
+
+class GameAttemptApiTests(APITestCase):
+    def setUp(self):
+        self.area = LearningArea.objects.create(name="Python games", published=True)
+        self.course = Course.objects.create(learning_area=self.area, title="Python course", published=True)
+        self.chapter = Chapter.objects.create(course=self.course, title="Variables", published=True)
+        self.topic = Topic.objects.create(chapter=self.chapter, title="Variables", published=True)
+        User = get_user_model()
+        self.student = User.objects.create_user(username="game_student", password="TestPass123!", role="STUDENT")
+        self.other_student = User.objects.create_user(username="other_game_student", password="TestPass123!", role="STUDENT")
+        self.teacher = User.objects.create_user(username="game_teacher", password="TestPass123!", role="TEACHER")
+        self.game = GameActivity.objects.create(
+            topic=self.topic, title="Variable Detective", game_type="mcq",
+            game_key="python-chapter-01:variable-detective", published=True,
+        )
+        self.question = Question.objects.create(
+            topic=self.topic, question_text="What is 2 + 3?", question_type="mcq",
+            options=[{"value": "4"}, {"value": "5"}],
+            correct_answer={"value": "5"}, published=True,
+        )
+        GameQuestion.objects.create(game=self.game, question=self.question, sequence=1, points=10)
+
+    def test_student_game_detail_hides_answer_key(self):
+        self.client.force_authenticate(self.student)
+        response = self.client.get(reverse("learning-game-detail", args=[self.game.id]))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data["questions"]), 1)
+        self.assertNotIn("correct_answer", response.data["questions"][0])
+        self.assertNotIn("explanation", response.data["questions"][0])
+
+    def test_student_can_start_and_submit_game_attempt(self):
+        self.client.force_authenticate(self.student)
+        start = self.client.post(reverse("learning-game-start", args=[self.game.id]), {}, format="json")
+        self.assertEqual(start.status_code, 201)
+        attempt_id = start.data["attempt_id"]
+        submit = self.client.post(
+            reverse("submit-game-attempt", args=[attempt_id]),
+            {"responses": [{"question_id": self.question.id, "selected_answer": 1}]},
+            format="json",
+        )
+        self.assertEqual(submit.status_code, 200)
+        self.assertEqual(submit.data["score"], 10)
+        self.assertEqual(submit.data["max_score"], 10)
+        self.assertEqual(submit.data["correct_count"], 1)
+        self.assertEqual(GameAttempt.objects.get(pk=attempt_id).status, GameAttempt.Status.COMPLETED)
+        self.assertEqual(GameQuestionResponse.objects.filter(attempt_id=attempt_id).count(), 1)
+
+    def test_student_cannot_submit_another_students_attempt_or_replay(self):
+        self.client.force_authenticate(self.student)
+        start = self.client.post(reverse("learning-game-start", args=[self.game.id]), {}, format="json")
+        attempt_id = start.data["attempt_id"]
+        self.client.force_authenticate(self.other_student)
+        forbidden = self.client.post(
+            reverse("submit-game-attempt", args=[attempt_id]),
+            {"responses": []}, format="json",
+        )
+        self.assertEqual(forbidden.status_code, 404)
+        self.client.force_authenticate(self.student)
+        first = self.client.post(
+            reverse("submit-game-attempt", args=[attempt_id]),
+            {"responses": [{"question_id": self.question.id, "selected_answer": 1}]},
+            format="json",
+        )
+        second = self.client.post(
+            reverse("submit-game-attempt", args=[attempt_id]),
+            {"responses": [{"question_id": self.question.id, "selected_answer": 1}]},
+            format="json",
+        )
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(second.status_code, 400)
+
+    def test_teacher_cannot_start_game_attempt(self):
+        self.client.force_authenticate(self.teacher)
+        response = self.client.post(reverse("learning-game-start", args=[self.game.id]), {}, format="json")
+        self.assertEqual(response.status_code, 403)
