@@ -243,7 +243,14 @@ export default function PythonLearningWorkspace({ embedded = false, selectedChap
       </div>;
     }
     if (!activities.length) return <EmptyState message={feedback || "No published activities are available for this topic yet."} />;
-    if (section === "flashcards") return <div className="grid gap-4 sm:grid-cols-2">{activities.map((item) => { const flipped = revealedCards.includes(item.id); return <button key={item.id} onClick={() => setRevealedCards((old) => flipped ? old.filter((id) => id !== item.id) : [...old, item.id])} className="min-h-48 rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition hover:border-blue-300"><span className="text-xs font-semibold uppercase tracking-wider text-blue-700">{flipped ? "Answer" : "Question"} · Tap to flip</span><p className="mt-5 text-lg font-semibold leading-7 text-slate-900">{String(flipped ? item.answer ?? "" : item.question ?? "")}</p></button>; })}</div>;
+    if (section === "flashcards") return <div className="grid gap-4 sm:grid-cols-2">{activities.map((item) => {
+      const flipped = revealedCards.includes(item.id);
+      return <button key={item.id} type="button" aria-pressed={flipped} onClick={() => setRevealedCards((old) => flipped ? old.filter((id) => id !== item.id) : [...old, item.id])}
+        className={`min-h-48 rounded-2xl border p-6 text-left shadow-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 ${flipped ? "border-green-500 bg-green-100 hover:border-green-600 hover:bg-green-200" : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50"}`}>
+        <span className={`text-xs font-semibold uppercase tracking-wider ${flipped ? "text-green-800" : "text-blue-700"}`}>{flipped ? "Answer" : "Question"} · Tap to flip</span>
+        <p className={`mt-5 text-lg font-semibold leading-7 ${flipped ? "text-green-950" : "text-slate-900"}`}>{String(flipped ? item.answer ?? "" : item.question ?? "")}</p>
+      </button>;
+    })}</div>;
     return <div className="space-y-4">{activities.map((item) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h3 className="font-semibold text-slate-900">{String(item.title ?? item.question ?? "Activity")}</h3><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{String(item.instructions ?? item.problem_statement ?? item.description ?? "")}</p>{section === "challenge" && <textarea aria-label="Challenge answer" value={answer[item.id] ?? String(item.starter_code ?? "")} onChange={(event) => setAnswer((old) => ({ ...old, [item.id]: event.target.value }))} className="mt-4 min-h-36 w-full rounded-xl border border-slate-200 p-3 font-mono text-sm" />}{section === "games" && <div className="mt-4 rounded-lg bg-violet-50 p-3 text-sm text-violet-800">Game type: {String(item.game_type ?? "Interactive activity")}</div>}</article>)}</div>;
   }
 
