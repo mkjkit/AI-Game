@@ -1,4 +1,4 @@
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from apps.learning_content.models import (
     Chapter, Course, Flashcard, GameActivity, GameQuestion, LearningArea,
@@ -40,11 +40,15 @@ class Command(BaseCommand):
     help = "Seed Database Basics Chapters 2–28 as drafts; pass --publish after review."
 
     def add_arguments(self, parser):
-        parser.add_argument("--publish", action="store_true", help="Publish all seeded Chapters 2–28 after content review.")
+        parser.add_argument("--publish", action="store_true", help="Publish the selected chapter(s) after content review.")
+        parser.add_argument("--chapter", type=int, help="Seed only this chapter number (2–28).")
 
     @transaction.atomic
     def handle(self, *args, **options):
         publish = options["publish"]
+        selected_chapters = [row for row in CHAPTERS if options["chapter"] is None or row[0] == options["chapter"]]
+        if options["chapter"] is not None and not selected_chapters:
+            raise CommandError("Choose a chapter number from 2 to 28.")
         area, _ = LearningArea.objects.update_or_create(
             name="Database & SQL",
             defaults={"icon":"🗄️","description":"Learn databases, SQL and practical data management.","order":5,"published":True,"archived":False},
@@ -54,7 +58,7 @@ class Command(BaseCommand):
             defaults={"description":"A beginner-friendly, project-based introduction to databases, PostgreSQL, SQL and full-stack data applications.","difficulty":Course.Difficulty.BEGINNER,"order":1,"published":True,"archived":False},
         )
         totals = {"topics":0,"materials":0,"cards":0,"questions":0}
-        for number, title, description, topic_rows in CHAPTERS:
+        for number, title, description, topic_rows in selected_chapters:
             chapter, _ = Chapter.objects.update_or_create(
                 course=course, chapter_number=number,
                 defaults={"title":title,"description":description,"order":number,"published":publish,"archived":False},
@@ -128,7 +132,7 @@ class Command(BaseCommand):
                 )
         self.stdout.write(self.style.SUCCESS(
             f"Database Basics Chapters 2–28 seeded as {'published' if publish else 'draft'}: "
-            f"{len(CHAPTERS)} chapters, {totals['topics']} topics, {totals['materials']} materials, "
-            f"{totals['cards']} flashcards, {totals['questions']} MCQs and {len(CHAPTERS)} games. "
+            f"{len(selected_chapters)} chapters, {totals['topics']} topics, {totals['materials']} materials, "
+            f"{totals['cards']} flashcards, {totals['questions']} MCQs and {len(selected_chapters)} games. "
             "Chapter 1 was not modified."
         ))
