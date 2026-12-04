@@ -42,8 +42,8 @@ class Command(BaseCommand):
                 defaults={
                     "question_text": item["question"],
                     "question_type": Question.QuestionType.MCQ,
-                    "code_snippet": "",
-                    "options": [],
+                    "code_snippet": item.get("code_snippet", ""),
+                    "options": item.get("options", []),
                     "correct_answer": str(item["answer"]),
                     "explanation": item.get("explanation", ""),
                     "difficulty": difficulty_map.get(item.get("difficulty", "easy"), "beginner"),
