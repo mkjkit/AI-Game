@@ -39,6 +39,9 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
   const [htmlCode, setHtmlCode] = useState("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>I am learning HTML.</p>\n</body>\n</html>");
   const [answer, setAnswer] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState("");
+  const [practiceIndex, setPracticeIndex] = useState(0);
+  const [answerResults, setAnswerResults] = useState<Record<number, { is_correct: boolean; correct_answer: string; explanation: string; message: string }>>({});
+  const [checkingAnswer, setCheckingAnswer] = useState(false);
   const chapter = useMemo(() => chapters.find((c) => c.id === chapterId) ?? null, [chapters, chapterId]);
   const topic = useMemo(() => chapter?.topics.find((t) => t.id === topicId) ?? null, [chapter, topicId]);
 
@@ -78,6 +81,20 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
       .finally(() => { if (active) setActivityLoading(false); });
     return () => { active = false; };
   }, [topicId, tab]);
+
+  async function submitPracticeAnswer(questionId: number, submitted: string) {
+    if (!submitted.trim() || checkingAnswer || answerResults[questionId]) return;
+    setCheckingAnswer(true);
+    setFeedback("");
+    try {
+      const response = await api.post("/learning/questions/" + questionId + "/check-answer/", { answer: submitted });
+      setAnswerResults((old) => ({ ...old, [questionId]: response.data }));
+    } catch {
+      setFeedback("We could not check this answer. Please try again.");
+    } finally {
+      setCheckingAnswer(false);
+    }
+  }
 
   function selectChapter(id: number) {
     const next = chapters.find((c) => c.id === id);
@@ -128,7 +145,33 @@ export default function HTMLLearningWorkspace({ selectedChapterId = null }: { se
       <div className="mt-4 rounded-xl border border-slate-200 p-3"><p className="mb-2 text-sm font-semibold text-slate-700">Live webpage preview</p><iframe title="HTML preview" sandbox="" srcDoc={htmlCode} className="h-72 w-full rounded-lg border bg-white"/></div>
     </div>}
 
-    {tab === "practice" && <div className="space-y-4">{items.map((item, index) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><p className="text-xs text-slate-400">Question {index+1} of {items.length}</p><h3 className="mt-2 font-semibold text-slate-900">{item.question_text || item.title || item.question}</h3>{item.code_snippet && <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-emerald-100">{item.code_snippet}</pre>}<input value={answer[item.id] || ""} onChange={(e) => setAnswer((old) => ({...old,[item.id]:e.target.value}))} placeholder="Type your answer" className="mt-4 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><button onClick={async () => { try { const {data} = await api.post("/learning/questions/"+item.id+"/check-answer/",{answer:answer[item.id] || ""}); setFeedback(data.message || (data.is_correct ? "Correct!" : "Try again.")); } catch { setFeedback("Could not check this answer. Please try again."); } }} className="mt-3 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white">Check answer</button></article>)}</div>}
+    {tab === "practice" && (() => {
+      if (!items.length) return null;
+      const item = items[practiceIndex];
+      if (!item) return <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">You have completed this practice set.</div>;
+      const result = answerResults[item.id];
+      const submittedAnswer = answer[item.id] ?? "";
+      return <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div className="flex items-center justify-between gap-3"><span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">Question {practiceIndex + 1} of {items.length}</span><span className="text-xs font-medium capitalize text-slate-500">Practice</span></div>
+        <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: String(((practiceIndex + 1) / items.length) * 100) + "%" }} /></div>
+        <h3 className="mt-6 text-lg font-semibold leading-8 text-slate-900">{item.question_text || item.title || item.question || "Practice question"}</h3>
+        {item.code_snippet && <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-emerald-100"><code>{item.code_snippet}</code></pre>}
+        <fieldset className="mt-6 space-y-3" disabled={Boolean(result) || checkingAnswer}>
+          <legend className="mb-3 text-sm font-semibold text-slate-700">Choose the correct answer</legend>
+          {arrayOf<string>(item.options).map((option, index) => (
+            <label key={index} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition ${submittedAnswer === option ? "border-blue-500 bg-blue-50" : "border-slate-200 bg-white hover:border-blue-300"} ${result && option === result.correct_answer ? "border-green-400 bg-green-50" : ""}`}>
+              <input type="radio" name={`html-practice-option-${item.id}`} value={option} checked={submittedAnswer === option} onChange={() => setAnswer((old) => ({ ...old, [item.id]: option }))} className="mt-0.5 h-4 w-4 accent-blue-700" />
+              <span>{String.fromCharCode(65 + index)}. {option}</span>
+            </label>
+          ))}
+        </fieldset>
+        {!result ? <button disabled={!submittedAnswer || checkingAnswer} onClick={() => void submitPracticeAnswer(item.id, submittedAnswer)} className="mt-4 inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50">{checkingAnswer ? "Checking…" : "Submit Answer"}</button> : <div className="mt-5 space-y-3" aria-live="polite">
+          <div className={result.is_correct ? "rounded-xl border border-green-200 bg-green-50 p-4 text-green-800" : "rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"}><p className="font-semibold">{result.is_correct ? "✓ Correct answer!" : "✕ Not quite — review the correct answer."}</p>{!result.is_correct && <p className="mt-2 text-sm"><strong>Correct answer:</strong> {result.correct_answer}</p>}</div>
+          <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-800"><p className="font-semibold">Explanation</p><p className="mt-1">{result.explanation}</p></div>
+          <button onClick={() => setPracticeIndex((index) => index + 1)} className="inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800">{practiceIndex + 1 < items.length ? "Next Question" : "Finish Practice"}</button>
+        </div>}
+      </div>;
+    })()}
 
     {tab === "flashcards" && <div className="grid gap-4 sm:grid-cols-2">{items.map((item,index) => { const flipped = revealed.includes(item.id); return <button key={item.id} type="button" aria-pressed={flipped} onClick={() => setRevealed((old) => flipped ? old.filter((id)=>id!==item.id) : [...old,item.id])} className={`min-h-40 rounded-2xl border p-6 text-left shadow-sm ${flipped ? "border-green-300 bg-green-50" : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50"}`}><span className="text-xs font-semibold uppercase tracking-wider text-blue-700">{flipped ? "Answer · Tap to flip" : "Question · Tap to flip"}</span><p className="mt-5 text-lg font-semibold leading-7 text-slate-900">{flipped ? item.answer : item.question}</p></button>; })}</div>}
 
