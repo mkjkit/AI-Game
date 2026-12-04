@@ -1454,7 +1454,7 @@ class ParentDashboardView(APIView):
                     "percentage": round(
                         attempt.score * 100.0 / attempt.max_score, 1
                     ) if attempt.max_score else 0,
-                    "completed_at": attempt.completed_at,
+                    "completed_at": attempt.completed_at.isoformat() if attempt.completed_at else None,
                 })
 
             child_total = attempts.count()
