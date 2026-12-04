@@ -45,9 +45,14 @@ export default function TeacherDashboardPage() {
     setLoading(true);
     setError("");
     try {
+      const token = typeof window !== "undefined" ? sessionStorage.getItem("access_token") : null;
+      if (!token) {
+        router.replace("/login");
+        return;
+      }
       const me = await api.get("/auth/me/");
       if (me.data.role !== "TEACHER") {
-        router.replace("/school-admin/login");
+        setError("This account is not authorised for the teacher workspace. Please sign in with a teacher account.");
         return;
       }
       const response = await api.get<Dashboard>("/schools/teacher-dashboard/");
