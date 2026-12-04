@@ -1,10 +1,83 @@
 from rest_framework import serializers
 
+from apps.accounts.models import User
 from .models import (
     CodingChallenge, CodeLabExercise, Flashcard, GameActivity, GameAttempt,
     GameQuestion, GameQuestionResponse, PracticeExercise, Question, Quiz,
     QuizQuestion,
 )
+
+
+class QuestionSerializer(serializers.ModelSerializer):
+    """Question serializer; answer keys are only visible to platform admins."""
+
+    class Meta:
+        model = Question
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get("request")
+        user = getattr(request, "user", None)
+        is_admin = bool(
+            user and user.is_authenticated
+            and (user.is_superuser or getattr(user, "role", None) == User.Role.SUPER_ADMIN)
+        )
+        if not is_admin:
+            fields.pop("correct_answer", None)
+        return fields
+
+
+class QuizSerializer(serializers.ModelSerializer):
+    total_marks = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Quiz
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at", "total_marks"]
+
+
+class QuizQuestionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuizQuestion
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class PracticeExerciseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PracticeExercise
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+
+class CodeLabExerciseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CodeLabExercise
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+
+class FlashcardSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Flashcard
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+
+class CodingChallengeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CodingChallenge
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+
+class GameActivitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = GameActivity
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
 
 
 class GameQuestionPublicSerializer(serializers.ModelSerializer):
