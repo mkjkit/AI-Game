@@ -173,6 +173,21 @@ class GameActivityViewSet(TopicActivityViewSet):
         game_key = self.request.query_params.get("game_key")
         if game_key:
             queryset = queryset.filter(game_key=game_key)
+
+        # Chapter-based catalogue lookup is used by the student workspace.
+        # Scope it to the Python textbook course so another course's games
+        # with the same chapter number are never mixed into this catalogue.
+        chapter_number = self.request.query_params.get("chapter_number")
+        if chapter_number:
+            try:
+                chapter_number = int(chapter_number)
+            except (TypeError, ValueError):
+                raise ValidationError({"chapter_number": "Provide a valid chapter number."})
+            queryset = queryset.filter(
+                topic__chapter__chapter_number=chapter_number,
+                topic__chapter__course__title__iexact="Python Programming for School Students",
+                topic__chapter__course__learning_area__name__iexact="Python Programming",
+            )
         return queryset
 
     def get_serializer_class(self):
