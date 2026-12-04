@@ -1,0 +1,184 @@
+{
+  "chapter": 16,
+  "title": "Modules and Packages",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch16-q01",
+      "question": "What is a Python module?",
+      "type": "multiple_choice",
+      "options": [
+        "A single Python file containing code",
+        "A computer processor",
+        "A type of loop",
+        "A database table"
+      ],
+      "correct_option": 0,
+      "answer": "A single Python file containing code",
+      "answer_visible_by_default": false,
+      "explanation": "A module is commonly a .py file containing reusable Python definitions and statements.",
+      "difficulty": "easy",
+      "topic": "module"
+    },
+    {
+      "id": "ch16-q02",
+      "question": "Which keyword is used to bring a module into a program?",
+      "type": "multiple_choice",
+      "options": [
+        "include",
+        "using",
+        "import",
+        "attach"
+      ],
+      "correct_option": 2,
+      "answer": "import",
+      "answer_visible_by_default": false,
+      "explanation": "The import statement makes module functionality available to a program.",
+      "difficulty": "easy",
+      "topic": "import"
+    },
+    {
+      "id": "ch16-q03",
+      "question": "Which statement imports only sqrt from the math module?",
+      "type": "multiple_choice",
+      "options": [
+        "import sqrt",
+        "from math import sqrt",
+        "include math.sqrt",
+        "math get sqrt"
+      ],
+      "correct_option": 1,
+      "answer": "from math import sqrt",
+      "answer_visible_by_default": false,
+      "explanation": "from module import name imports a selected name from a module.",
+      "difficulty": "easy",
+      "topic": "from import"
+    },
+    {
+      "id": "ch16-q04",
+      "question": "Which module provides mathematical functions such as sqrt()?",
+      "type": "multiple_choice",
+      "options": [
+        "random",
+        "math",
+        "turtle",
+        "os.path only"
+      ],
+      "correct_option": 1,
+      "answer": "math",
+      "answer_visible_by_default": false,
+      "explanation": "The math module provides mathematical functions including sqrt().",
+      "difficulty": "easy",
+      "topic": "math module"
+    },
+    {
+      "id": "ch16-q05",
+      "question": "What does random.randint(1, 6) return?",
+      "type": "multiple_choice",
+      "options": [
+        "A decimal from 1 to 6",
+        "An integer from 1 through 6 inclusive",
+        "Only 1 or 6",
+        "A list of six numbers"
+      ],
+      "correct_option": 1,
+      "answer": "An integer from 1 through 6 inclusive",
+      "answer_visible_by_default": false,
+      "explanation": "randint includes both its lower and upper bounds.",
+      "difficulty": "medium",
+      "topic": "random module"
+    },
+    {
+      "id": "ch16-q06",
+      "question": "What is a Python package?",
+      "type": "multiple_choice",
+      "options": [
+        "A folder that organises related modules",
+        "A single variable",
+        "A file containing only comments",
+        "A Python error"
+      ],
+      "correct_option": 0,
+      "answer": "A folder that organises related modules",
+      "answer_visible_by_default": false,
+      "explanation": "A package groups related modules in a directory structure.",
+      "difficulty": "easy",
+      "topic": "package"
+    },
+    {
+      "id": "ch16-q07",
+      "question": "What is the purpose of __init__.py in a traditional Python package?",
+      "type": "multiple_choice",
+      "options": [
+        "To start the operating system",
+        "To mark or initialise a package",
+        "To store every function automatically",
+        "To compile Python code"
+      ],
+      "correct_option": 1,
+      "answer": "To mark or initialise a package",
+      "answer_visible_by_default": false,
+      "explanation": "__init__.py can mark a directory as a package and run package initialisation code.",
+      "difficulty": "medium",
+      "topic": "init file"
+    },
+    {
+      "id": "ch16-q08",
+      "question": "What will this code print?",
+      "type": "multiple_choice",
+      "options": [
+        "25.0",
+        "5.0",
+        "10.0",
+        "An error"
+      ],
+      "correct_option": 1,
+      "answer": "5.0",
+      "answer_visible_by_default": false,
+      "explanation": "math.sqrt(25) returns the floating-point value 5.0.",
+      "difficulty": "medium",
+      "topic": "math sqrt",
+      "code_snippet": "import math\nprint(math.sqrt(25))"
+    },
+    {
+      "id": "ch16-q09",
+      "question": "Why are modules useful?",
+      "type": "multiple_choice",
+      "options": [
+        "They make programs harder to read",
+        "They help reuse and organise code",
+        "They prevent all runtime errors",
+        "They replace variables"
+      ],
+      "correct_option": 1,
+      "answer": "They help reuse and organise code",
+      "answer_visible_by_default": false,
+      "explanation": "Modules separate related code and allow it to be reused in different programs.",
+      "difficulty": "easy",
+      "topic": "code reuse"
+    },
+    {
+      "id": "ch16-q10",
+      "question": "Which statement gives the alias 'm' to the math module?",
+      "type": "multiple_choice",
+      "options": [
+        "import math as m",
+        "alias math m",
+        "from math as m",
+        "math = import m"
+      ],
+      "correct_option": 0,
+      "answer": "import math as m",
+      "answer_visible_by_default": false,
+      "explanation": "import math as m imports math and refers to it using the alias m.",
+      "difficulty": "medium",
+      "topic": "import alias"
+    }
+  ]
+}
