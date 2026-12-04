@@ -1,0 +1,183 @@
+{
+  "chapter": 10,
+  "title": "File Handling in Python",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch10-q01",
+      "question": "Why are files useful when working with large datasets?",
+      "type": "multiple_choice",
+      "options": [
+        "They make all data automatically secure.",
+        "They allow data to be stored and read without keeping all input in the interactive console.",
+        "They convert every value to an integer.",
+        "They remove the need for memory."
+      ],
+      "correct_option": 1,
+      "answer": "They allow data to be stored and read without keeping all input in the interactive console.",
+      "answer_visible_by_default": false,
+      "explanation": "Files provide persistent storage and practical input/output for large datasets.",
+      "difficulty": "easy",
+      "topic": "file system"
+    },
+    {
+      "id": "ch10-q02",
+      "question": "Which mode opens a file for reading?",
+      "type": "multiple_choice",
+      "options": [
+        "w",
+        "a",
+        "r",
+        "x"
+      ],
+      "correct_option": 2,
+      "answer": "r",
+      "answer_visible_by_default": false,
+      "explanation": "The r mode opens an existing file for reading.",
+      "difficulty": "easy",
+      "topic": "file modes"
+    },
+    {
+      "id": "ch10-q03",
+      "question": "Which mode opens a file for writing and replaces existing file content?",
+      "type": "multiple_choice",
+      "options": [
+        "r",
+        "a",
+        "w",
+        "x"
+      ],
+      "correct_option": 2,
+      "answer": "w",
+      "answer_visible_by_default": false,
+      "explanation": "The w mode creates or truncates a file before writing.",
+      "difficulty": "easy",
+      "topic": "file modes"
+    },
+    {
+      "id": "ch10-q04",
+      "question": "Which mode adds new data to the end of an existing file?",
+      "type": "multiple_choice",
+      "options": [
+        "r",
+        "w",
+        "a",
+        "x"
+      ],
+      "correct_option": 2,
+      "answer": "a",
+      "answer_visible_by_default": false,
+      "explanation": "Append mode a writes new data at the end without first deleting existing content.",
+      "difficulty": "easy",
+      "topic": "file modes"
+    },
+    {
+      "id": "ch10-q05",
+      "question": "What does f.read() generally return when used on a text file?",
+      "type": "multiple_choice",
+      "options": [
+        "A list of file names.",
+        "The remaining file content as a string.",
+        "The file size as an integer.",
+        "A file handle."
+      ],
+      "correct_option": 1,
+      "answer": "The remaining file content as a string.",
+      "answer_visible_by_default": false,
+      "explanation": "read() reads the remaining content and returns it as a string for a text file.",
+      "difficulty": "easy",
+      "topic": "reading files"
+    },
+    {
+      "id": "ch10-q06",
+      "question": "What does f.readline() do?",
+      "type": "multiple_choice",
+      "options": [
+        "Reads the entire file as a list of bytes.",
+        "Reads one line from the file.",
+        "Writes a new line.",
+        "Closes the file."
+      ],
+      "correct_option": 1,
+      "answer": "Reads one line from the file.",
+      "answer_visible_by_default": false,
+      "explanation": "readline() returns the next line from the file, including its newline when present.",
+      "difficulty": "easy",
+      "topic": "reading files"
+    },
+    {
+      "id": "ch10-q07",
+      "question": "Which method writes text to an open file object?",
+      "type": "multiple_choice",
+      "options": [
+        "printfile()",
+        "write()",
+        "read()",
+        "append()"
+      ],
+      "correct_option": 1,
+      "answer": "write()",
+      "answer_visible_by_default": false,
+      "explanation": "The write() method sends a string to the open file.",
+      "difficulty": "easy",
+      "topic": "writing files"
+    },
+    {
+      "id": "ch10-q08",
+      "question": "Why should a program close a file after use?",
+      "type": "multiple_choice",
+      "options": [
+        "To delete the file automatically.",
+        "To release the file resource and ensure buffered data is properly handled.",
+        "To make the file read-only.",
+        "To convert text to binary."
+      ],
+      "correct_option": 1,
+      "answer": "To release the file resource and ensure buffered data is properly handled.",
+      "answer_visible_by_default": false,
+      "explanation": "Closing a file releases resources and flushes pending buffered output.",
+      "difficulty": "medium",
+      "topic": "closing files"
+    },
+    {
+      "id": "ch10-q09",
+      "question": "What is a key benefit of using with open(...) as f:?",
+      "type": "multiple_choice",
+      "options": [
+        "The file is always opened in write mode.",
+        "The file is automatically closed when the with block exits.",
+        "The file is deleted after reading.",
+        "The file contents are automatically sorted."
+      ],
+      "correct_option": 1,
+      "answer": "The file is automatically closed when the with block exits.",
+      "answer_visible_by_default": false,
+      "explanation": "A context manager closes the file even if an exception occurs inside the block.",
+      "difficulty": "medium",
+      "topic": "context manager"
+    },
+    {
+      "id": "ch10-q10",
+      "question": "Which statement reads all lines of a text file into a list of strings?",
+      "type": "multiple_choice",
+      "options": [
+        "lines = f.write()",
+        "lines = f.read()",
+        "lines = f.readlines()",
+        "lines = f.close()"
+      ],
+      "correct_option": 2,
+      "answer": "lines = f.readlines()",
+      "answer_visible_by_default": false,
+      "explanation": "readlines() returns a list in which each element represents one line.",
+      "difficulty": "easy",
+      "topic": "readlines"
+    }
+  ]
+}
