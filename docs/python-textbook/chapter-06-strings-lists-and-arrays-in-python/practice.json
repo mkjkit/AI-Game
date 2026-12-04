@@ -14,291 +14,494 @@
       "id": "ch6-q01",
       "topic": "Strings",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What quotes can enclose a Python character?",
       "answer": "Single quotes or double quotes.",
       "explanation": "Both quote styles are interchangeable in the chapter examples.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A sequence of characters.",
+        "'SST'",
+        "Single quotes or double quotes.",
+        "'SSSSS'"
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q02",
       "topic": "Strings",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What is a string?",
       "answer": "A sequence of characters.",
       "explanation": "A blank space is also a character.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "'SST'",
+        "'SSSSS'",
+        "A sequence of characters."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q03",
       "topic": "Concatenation",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What is 'SS' + 'T'?",
       "answer": "'SST'",
       "explanation": "The + operator joins strings.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "'SST'",
+        "Single quotes or double quotes.",
+        "A sequence of characters.",
+        "'SSSSS'"
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q04",
       "topic": "Replication",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What is 5 * 'S'?",
       "answer": "'SSSSS'",
       "explanation": "Multiplying a string by an integer repeats it.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "'SSSSS'",
+        "A sequence of characters.",
+        "'SST'"
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q05",
       "topic": "Type errors",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "Why is 3 + '9' invalid?",
       "answer": "An integer cannot be added directly to a string.",
       "explanation": "The two values have different data types.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "A sequence of characters.",
+        "An integer cannot be added directly to a string.",
+        "'SST'"
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q06",
       "topic": "input()",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "If a user types 10, what does input() return?",
       "answer": "The string '10'.",
       "explanation": "input() returns a string.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "A sequence of characters.",
+        "'SST'",
+        "The string '10'."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q07",
       "topic": "Type conversion",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What does int('10') return?",
       "answer": "The integer 10.",
       "explanation": "int() converts a numeric string to an integer.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "The integer 10.",
+        "9.7 as a float.",
+        "'345'",
+        "Single quotes or double quotes."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q08",
       "topic": "Type conversion",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What does float('9.7') return?",
       "answer": "9.7 as a float.",
       "explanation": "float() converts a numeric string to a real number.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "The integer 10.",
+        "9.7 as a float.",
+        "'345'",
+        "Single quotes or double quotes."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q09",
       "topic": "Type conversion",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What does str(345) return?",
       "answer": "'345'",
       "explanation": "str() converts a number to a string.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "The integer 10.",
+        "9.7 as a float.",
+        "'345'",
+        "Single quotes or double quotes."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q10",
       "topic": "Lists",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What is a Python list?",
       "answer": "A collection of objects that can contain different data types.",
       "explanation": "The book's example contains integers and a string.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
+        "Tuple elements cannot be changed and are enclosed in parentheses.",
+        "A NumPy array has elements of the same data type; a list can contain different data types.",
+        "A collection of objects that can contain different data types."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q11",
       "topic": "List indexing",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For y=[10,20,'hi'], what are y[0], y[1], y[2]?",
       "answer": "10, 20, 'hi'",
       "explanation": "List indexing starts at zero.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "10, 20, 'hi'",
+        "Single quotes or double quotes.",
+        "A sequence of characters.",
+        "'SST'"
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q12",
       "topic": "Negative indexing",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For y=[10,20,'hi'], what is y[-1]?",
       "answer": "'hi'",
       "explanation": "Index -1 accesses the last element.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "'hi'",
+        "A sequence of characters.",
+        "'SST'"
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q13",
       "topic": "List methods",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "Starting with a=[1,3,5], what is a after a.append(9)?",
       "answer": "[1,3,5,9]",
       "explanation": "append() adds an element at the end.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "It returns 9; a becomes [1,3,5].",
+        "[1,2,3,5]",
+        "[1,3,5,9]",
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q14",
       "topic": "List methods",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "Starting with a=[1,3,5,9], what does a.pop() return and what remains?",
       "answer": "It returns 9; a becomes [1,3,5].",
       "explanation": "pop() without an index removes and returns the last item.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "[1,3,5,9]",
+        "[1,2,3,5]",
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
+        "It returns 9; a becomes [1,3,5]."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q15",
       "topic": "List methods",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "Starting with a=[1,3,5], what is a after a.insert(1,2)?",
       "answer": "[1,2,3,5]",
       "explanation": "insert(index,value) inserts at the specified index.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "[1,2,3,5]",
+        "[1,3,5,9]",
+        "It returns 9; a becomes [1,3,5].",
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q16",
       "topic": "List methods",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "How do remove(x) and pop(i) differ?",
       "answer": "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
       "explanation": "These methods act on a value and an index respectively.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "[1,3,5,9]",
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
+        "It returns 9; a becomes [1,3,5].",
+        "[1,2,3,5]"
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q17",
       "topic": "Strings and lists",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "Can s[0]='A' change the first character of a string?",
       "answer": "No. Strings do not support item assignment.",
       "explanation": "The chapter demonstrates converting a string to a list before changing an element.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "A sequence of characters.",
+        "No. Strings do not support item assignment.",
+        "'SST'"
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q18",
       "topic": "Slicing",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For a=[100,15,9,5,4,3,1], what is a[1:5]?",
       "answer": "[15,9,5,4]",
       "explanation": "The start is included and the end is excluded.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "[1,3,4,5,9,15,100]",
+        "Single quotes or double quotes.",
+        "A sequence of characters.",
+        "[15,9,5,4]"
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q19",
       "topic": "Slicing",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For x=[100,15,9,5,4,3,1], what is x[::-1]?",
       "answer": "[1,3,4,5,9,15,100]",
       "explanation": "A step of -1 reverses the sequence.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "[1,3,4,5,9,15,100]",
+        "[15,9,5,4]",
+        "Single quotes or double quotes.",
+        "A sequence of characters."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q20",
       "topic": "range()",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What sequence does range(1,10,2) represent?",
       "answer": "1, 3, 5, 7, 9",
       "explanation": "The stop value 10 is excluded.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "Single quotes or double quotes.",
+        "1, 3, 5, 7, 9",
+        "A sequence of characters.",
+        "'SST'"
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q21",
       "topic": "Tuples",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "How does a tuple differ from a list?",
       "answer": "Tuple elements cannot be changed and are enclosed in parentheses.",
       "explanation": "Lists use square brackets and are changeable.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A collection of objects that can contain different data types.",
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
+        "Tuple elements cannot be changed and are enclosed in parentheses.",
+        "A NumPy array has elements of the same data type; a list can contain different data types."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q22",
       "topic": "Dictionaries",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What does a key-value pair represent in a dictionary?",
       "answer": "A key is associated with a value, written key:value.",
       "explanation": "Dictionary values are accessed using their keys.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "101",
+        "It adds the key-value pair 'b':2.",
+        "Single quotes or double quotes.",
+        "A key is associated with a value, written key:value."
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q23",
       "topic": "Dictionaries",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For d={'Rahul':101,'Arjun':102}, what is d['Rahul']?",
       "answer": "101",
       "explanation": "The key 'Rahul' maps to 101.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "101",
+        "A key is associated with a value, written key:value.",
+        "It adds the key-value pair 'b':2.",
+        "9"
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q24",
       "topic": "Dictionaries",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "Given d={'a':1}, what does d['b']=2 do?",
       "answer": "It adds the key-value pair 'b':2.",
       "explanation": "Assigning a value to a new key adds an entry.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A key is associated with a value, written key:value.",
+        "It adds the key-value pair 'b':2.",
+        "101",
+        "Single quotes or double quotes."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q25",
       "topic": "NumPy arrays",
       "difficulty": "easy",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "What is one difference between a list and a NumPy array?",
       "answer": "A NumPy array has elements of the same data type; a list can contain different data types.",
       "explanation": "The chapter also notes that array elements are stored in consecutive memory locations.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "array([10,18])",
+        "array([8,12])",
+        "A NumPy array has elements of the same data type; a list can contain different data types.",
+        "A collection of objects that can contain different data types."
+      ],
+      "correct_option": 2
     },
     {
       "id": "ch6-q26",
       "topic": "NumPy arrays",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For y=array([5,9]), what does y*2 produce?",
       "answer": "array([10,18])",
       "explanation": "NumPy applies multiplication element by element.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A NumPy array has elements of the same data type; a list can contain different data types.",
+        "array([8,12])",
+        "Single quotes or double quotes.",
+        "array([10,18])"
+      ],
+      "correct_option": 3
     },
     {
       "id": "ch6-q27",
       "topic": "NumPy arrays",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For y=array([5,9]), what does y+3 produce?",
       "answer": "array([8,12])",
       "explanation": "Adding a scalar adds it to every array element.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "array([8,12])",
+        "A NumPy array has elements of the same data type; a list can contain different data types.",
+        "array([10,18])",
+        "Single quotes or double quotes."
+      ],
+      "correct_option": 0
     },
     {
       "id": "ch6-q28",
       "topic": "linspace and arange",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "How do linspace(start,stop,n) and arange(start,stop,step) differ?",
       "answer": "linspace returns n uniformly spaced real numbers from start to stop; arange generates values by step and excludes stop.",
       "explanation": "One specifies the number of points; the other specifies the step.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "A collection of objects that can contain different data types.",
+        "linspace returns n uniformly spaced real numbers from start to stop; arange generates values by step and excludes stop.",
+        "remove(x) removes the first occurrence of value x; pop(i) removes and returns the element at index i.",
+        "Tuple elements cannot be changed and are enclosed in parentheses."
+      ],
+      "correct_option": 1
     },
     {
       "id": "ch6-q29",
       "topic": "2D arrays",
       "difficulty": "medium",
-      "type": "practice",
+      "type": "multiple_choice",
       "question": "For x=array([[4,5,6],[7,8,9]]), what is x[1,2]?",
       "answer": "9",
       "explanation": "The first index selects the row and the second selects the column; both start at zero.",
-      "answer_visible_by_default": false
+      "answer_visible_by_default": false,
+      "options": [
+        "101",
+        "Single quotes or double quotes.",
+        "9",
+        "A sequence of characters."
+      ],
+      "correct_option": 2
     }
   ]
 }
