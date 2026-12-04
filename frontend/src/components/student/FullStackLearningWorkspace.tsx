@@ -102,7 +102,6 @@ export default function FullStackLearningWorkspace({selectedChapterId=null,proje
  try{const r=await api.post("/learning/questions/"+item.id+"/check-answer/",{answer:value});setResults(old=>({...old,[item.id]:r.data}));}
  catch{setResults(old=>({...old,[item.id]:{is_correct:false,correct_answer:"Please try again",explanation:"We could not check this answer. Check your connection."}}));}finally{setChecking(false);}}
 
- function selectChapter(id:number){const selected=chapters.find(item=>item.id===id);setChapterId(id);setTopicId(selected?.topics[0]?.id??null);setActiveProject(null);setTab("learn");}
  const selectedProject=projectGuides.find(project=>project.id===activeProject)??null;
  function renderProjectLanding(){return <div className="space-y-7">
   <section><p className="text-sm font-semibold text-indigo-700">Learn by building · Full Stack</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Build real applications</h1><p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">You will learn full stack development by building three applications. Start with a small task manager, then build a school library, and finally create a mini school learning platform. Each project takes you from planning and screen design to APIs, database, testing and deployment.</p></section>
