@@ -1312,7 +1312,11 @@ class TeacherDashboardView(APIView):
             attempt_stats = attempts.aggregate(
                 attempts=Count("id"),
                 average_score=Avg("score"),
-                average_percentage=Avg("score") * 100.0 / Avg("max_score"),
+                average_max_score=Avg("max_score"),
+            )
+            average_percentage = (
+                (attempt_stats["average_score"] or 0) * 100.0 / attempt_stats["average_max_score"]
+                if attempt_stats["average_max_score"] else 0
             )
             assignment_rows.append({
                 "assignment_id": assignment.id,
@@ -1324,16 +1328,11 @@ class TeacherDashboardView(APIView):
                 "student_count": len(student_ids),
                 "completed_game_attempts": attempt_stats["attempts"] or 0,
                 "average_score": round(attempt_stats["average_score"] or 0, 2),
-                "average_percentage": round(attempt_stats["average_percentage"] or 0, 2),
+                "average_percentage": round(average_percentage, 2),
             })
 
         students = []
         if all_student_ids:
-            from django.db.models import Subquery, OuterRef
-            latest_attempt = GameAttempt.objects.filter(
-                student_id=OuterRef("student_id"),
-                status=GameAttempt.Status.COMPLETED,
-            ).order_by("-completed_at")
             student_enrollments = StudentEnrollment.objects.filter(
                 student_id__in=all_student_ids,
                 status=StudentEnrollment.Status.ACTIVE,
