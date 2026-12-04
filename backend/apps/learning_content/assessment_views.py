@@ -1,16 +1,24 @@
+from django.db import transaction
+from django.db.models import Max
+from django.utils import timezone
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
-from rest_framework.response import Response
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
+from apps.accounts.models import User
 from .models import (
-    CodingChallenge, CodeLabExercise, Flashcard, GameActivity,
-    PracticeExercise, Question, Quiz, QuizQuestion,
+    CodingChallenge, CodeLabExercise, Flashcard, GameActivity, GameAttempt,
+    GameQuestion, GameQuestionResponse, PracticeExercise, Question, Quiz,
+    QuizQuestion,
 )
 from .assessment_serializers import (
     CodingChallengeSerializer, CodeLabExerciseSerializer, FlashcardSerializer,
-    GameActivitySerializer, PracticeExerciseSerializer, QuestionSerializer,
-    QuizQuestionSerializer, QuizSerializer,
+    GameActivitySerializer, GameAttemptHistorySerializer,
+    GameAttemptSubmitSerializer, GameCatalogSerializer, PracticeExerciseSerializer,
+    QuestionSerializer, QuizQuestionSerializer, QuizSerializer,
 )
 
 
@@ -23,8 +31,6 @@ class IsAuthenticatedReadAndSuperAdminWrite(BasePermission):
             return False
         if request.method in ("GET", "HEAD", "OPTIONS"):
             return True
-        # Checking a submitted answer is a learner action, not content editing.
-        # Keep all other write operations restricted to platform super admins.
         if getattr(view, "action", None) == "check_answer" and request.method == "POST":
             return getattr(user, "role", None) == "STUDENT" or user.is_superuser
         return user.is_superuser or getattr(user, "role", None) == "SUPER_ADMIN"
@@ -65,15 +71,10 @@ class QuestionViewSet(TopicActivityViewSet):
 
     @action(detail=True, methods=["post"], url_path="check-answer")
     def check_answer(self, request, pk=None):
-        """Check a learner's typed answer without exposing answer keys in GET responses."""
         question = self.get_object()
         submitted = request.data.get("answer", "")
         if not isinstance(submitted, str) or not submitted.strip():
-            return Response(
-                {"detail": "Enter an answer before submitting."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
+            return Response({"detail": "Enter an answer before submitting."}, status=status.HTTP_400_BAD_REQUEST)
         expected = question.correct_answer
         if isinstance(expected, dict):
             accepted = expected.get("accepted_answers", expected.get("answers"))
@@ -88,13 +89,10 @@ class QuestionViewSet(TopicActivityViewSet):
             return " ".join(str(value).strip().casefold().split())
 
         correct = normalize(submitted) in {normalize(value) for value in accepted if value is not None}
-        explanation = question.explanation or "Review the concept and try the next question."
-        display_answer = accepted[0] if accepted else ""
         return Response({
             "is_correct": correct,
-            "correct_answer": display_answer,
-            "explanation": explanation,
-            "message": "Correct answer!" if correct else "Not quite. Review the explanation and compare it with the correct answer.",
+            "explanation": question.explanation,
+            "message": "Correct answer!" if correct else "Not quite. Review the explanation and try again.",
         })
 
 
@@ -107,9 +105,7 @@ class QuizViewSet(TopicActivityViewSet):
 
 
 class QuizQuestionViewSet(viewsets.ModelViewSet):
-    queryset = QuizQuestion.objects.select_related(
-        "quiz", "quiz__topic", "question", "question__topic"
-    )
+    queryset = QuizQuestion.objects.select_related("quiz", "quiz__topic", "question", "question__topic")
     serializer_class = QuizQuestionSerializer
     permission_classes = [IsAuthenticated, IsAuthenticatedReadAndSuperAdminWrite]
 
@@ -136,7 +132,6 @@ class QuizQuestionViewSet(viewsets.ModelViewSet):
         quiz = serializer.validated_data.get("quiz", serializer.instance.quiz if serializer.instance else None)
         question = serializer.validated_data.get("question", serializer.instance.question if serializer.instance else None)
         if quiz and question and quiz.topic_id != question.topic_id:
-            from rest_framework.exceptions import ValidationError
             raise ValidationError({"question": "Question and quiz must belong to the same topic."})
 
     def perform_create(self, serializer):
@@ -149,26 +144,17 @@ class QuizQuestionViewSet(viewsets.ModelViewSet):
 
 
 class PracticeExerciseViewSet(TopicActivityViewSet):
-    queryset = PracticeExercise.objects.select_related(
-        "topic", "topic__chapter", "topic__chapter__course",
-        "topic__chapter__course__learning_area",
-    )
+    queryset = PracticeExercise.objects.select_related("topic", "topic__chapter", "topic__chapter__course", "topic__chapter__course__learning_area")
     serializer_class = PracticeExerciseSerializer
 
 
 class CodeLabExerciseViewSet(TopicActivityViewSet):
-    queryset = CodeLabExercise.objects.select_related(
-        "topic", "topic__chapter", "topic__chapter__course",
-        "topic__chapter__course__learning_area",
-    )
+    queryset = CodeLabExercise.objects.select_related("topic", "topic__chapter", "topic__chapter__course", "topic__chapter__course__learning_area")
     serializer_class = CodeLabExerciseSerializer
 
 
 class FlashcardViewSet(TopicActivityViewSet):
-    queryset = Flashcard.objects.select_related(
-        "topic", "topic__chapter", "topic__chapter__course",
-        "topic__chapter__course__learning_area",
-    )
+    queryset = Flashcard.objects.select_related("topic", "topic__chapter", "topic__chapter__course", "topic__chapter__course__learning_area")
     serializer_class = FlashcardSerializer
 
 
@@ -176,13 +162,171 @@ class GameActivityViewSet(TopicActivityViewSet):
     queryset = GameActivity.objects.select_related(
         "topic", "topic__chapter", "topic__chapter__course",
         "topic__chapter__course__learning_area",
-    )
+    ).prefetch_related("game_questions__question")
     serializer_class = GameActivitySerializer
+
+    def get_serializer_class(self):
+        if self.request.method in ("GET", "HEAD", "OPTIONS") and not (
+            self.request.user.is_superuser or getattr(self.request.user, "role", None) == "SUPER_ADMIN"
+        ):
+            return GameCatalogSerializer
+        return GameActivitySerializer
+
+    @action(detail=True, methods=["post"], url_path="start")
+    def start(self, request, pk=None):
+        if getattr(request.user, "role", None) != User.Role.STUDENT:
+            raise PermissionDenied("Only students can start game attempts.")
+        game = self.get_object()
+        with transaction.atomic():
+            User.objects.select_for_update().get(pk=request.user.pk)
+            last_number = GameAttempt.objects.filter(
+                student=request.user, game=game
+            ).aggregate(value=Max("attempt_number"))["value"] or 0
+            attempt = GameAttempt.objects.create(
+                student=request.user,
+                game=game,
+                game_version=game.version,
+                attempt_number=last_number + 1,
+            )
+        return Response({
+            "attempt_id": attempt.pk,
+            "game_id": game.pk,
+            "game_key": game.game_key,
+            "game_version": attempt.game_version,
+            "attempt_number": attempt.attempt_number,
+            "status": attempt.status,
+            "started_at": attempt.started_at,
+        }, status=status.HTTP_201_CREATED)
+
+
+class GameAttemptSubmitView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        if getattr(request.user, "role", None) != User.Role.STUDENT:
+            raise PermissionDenied("Only students can submit game attempts.")
+        serializer = GameAttemptSubmitSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        submitted = serializer.validated_data["responses"]
+
+        with transaction.atomic():
+            try:
+                attempt = GameAttempt.objects.select_for_update().select_related(
+                    "game", "game__topic", "game__topic__chapter"
+                ).get(pk=pk, student=request.user)
+            except GameAttempt.DoesNotExist:
+                return Response({"detail": "Attempt not found."}, status=status.HTTP_404_NOT_FOUND)
+            if attempt.status != GameAttempt.Status.IN_PROGRESS:
+                raise ValidationError({"detail": "This attempt has already been submitted."})
+
+            assignments = {
+                item.question_id: item
+                for item in GameQuestion.objects.filter(
+                    game=attempt.game, is_active=True,
+                    question__published=True, question__archived=False,
+                ).select_related("question")
+            }
+            seen = set()
+            response_rows = []
+            score = max_score = correct_count = 0
+            for item in submitted:
+                question_id = item.get("question_id")
+                if question_id is None:
+                    if not item.get("response_data"):
+                        raise ValidationError({"responses": "Custom game responses must include response_data."})
+                    response_rows.append(GameQuestionResponse(
+                        attempt=attempt,
+                        selected_answer=item.get("selected_answer", {}),
+                        response_data=item["response_data"],
+                        response_time_seconds=item.get("response_time_seconds", 0),
+                        attempts_count=item.get("attempts_count", 1),
+                    ))
+                    continue
+                if question_id in seen:
+                    raise ValidationError({"responses": f"Question {question_id} was submitted more than once."})
+                seen.add(question_id)
+                assignment = assignments.get(question_id)
+                if assignment is None:
+                    raise ValidationError({"responses": f"Question {question_id} is not assigned to this game."})
+                selected = item.get("selected_answer")
+                correct = _answers_match(assignment.question.correct_answer, selected)
+                points = assignment.points if correct else 0
+                score += points
+                max_score += assignment.points
+                correct_count += int(correct)
+                response_rows.append(GameQuestionResponse(
+                    attempt=attempt,
+                    question=assignment.question,
+                    selected_answer=selected if selected is not None else {},
+                    is_correct=correct,
+                    points_awarded=points,
+                    response_time_seconds=item.get("response_time_seconds", 0),
+                    attempts_count=item.get("attempts_count", 1),
+                ))
+
+            GameQuestionResponse.objects.bulk_create(response_rows)
+            attempt.score = score
+            attempt.max_score = max_score
+            attempt.correct_count = correct_count
+            attempt.incorrect_count = len([r for r in response_rows if r.question_id is not None]) - correct_count
+            attempt.time_taken_seconds = max(0, int((timezone.now() - attempt.started_at).total_seconds()))
+            attempt.status = GameAttempt.Status.COMPLETED
+            attempt.completed_at = timezone.now()
+            attempt.save(update_fields=[
+                "score", "max_score", "correct_count", "incorrect_count",
+                "time_taken_seconds", "status", "completed_at",
+            ])
+
+        return Response({
+            "attempt_id": attempt.pk,
+            "status": attempt.status,
+            "score": attempt.score,
+            "max_score": attempt.max_score,
+            "correct_count": attempt.correct_count,
+            "incorrect_count": attempt.incorrect_count,
+            "completion_percentage": round(attempt.score / attempt.max_score * 100, 2) if attempt.max_score else 0,
+            "time_taken_seconds": attempt.time_taken_seconds,
+        })
+
+
+def _answers_match(expected, submitted):
+    """Compare common answer-key JSON shapes without trusting client-side scoring."""
+    if isinstance(expected, dict):
+        if "option_index" in expected:
+            target = expected["option_index"]
+        elif "value" in expected:
+            target = expected["value"]
+        elif "answer" in expected:
+            target = expected["answer"]
+        elif "accepted_answers" in expected:
+            accepted = expected["accepted_answers"]
+            return any(_answers_match(value, submitted) for value in accepted)
+        elif "answers" in expected:
+            accepted = expected["answers"]
+            return any(_answers_match(value, submitted) for value in accepted)
+        else:
+            target = expected
+    else:
+        target = expected
+    return _normalize_answer(target) == _normalize_answer(submitted)
+
+
+def _normalize_answer(value):
+    if isinstance(value, str):
+        return " ".join(value.strip().casefold().split())
+    return value
+
+
+class GameAttemptHistoryView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        if getattr(request.user, "role", None) != User.Role.STUDENT:
+            raise PermissionDenied("Only students can view their game attempts.")
+        attempts = GameAttempt.objects.filter(student=request.user).select_related("game").order_by("-started_at")
+        return Response(GameAttemptHistorySerializer(attempts, many=True).data)
 
 
 class CodingChallengeViewSet(TopicActivityViewSet):
-    queryset = CodingChallenge.objects.select_related(
-        "topic", "topic__chapter", "topic__chapter__course",
-        "topic__chapter__course__learning_area",
-    )
+    queryset = CodingChallenge.objects.select_related("topic", "topic__chapter", "topic__chapter__course", "topic__chapter__course__learning_area")
     serializer_class = CodingChallengeSerializer
