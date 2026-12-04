@@ -256,7 +256,7 @@ class Command(BaseCommand):
                         "question_type": Question.QuestionType.MCQ,
                         "code_snippet": "",
                         "options": options,
-                        "correct_answer": {"option_index": correct_index},
+                        "correct_answer": {"value": options[correct_index]},
                         "explanation": explanation,
                         "difficulty": Question.Difficulty.BEGINNER,
                         "default_marks": 1,
