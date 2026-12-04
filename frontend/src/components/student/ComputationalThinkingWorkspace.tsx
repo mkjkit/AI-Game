@@ -364,6 +364,155 @@ const chapterPacks: Record<number, ChapterPack> = {
     ],
     challenge:"Design a simple plan for a school library system. Break it into at least four smaller tasks. For each task, name the information that is important and one detail that can be ignored.",
     challengeAnswer:"Example: (1) Add books — keep title, author and book ID; ignore cover colour. (2) Register students — keep student ID and name; ignore favourite sport. (3) Issue books — keep book ID, student ID and issue date; ignore book cover design. (4) Return books — keep return date and due date; ignore the student's favourite subject. Combine the tasks and test that a book can be added, issued and returned."
+  },,
+
+  7: {
+    title: "Missing Numbers and Pattern Completion", module: "Pattern Recognition",
+    intro: "Find the rule in a number sequence, use it consistently and work out the missing term.",
+    lessons: [
+      {title:"Look at the differences",body:"Subtract each term from the next term. If the differences are equal, the sequence may follow an addition or subtraction rule.",example:"5, 9, 13, 17 increases by 4 each time. The next term is 21."},
+      {title:"Look for multiplication and division",body:"If differences are not equal, check whether each term is multiplied or divided by the same number.",example:"3, 6, 12, 24 doubles each time, so the next term is 48."},
+      {title:"Find a missing middle term",body:"Use the terms before and after the blank. Apply the same rule from left to right and check that it also works on the other side.",example:"4, 8, __, 16, 20 follows +4, so the missing term is 12."}
+    ],
+    questions: [
+      {prompt:"What number comes next: 6, 10, 14, 18, __?",options:["20","21","22","24"],answer:2,explanation:"Add 4 each time. 18 + 4 = 22."},
+      {prompt:"Find the missing number: 3, 6, __, 12, 15.",options:["7","8","9","10"],answer:2,explanation:"The sequence increases by 3: 3, 6, 9, 12, 15."},
+      {prompt:"What comes next: 2, 4, 8, 16, __?",options:["18","24","30","32"],answer:3,explanation:"Each term is multiplied by 2. 16 × 2 = 32."},
+      {prompt:"Find the missing term: 20, 17, 14, __, 8.",options:["9","10","11","12"],answer:2,explanation:"Subtract 3 each time. 14 − 3 = 11."},
+      {prompt:"Which number completes the pattern: 1, 4, 9, __, 25?",options:["12","14","16","18"],answer:2,explanation:"These are square numbers: 1², 2², 3², 4², 5². The missing term is 16."},
+      {prompt:"A sequence follows +5. What is the missing number: 7, 12, __, 22?",options:["15","16","17","18"],answer:2,explanation:"12 + 5 = 17, and 17 + 5 = 22."},
+      {prompt:"What comes next: 81, 27, 9, 3, __?",options:["0","1","2","6"],answer:1,explanation:"Divide by 3 each time. 3 ÷ 3 = 1."},
+      {prompt:"Find the missing number: 5, 10, 20, __, 80.",options:["25","30","40","60"],answer:2,explanation:"Multiply by 2. The missing term is 40."},
+      {prompt:"Which number breaks the +2 pattern: 4, 6, 8, 11, 12?",options:["6","8","11","12"],answer:2,explanation:"The correct sequence would be 4, 6, 8, 10, 12. The number 11 breaks the rule."},
+      {prompt:"The sequence is 2, 5, 8, 11. What is the 5th term?",options:["12","13","14","15"],answer:2,explanation:"Add 3 each time. The fifth term is 11 + 3 = 14."}
+    ],
+    cards: [
+      {front:"How can you test for an addition pattern?",back:"Find the difference between consecutive terms and check whether it stays the same."},
+      {front:"What is a multiplication pattern?",back:"A sequence in which each term is found by multiplying the previous term by a fixed number."},
+      {front:"How do you find a missing middle term?",back:"Identify the rule from the known terms, fill the blank and verify the rule on both sides."},
+      {front:"What is a square-number sequence?",back:"A sequence such as 1, 4, 9, 16, 25, made by multiplying each whole number by itself."},
+      {front:"Why should you check every step?",back:"A rule must explain the whole sequence, not just one pair of numbers."}
+    ],
+    games: [
+      {title:"1. Difference Detective",instruction:"Find the constant increase.",prompt:"9, 13, 17, 21, __",options:["23","24","25","26"],answer:2,explanation:"The difference is +4, so the next number is 25."},
+      {title:"2. Missing Middle",instruction:"Complete the sequence.",prompt:"12, 16, __, 24, 28",options:["18","19","20","22"],answer:2,explanation:"Add 4 each time; the missing number is 20."},
+      {title:"3. Double Dash",instruction:"Spot the multiplication rule.",prompt:"5, 10, 20, 40, __",options:["45","60","70","80"],answer:3,explanation:"Each term doubles. 40 × 2 = 80."},
+      {title:"4. Square Finder",instruction:"Recognize square numbers.",prompt:"1, 4, 9, 16, __",options:["20","24","25","30"],answer:2,explanation:"The next square is 5 × 5 = 25."},
+      {title:"5. Pattern Repair",instruction:"Find the term that breaks the rule.",prompt:"Rule: subtract 2. Which list follows it?",options:["14, 12, 10, 8","14, 12, 9, 8","14, 11, 10, 8","14, 12, 10, 9"],answer:0,explanation:"Only the first list decreases by exactly 2 each time."}
+    ],
+    challenge:"A number pattern begins 4, 7, 12, 19, 28. Find the next two terms and explain the rule.",
+    challengeAnswer:"The differences are +3, +5, +7, +9. Continue with +11 and +13. The next terms are 39 and 52."
+  },
+  8: {
+    title: "Complex Patterns and Rule Discovery", module: "Pattern Recognition",
+    intro: "Explore patterns with changing differences, alternating rules and more than one operation.",
+    lessons: [
+      {title:"Patterns with growing differences",body:"Some sequences do not add the same amount each time. Compare the differences themselves to discover a second pattern.",example:"2, 5, 9, 14, 20 has differences +3, +4, +5, +6. The next difference is +7, giving 27."},
+      {title:"Alternating patterns",body:"A sequence may use two rules in turn. Separate the terms in odd and even positions to see whether each group has its own pattern.",example:"2, 10, 4, 20, 6, 30 alternates between even numbers increasing by 2 and their multiples of 5."},
+      {title:"Combine and verify rules",body:"A more difficult pattern may combine operations or repeat a short cycle. State the rule clearly and test it against every term.",example:"1, 3, 6, 10, 15 adds 2, then 3, then 4, then 5."}
+    ],
+    questions: [
+      {prompt:"What comes next: 1, 3, 6, 10, 15, __?",options:["18","20","21","22"],answer:2,explanation:"The differences are +2, +3, +4, +5. Next add 6 to get 21."},
+      {prompt:"Find the next term: 2, 5, 9, 14, 20, __.",options:["25","26","27","28"],answer:2,explanation:"The differences increase by 1: +3, +4, +5, +6, then +7."},
+      {prompt:"What comes next: 3, 6, 4, 8, 5, 10, __?",options:["6","11","12","15"],answer:0,explanation:"The sequence alternates two groups: 3, 4, 5, 6 and 6, 8, 10."},
+      {prompt:"Which number completes 1, 2, 4, 7, 11, __?",options:["14","15","16","17"],answer:2,explanation:"Add 1, then 2, then 3, then 4; next add 5 to get 16."},
+      {prompt:"What comes next: 100, 90, 75, 55, __?",options:["40","35","30","25"],answer:2,explanation:"Subtract 10, 15, 20; next subtract 25 to get 30."},
+      {prompt:"Find the next term: 2, 6, 12, 20, 30, __.",options:["36","40","42","44"],answer:2,explanation:"The differences are +4, +6, +8, +10; next add 12."},
+      {prompt:"Which rule describes 5, 8, 14, 23, 35?",options:["Add 3 each time","Add 3, then 6, then 9, then 12","Multiply by 2","Subtract 3 each time"],answer:1,explanation:"The differences are 3, 6, 9 and 12."},
+      {prompt:"What comes next: 1, 10, 2, 20, 3, 30, __?",options:["4","13","40","60"],answer:0,explanation:"Odd-position terms are 1, 2, 3, 4; even-position terms are 10, 20, 30."},
+      {prompt:"A pattern repeats red, blue, green, red, blue, green. What is the 8th colour?",options:["Red","Blue","Green","Yellow"],answer:1,explanation:"The cycle has three positions. Position 8 matches position 2: blue."},
+      {prompt:"What is the next number: 1, 4, 10, 19, 31, __?",options:["40","44","46","48"],answer:2,explanation:"The differences are +3, +6, +9, +12; next add 15 to get 46."}
+    ],
+    cards: [
+      {front:"What is a growing-difference pattern?",back:"A sequence where the amount added or subtracted changes according to another rule."},
+      {front:"How do you test an alternating pattern?",back:"Separate odd-position and even-position terms and inspect each group."},
+      {front:"What is a repeating cycle?",back:"A short sequence of items or values that repeats in the same order."},
+      {front:"Why compare consecutive differences?",back:"The differences may reveal a simpler pattern that is hidden in the original terms."},
+      {front:"How do you verify a discovered rule?",back:"Apply it to every term and check that it predicts the next term consistently."}
+    ],
+    games: [
+      {title:"1. Growing Steps",instruction:"Find the changing difference.",prompt:"3, 5, 8, 12, 17, __",options:["21","22","23","24"],answer:2,explanation:"Add 2, 3, 4, 5, then 6. The next term is 23."},
+      {title:"2. Alternating Tracks",instruction:"Follow the odd-position terms.",prompt:"4, 20, 6, 30, 8, 40, __",options:["9","10","12","50"],answer:1,explanation:"Odd-position terms are 4, 6, 8, 10."},
+      {title:"3. Cycle Spotter",instruction:"Find the repeating position.",prompt:"A, B, C, D, A, B, C, __",options:["A","B","C","D"],answer:3,explanation:"The four-item cycle repeats; the next item is D."},
+      {title:"4. Difference Ladder",instruction:"The differences increase by 2.",prompt:"2, 4, 8, 14, 22, __",options:["28","30","32","34"],answer:2,explanation:"The differences are +2, +4, +6, +8; next add 10 to get 32."},
+      {title:"5. Rule Investigator",instruction:"Choose the rule that fits every term.",prompt:"4, 9, 16, 25, __",options:["Consecutive odd numbers","Squares of 2, 3, 4, 5, 6","Add 5 each time","Multiply by 2"],answer:1,explanation:"These are 2², 3², 4², 5²; the next is 6² = 36."}
+    ],
+    challenge:"Create a sequence with at least six terms that uses two alternating rules. Write the rule for each position and calculate the 9th term.",
+    challengeAnswer:"One example is 2, 10, 4, 20, 6, 30, 8, 40, 10. Odd positions increase by 2; even positions are ten times the position-pair number. The 9th term is 10."
+  },
+  9: {
+    title: "Shape, Symbol and Visual Patterns", module: "Visual Reasoning",
+    intro: "Recognize repeating shapes, rotations, reflections and changes in visual arrangements.",
+    lessons: [
+      {title:"Repeating shape sequences",body:"A visual pattern may repeat a fixed group of shapes. Identify the smallest repeating group, then use its order to find the missing or next shape.",example:"Circle, square, triangle, circle, square, triangle repeats every three shapes."},
+      {title:"Rotation and reflection",body:"A shape can turn or flip while keeping its basic form. Track the direction and amount of each turn, or identify the mirror line for a reflection.",example:"An arrow pointing up that turns 90° clockwise points right."},
+      {title:"Growing visual arrangements",body:"Some patterns add one object or one row at each step. Count the objects in each figure and compare the totals to discover the growth rule.",example:"Figures with 1, 3, 5 and 7 dots add two dots each time."}
+    ],
+    questions: [
+      {prompt:"A pattern repeats circle, square, triangle. What is the 8th shape?",options:["Circle","Square","Triangle","Rectangle"],answer:1,explanation:"The three-shape cycle repeats. Position 8 matches position 2: square."},
+      {prompt:"An arrow points up and turns 90° clockwise. Where does it point?",options:["Left","Right","Down","Up"],answer:1,explanation:"A quarter-turn clockwise from up points right."},
+      {prompt:"Which transformation makes a mirror image?",options:["Translation","Reflection","Rotation","Enlargement"],answer:1,explanation:"Reflection flips a figure across a line to create its mirror image."},
+      {prompt:"A dot pattern has 2, 4, 6, 8 dots. How many dots are in the next figure?",options:["9","10","11","12"],answer:1,explanation:"The number of dots increases by 2 each time."},
+      {prompt:"A shape turns 180°. How many quarter-turns is that?",options:["One","Two","Three","Four"],answer:1,explanation:"Each quarter-turn is 90°, so 180° is two quarter-turns."},
+      {prompt:"Which shape has exactly one line of symmetry?",options:["A general scalene triangle","A non-square rectangle","An isosceles triangle","A general parallelogram"],answer:2,explanation:"An isosceles triangle has one line of symmetry through its top vertex and base midpoint."},
+      {prompt:"A sequence is ▲, ●, ●, ▲, ●, ●, __. What comes next?",options:["Square","Circle","Triangle","Star"],answer:2,explanation:"The repeating group is triangle, circle, circle."},
+      {prompt:"A figure moves three places to the right without turning or flipping. What transformation is used?",options:["Reflection","Rotation","Translation","Enlargement"],answer:2,explanation:"A translation slides a figure without changing its orientation or size."},
+      {prompt:"A pattern has 1 square in Figure 1, 4 in Figure 2 and 9 in Figure 3. How many squares are in Figure 4 if the rule continues?",options:["12","14","16","18"],answer:2,explanation:"The counts are square numbers 1², 2², 3²; Figure 4 has 4² = 16."},
+      {prompt:"A symbol points right, then down, then left, then up. What direction comes next?",options:["Right","Down","Left","Up"],answer:0,explanation:"The symbol turns 90° clockwise each time, so it points right again."}
+    ],
+    cards: [
+      {front:"What is a repeating visual pattern?",back:"A sequence of shapes or symbols in which a fixed group repeats in the same order."},
+      {front:"What does a 90° clockwise rotation do to an upward arrow?",back:"It turns the arrow to point right."},
+      {front:"What is reflection?",back:"A flip across a line that creates a mirror image."},
+      {front:"What is translation?",back:"A slide that moves a figure without turning, flipping or changing its size."},
+      {front:"How can you find a growing visual rule?",back:"Count the objects in each figure and compare how the totals change."}
+    ],
+    games: [
+      {title:"1. Shape Cycle",instruction:"Continue the repeating group.",prompt:"Square, circle, star, square, circle, __",options:["Square","Circle","Star","Triangle"],answer:2,explanation:"The three-shape group repeats; the next shape is star."},
+      {title:"2. Turn Tracker",instruction:"Rotate the arrow clockwise by a quarter-turn.",prompt:"An arrow points left. After a 90° clockwise turn, it points…",options:["Up","Down","Left","Right"],answer:0,explanation:"Left turned 90° clockwise points up."},
+      {title:"3. Mirror Match",instruction:"Identify the mirror transformation.",prompt:"A letter-like shape is flipped across a vertical mirror line. What happened?",options:["Rotation","Reflection","Translation","Scaling"],answer:1,explanation:"A flip across a mirror line is a reflection."},
+      {title:"4. Dot Builder",instruction:"Continue the growing count.",prompt:"3, 6, 9, 12 dots. How many next?",options:["13","14","15","16"],answer:2,explanation:"Add 3 each time; the next figure has 15 dots."},
+      {title:"5. Direction Loop",instruction:"Follow the repeated turns.",prompt:"Up, right, down, left, up, __",options:["Up","Right","Down","Left"],answer:1,explanation:"The direction rotates clockwise through four positions; right comes next."}
+    ],
+    challenge:"Draw or describe five figures in a sequence. Make the pattern change by both rotation and an increasing number of dots. Explain the two rules.",
+    challengeAnswer:"Example: start with an upward arrow and 1 dot; rotate the arrow 90° clockwise each figure and add 2 dots each time. The dot counts are 1, 3, 5, 7, 9 and the arrow directions repeat up, right, down, left, up."
+  },
+  10: {
+    title: "Mixed Pattern Challenges and Problem Solving", module: "Pattern Recognition",
+    intro: "Combine number, shape and symbol patterns, explain your reasoning and check that a rule fits all the clues.",
+    lessons: [
+      {title:"Choose the right way to inspect a pattern",body:"Start by checking simple changes: differences, multiplication, repetition, position and shape transformations. Do not assume every sequence uses the same kind of rule.",example:"For 2, 4, 8, 16 inspect multiplication; for circle, square, circle, square inspect repetition."},
+      {title:"Use more than one clue",body:"A challenge may combine two sequences or conditions. Write each clue separately, solve each part and then combine the results.",example:"If the number doubles and the symbol alternates A, B, A, B, then track the number and symbol as separate patterns."},
+      {title:"Explain and verify your answer",body:"A good solution names the rule, shows how it applies and checks the result against every given term. If more than one rule is possible, state the assumption you are using.",example:"For 1, 4, 9, 16, the square-number rule explains all four terms and predicts 25 next."}
+    ],
+    questions: [
+      {prompt:"What comes next: 3, 6, 11, 18, 27, __?",options:["36","37","38","39"],answer:2,explanation:"The differences are +3, +5, +7, +9; next add 11 to get 38."},
+      {prompt:"A pattern alternates ▲, ●, ▲, ●. What is the 9th symbol?",options:["Triangle","Circle","Square","Star"],answer:0,explanation:"Odd positions are triangles; position 9 is odd."},
+      {prompt:"Find the missing number: 2, 6, 12, __, 30.",options:["16","18","20","24"],answer:2,explanation:"The sequence follows n × (n + 1): 1×2, 2×3, 3×4, 4×5, 5×6. The missing number is 20."},
+      {prompt:"A pointer turns 90° clockwise each step. It starts up. Where does it point after 3 turns?",options:["Up","Right","Down","Left"],answer:3,explanation:"The directions are up, right, down, left after three clockwise quarter-turns."},
+      {prompt:"Which rule fits 4, 7, 13, 22, 34?",options:["Add 3, 6, 9, 12","Add 3 each time","Multiply by 2","Subtract 3, 6, 9, 12"],answer:0,explanation:"The differences are +3, +6, +9, +12."},
+      {prompt:"A repeating group has 4 symbols. Which position has the same symbol as position 2?",options:["Position 4","Position 5","Position 6","Position 7"],answer:2,explanation:"Positions 2, 6, 10, and so on occupy the same place in a four-item cycle."},
+      {prompt:"The number of dots is 2, 5, 8, 11. Which figure has 20 dots?",options:["Figure 5","Figure 6","Figure 7","Figure 8"],answer:2,explanation:"The nth count is 2 + 3(n−1). Figure 7 has 2 + 18 = 20 dots."},
+      {prompt:"Which is the best way to check a proposed sequence rule?",options:["Check only the first two terms","Apply it to every given term","Choose the most complicated rule","Ignore terms that do not fit"],answer:1,explanation:"A valid rule should explain all the terms supplied in the question."},
+      {prompt:"A sequence is 1, 4, 9, 16, __ and the symbols alternate X, Y, X, Y, __. What is the next pair?",options:["25 and X","20 and X","25 and Y","24 and Y"],answer:0,explanation:"The next square is 25 and the alternating symbol returns to X."},
+      {prompt:"A pattern has 5, 10, 20, 40 objects in successive stages. What is the next count?",options:["45","50","60","80"],answer:3,explanation:"The count doubles at each stage, so 40 × 2 = 80."}
+    ],
+    cards: [
+      {front:"What should you inspect first in an unfamiliar number pattern?",back:"Check differences, multiplication or division, and whether the differences themselves form a pattern."},
+      {front:"How do you solve a pattern with two simultaneous rules?",back:"Track each part separately, then combine the predicted values at the required position."},
+      {front:"Why should a pattern answer include an explanation?",back:"The explanation shows the rule and makes it possible to verify that the answer follows from the clues."},
+      {front:"What if two different rules seem possible?",back:"Use the simplest rule that fits all the terms, and state any assumption needed."},
+      {front:"What is a reliable final check?",back:"Apply the rule to every given term and confirm that it predicts the next term consistently."}
+    ],
+    games: [
+      {title:"1. Mixed Number Sprint",instruction:"Find the changing differences.",prompt:"2, 4, 7, 11, 16, __",options:["20","21","22","23"],answer:2,explanation:"Add 2, 3, 4, 5, then 6; the next term is 22."},
+      {title:"2. Symbol Position",instruction:"Use the repeating three-symbol cycle.",prompt:"A, B, C, A, B, C, A, __",options:["A","B","C","D"],answer:1,explanation:"The cycle repeats A, B, C, so the next symbol is B."},
+      {title:"3. Two Clues",instruction:"Solve the number and letter patterns separately.",prompt:"2A, 4B, 8A, 16B, __",options:["18A","24B","32A","32B"],answer:2,explanation:"Numbers double; letters alternate A, B. The next pair is 32A."},
+      {title:"4. Rule Check",instruction:"Choose the sequence that follows the stated rule.",prompt:"Rule: add consecutive odd numbers starting at 1. Which list fits?",options:["2, 4, 8, 14","2, 3, 5, 8","2, 3, 6, 11","1, 2, 4, 7"],answer:2,explanation:"Starting at 2, add 1, then 3, then 5: 2, 3, 6, 11."},
+      {title:"5. Explain the Pattern",instruction:"Select the rule that fits every term.",prompt:"1, 8, 27, 64, __",options:["Square numbers","Cube numbers","Add 7 each time","Double each time"],answer:1,explanation:"These are 1³, 2³, 3³, 4³; the next is 5³ = 125."}
+    ],
+    challenge:"Create a two-part pattern using a number sequence and a repeating symbol sequence. Give at least six combined terms, explain both rules and predict the 10th term.",
+    challengeAnswer:"Example: 2A, 4B, 6C, 8A, 10B, 12C, 14A, 16B, 18C, 20A. Numbers increase by 2; symbols repeat A, B, C. The 10th term is 20A."
   },
 };
 
