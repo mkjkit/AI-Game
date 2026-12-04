@@ -138,9 +138,9 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
             </div>
             {question.hint && <div className="mt-4"><button onClick={() => setHintVisible((old) => !old)} className="text-sm font-medium text-amber-700">{hintVisible ? "Hide hint" : "Need a hint?"}</button>{hintVisible && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{question.hint}</p>}</div>}
             <div className="mt-6 flex justify-between gap-3">
-              <button disabled={index === 0} onClick={() => setQuestionIndex((value) => Math.max(0, value - 1)) className="rounded-lg border border-slate-200 px-4 py-2 text-sm disabled:opacity-40">Previous</button>
+              <button disabled={index === 0} onClick={() => setQuestionIndex((value) => Math.max(0, value - 1))} className="rounded-lg border border-slate-200 px-4 py-2 text-sm disabled:opacity-40">Previous</button>
               {index < activeGame.questions.length - 1
-                ? <button disabled={!answers[question.question_id]} onClick={() => setQuestionIndex((value) => Math.min(activeGame.questions.length - 1, value + 1)) className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Next question</button>
+                ? <button disabled={!answers[question.question_id]} onClick={() => setQuestionIndex((value) => Math.min(activeGame.questions.length - 1, value + 1))} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Next question</button>
                 : <button onClick={() => void submitGame()} disabled={submitting} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{submitting ? "Submitting…" : "Submit game"}</button>}
             </div>
           </div>
