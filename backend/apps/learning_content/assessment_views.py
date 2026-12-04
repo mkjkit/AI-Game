@@ -303,7 +303,10 @@ class GameAttemptSubmitView(APIView):
 def _answers_match(expected, submitted, options=None):
     """Compare answer-key JSON shapes; accept either option index or option text."""
     if isinstance(submitted, int) and isinstance(options, list) and 0 <= submitted < len(options):
-        submitted_candidates = [submitted, options[submitted]]
+        selected_option = options[submitted]
+        if isinstance(selected_option, dict):
+            selected_option = selected_option.get("value", selected_option.get("label", selected_option.get("text", selected_option)))
+        submitted_candidates = [submitted, selected_option]
     else:
         submitted_candidates = [submitted]
     if isinstance(expected, dict):
