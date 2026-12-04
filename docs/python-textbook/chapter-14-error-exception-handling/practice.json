@@ -1,0 +1,186 @@
+{
+  "chapter": 14,
+  "title": "Error and Exception Handling",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  },
+  "questions": [
+    {
+      "id": "ch14-q01",
+      "question": "Which type of error occurs when Python code breaks grammar rules?",
+      "type": "multiple_choice",
+      "options": [
+        "Runtime error",
+        "Syntax error",
+        "Logical error",
+        "Network error"
+      ],
+      "correct_option": 1,
+      "answer": "Syntax error",
+      "answer_visible_by_default": false,
+      "explanation": "A syntax error means the code does not follow Python's grammar.",
+      "difficulty": "easy",
+      "topic": "syntax error"
+    },
+    {
+      "id": "ch14-q02",
+      "question": "Which error is commonly raised by 10 / 0?",
+      "type": "multiple_choice",
+      "options": [
+        "ValueError",
+        "NameError",
+        "ZeroDivisionError",
+        "TypeError"
+      ],
+      "correct_option": 2,
+      "answer": "ZeroDivisionError",
+      "answer_visible_by_default": false,
+      "explanation": "Division by zero with ordinary numeric values raises ZeroDivisionError.",
+      "difficulty": "easy",
+      "topic": "ZeroDivisionError",
+      "code_snippet": "print(10 / 0)"
+    },
+    {
+      "id": "ch14-q03",
+      "question": "Which keyword begins a block where an exception may occur?",
+      "type": "multiple_choice",
+      "options": [
+        "catch",
+        "try",
+        "error",
+        "check"
+      ],
+      "correct_option": 1,
+      "answer": "try",
+      "answer_visible_by_default": false,
+      "explanation": "The try block contains statements that may raise an exception.",
+      "difficulty": "easy",
+      "topic": "try"
+    },
+    {
+      "id": "ch14-q04",
+      "question": "Which keyword handles a matching exception?",
+      "type": "multiple_choice",
+      "options": [
+        "except",
+        "finally",
+        "raise",
+        "assert"
+      ],
+      "correct_option": 0,
+      "answer": "except",
+      "answer_visible_by_default": false,
+      "explanation": "An except block handles an exception raised in its associated try block.",
+      "difficulty": "easy",
+      "topic": "except"
+    },
+    {
+      "id": "ch14-q05",
+      "question": "What is the purpose of finally?",
+      "type": "multiple_choice",
+      "options": [
+        "Run only when there is an error",
+        "Run only when there is no error",
+        "Run whether an exception occurs or not",
+        "Define a new exception"
+      ],
+      "correct_option": 2,
+      "answer": "Run whether an exception occurs or not",
+      "answer_visible_by_default": false,
+      "explanation": "The finally block is used for cleanup and runs whether or not an exception occurred.",
+      "difficulty": "medium",
+      "topic": "finally"
+    },
+    {
+      "id": "ch14-q06",
+      "question": "What will be printed?",
+      "type": "multiple_choice",
+      "options": [
+        "Done",
+        "Error",
+        "Done then Error",
+        "Nothing"
+      ],
+      "correct_option": 0,
+      "answer": "Done",
+      "answer_visible_by_default": false,
+      "explanation": "The ZeroDivisionError is caught by the except block, which prints Done.",
+      "difficulty": "medium",
+      "topic": "exception flow",
+      "code_snippet": "try:\n    print(8 / 0)\nexcept ZeroDivisionError:\n    print('Done')"
+    },
+    {
+      "id": "ch14-q07",
+      "question": "Which exception may occur when converting 'cat' to an integer?",
+      "type": "multiple_choice",
+      "options": [
+        "IndexError",
+        "ValueError",
+        "KeyError",
+        "ImportError"
+      ],
+      "correct_option": 1,
+      "answer": "ValueError",
+      "answer_visible_by_default": false,
+      "explanation": "int('cat') raises ValueError because the string is not a valid integer representation.",
+      "difficulty": "easy",
+      "topic": "ValueError",
+      "code_snippet": "int('cat')"
+    },
+    {
+      "id": "ch14-q08",
+      "question": "What does raise do?",
+      "type": "multiple_choice",
+      "options": [
+        "Suppresses all errors",
+        "Creates a loop",
+        "Manually raises an exception",
+        "Imports an exception"
+      ],
+      "correct_option": 2,
+      "answer": "Manually raises an exception",
+      "answer_visible_by_default": false,
+      "explanation": "raise is used to signal an exception explicitly.",
+      "difficulty": "medium",
+      "topic": "raise"
+    },
+    {
+      "id": "ch14-q09",
+      "question": "Which block runs when the try block completes without an exception?",
+      "type": "multiple_choice",
+      "options": [
+        "except",
+        "else",
+        "finally",
+        "raise"
+      ],
+      "correct_option": 1,
+      "answer": "else",
+      "answer_visible_by_default": false,
+      "explanation": "The optional else block runs if the try suite finishes without raising an exception.",
+      "difficulty": "medium",
+      "topic": "else"
+    },
+    {
+      "id": "ch14-q10",
+      "question": "What is a logical error?",
+      "type": "multiple_choice",
+      "options": [
+        "Python cannot parse the code",
+        "The program crashes before starting",
+        "The program runs but produces an incorrect result",
+        "A missing colon only"
+      ],
+      "correct_option": 2,
+      "answer": "The program runs but produces an incorrect result",
+      "answer_visible_by_default": false,
+      "explanation": "A logical error is a mistake in the algorithm; the program may run but give the wrong answer.",
+      "difficulty": "medium",
+      "topic": "logical error"
+    }
+  ]
+}
