@@ -2,17 +2,13 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
-    ChapterViewSet,
-    CourseViewSet,
-    LearningAreaViewSet,
-    LearningMaterialViewSet,
-    StudentLearningDashboardView,
-    TopicViewSet,
+    ChapterViewSet, CourseViewSet, LearningAreaViewSet,
+    LearningMaterialViewSet, StudentLearningDashboardView, TopicViewSet,
 )
 from .assessment_views import (
     CodingChallengeViewSet, CodeLabExerciseViewSet, FlashcardViewSet,
-    GameActivityViewSet, PracticeExerciseViewSet, QuestionViewSet,
-    QuizQuestionViewSet, QuizViewSet,
+    GameActivityViewSet, GameAttemptHistoryView, GameAttemptSubmitView,
+    PracticeExerciseViewSet, QuestionViewSet, QuizQuestionViewSet, QuizViewSet,
 )
 
 router = DefaultRouter()
@@ -32,5 +28,7 @@ router.register("challenges", CodingChallengeViewSet, basename="learning-challen
 
 urlpatterns = [
     *router.urls,
+    path("game-attempts/my/", GameAttemptHistoryView.as_view(), name="my-game-attempts"),
+    path("game-attempts/<int:pk>/submit/", GameAttemptSubmitView.as_view(), name="submit-game-attempt"),
     path("student-dashboard/", StudentLearningDashboardView.as_view(), name="student-learning-dashboard"),
 ]
