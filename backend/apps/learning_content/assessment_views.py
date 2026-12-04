@@ -165,6 +165,13 @@ class GameActivityViewSet(TopicActivityViewSet):
     ).prefetch_related("game_questions__question")
     serializer_class = GameActivitySerializer
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        game_key = self.request.query_params.get("game_key")
+        if game_key:
+            queryset = queryset.filter(game_key=game_key)
+        return queryset
+
     def get_serializer_class(self):
         if self.request.method in ("GET", "HEAD", "OPTIONS") and not (
             self.request.user.is_superuser or getattr(self.request.user, "role", None) == "SUPER_ADMIN"
@@ -228,7 +235,8 @@ class GameAttemptSubmitView(APIView):
             }
             seen = set()
             response_rows = []
-            score = max_score = correct_count = 0
+            score = correct_count = 0
+            max_score = sum(item.points for item in assignments.values())
             for item in submitted:
                 question_id = item.get("question_id")
                 if question_id is None:
@@ -249,7 +257,11 @@ class GameAttemptSubmitView(APIView):
                 if assignment is None:
                     raise ValidationError({"responses": f"Question {question_id} is not assigned to this game."})
                 selected = item.get("selected_answer")
-                correct = _answers_match(assignment.question.correct_answer, selected)
+                correct = _answers_match(
+                    assignment.question.correct_answer,
+                    selected,
+                    assignment.question.options,
+                )
                 points = assignment.points if correct else 0
                 score += points
                 max_score += assignment.points
@@ -268,7 +280,7 @@ class GameAttemptSubmitView(APIView):
             attempt.score = score
             attempt.max_score = max_score
             attempt.correct_count = correct_count
-            attempt.incorrect_count = len([r for r in response_rows if r.question_id is not None]) - correct_count
+            attempt.incorrect_count = max(0, len(assignments) - correct_count)
             attempt.time_taken_seconds = max(0, int((timezone.now() - attempt.started_at).total_seconds()))
             attempt.status = GameAttempt.Status.COMPLETED
             attempt.completed_at = timezone.now()
@@ -289,8 +301,12 @@ class GameAttemptSubmitView(APIView):
         })
 
 
-def _answers_match(expected, submitted):
-    """Compare common answer-key JSON shapes without trusting client-side scoring."""
+def _answers_match(expected, submitted, options=None):
+    """Compare answer-key JSON shapes; accept either option index or option text."""
+    if isinstance(submitted, int) and isinstance(options, list) and 0 <= submitted < len(options):
+        submitted_candidates = [submitted, options[submitted]]
+    else:
+        submitted_candidates = [submitted]
     if isinstance(expected, dict):
         if "option_index" in expected:
             target = expected["option_index"]
@@ -300,15 +316,15 @@ def _answers_match(expected, submitted):
             target = expected["answer"]
         elif "accepted_answers" in expected:
             accepted = expected["accepted_answers"]
-            return any(_answers_match(value, submitted) for value in accepted)
+            return any(_answers_match(value, submitted, options) for value in accepted)
         elif "answers" in expected:
             accepted = expected["answers"]
-            return any(_answers_match(value, submitted) for value in accepted)
+            return any(_answers_match(value, submitted, options) for value in accepted)
         else:
             target = expected
     else:
         target = expected
-    return _normalize_answer(target) == _normalize_answer(submitted)
+    return any(_normalize_answer(target) == _normalize_answer(candidate) for candidate in submitted_candidates)
 
 
 def _normalize_answer(value):
