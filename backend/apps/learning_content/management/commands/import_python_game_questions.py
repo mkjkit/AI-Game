@@ -46,14 +46,14 @@ class Command(BaseCommand):
                 continue
 
             for sequence, item in enumerate(questions, start=1):
-                options = item["options"]
+                answer_options = item["options"]
                 answer = item["answer"]
                 if isinstance(answer, int):
-                    if answer < 0 or answer >= len(options):
+                    if answer < 0 or answer >= len(answer_options):
                         raise CommandError(f"{game_key} question {sequence}: answer index out of range")
-                    correct_value = options[answer]
+                    correct_value = answer_options[answer]
                 else:
-                    if answer not in options:
+                    if answer not in answer_options:
                         raise CommandError(f'{game_key} question {sequence}: answer "{answer}" is not an option')
                     correct_value = answer
 
@@ -64,7 +64,7 @@ class Command(BaseCommand):
                         "question_text": item["prompt"],
                         "question_type": Question.QuestionType.MCQ,
                         "code_snippet": "",
-                        "options": [{"value": option, "label": option} for option in options],
+                        "options": [{"value": option, "label": option} for option in answer_options],
                         "correct_answer": {"value": correct_value},
                         "explanation": item.get("explanation", ""),
                         "difficulty": Question.Difficulty.BEGINNER,
