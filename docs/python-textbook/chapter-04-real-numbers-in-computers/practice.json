@@ -4,10 +4,11 @@
   "source": "Python Programming for School Students, Chapter Four, Sections 4.1–4.2",
   "interaction": {
     "answer_visible_by_default": false,
-    "button_label": "Show Answer",
+    "button_label": "Submit Answer",
     "hide_after_reveal": false,
     "show_explanation_with_answer": true,
-    "per_question_reveal": true
+    "per_question_reveal": true,
+    "question_mode": "single_select_multiple_choice"
   },
   "questions": [
     {
@@ -20,12 +21,12 @@
       "explanation": "The chapter introduces real numbers through quantities that vary continuously.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
-        "A computer uses a finite number of bits, so it cannot store infinitely many digits required by some real numbers."
+        "A rational number is always an integer.",
+        "An irrational number has a terminating decimal expansion.",
+        "A rational number cannot be written as a fraction.",
+        "Examples include vehicle speed, distance travelled and weight."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q02",
@@ -37,12 +38,12 @@
       "explanation": "The chapter gives √2, π and e as examples of irrational numbers.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
+        "An irrational number has a terminating decimal expansion.",
+        "A rational number cannot be written as a fraction.",
         "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
-        "A computer uses a finite number of bits, so it cannot store infinitely many digits required by some real numbers."
+        "A rational number is always an integer."
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch4-q03",
@@ -54,12 +55,12 @@
       "explanation": "Digits to the right of the decimal point have weights 10⁻¹, 10⁻² and so on.",
       "answer_visible_by_default": false,
       "options": [
-        "(0.011)₂",
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸.",
+        "1.625",
         "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
-        "pi ≈ 3.141592653589793 and e ≈ 2.718281828459045."
+        "1.25",
+        "1.5"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch4-q04",
@@ -71,12 +72,12 @@
       "explanation": "2¹ + 2⁰ + 2⁻¹ + 2⁻³ = 2 + 1 + 0.5 + 0.125 = 3.625.",
       "answer_visible_by_default": false,
       "options": [
+        "3.625",
+        "1.25",
         "1.5",
-        "0.75",
-        "1.625",
-        "3.625"
+        "1.625"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch4-q05",
@@ -88,12 +89,12 @@
       "explanation": "1 × 2⁰ + 1 × 2⁻¹ = 1 + 0.5 = 1.5.",
       "answer_visible_by_default": false,
       "options": [
-        "1.5",
-        "3.625",
-        "0.75",
-        "1.625"
+        "1.25",
+        "1.625",
+        "2.5",
+        "1.5"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q06",
@@ -105,12 +106,12 @@
       "explanation": "Repeatedly multiply the fractional part by 2 and collect each whole-number digit: 0.375×2=0.75 (0), 0.75×2=1.5 (1), 0.5×2=1 (1).",
       "answer_visible_by_default": false,
       "options": [
-        "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
+        "1.5",
+        "1.625",
         "(0.011)₂",
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸.",
-        "pi ≈ 3.141592653589793 and e ≈ 2.718281828459045."
+        "1.25"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch4-q07",
@@ -122,12 +123,12 @@
       "explanation": "Repeated multiplication by 2 returns to the fractional part 0.8, so the conversion does not terminate.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
+        "1.625",
         "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
-        "A computer uses a finite number of bits, so it cannot store infinitely many digits required by some real numbers."
+        "1.25",
+        "1.5"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch4-q08",
@@ -139,12 +140,12 @@
       "explanation": "The chapter names 1/3, 0.8 and √2 as examples that cannot be represented exactly in a finite binary floating-point format.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
-        "A computer uses a finite number of bits, so it cannot store infinitely many digits required by some real numbers."
+        "A computer uses a finite number of bits, so it cannot store infinitely many digits required by some real numbers.",
+        "A rational number is always an integer.",
+        "An irrational number has a terminating decimal expansion.",
+        "A rational number cannot be written as a fraction."
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch4-q09",
@@ -156,12 +157,12 @@
       "explanation": "C represents 12, so 12 × 16⁻¹ = 12/16 = 0.75.",
       "answer_visible_by_default": false,
       "options": [
-        "0.75",
+        "1.25",
+        "1.5",
         "1.625",
-        "3.625",
-        "1.5"
+        "0.75"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q10",
@@ -173,12 +174,12 @@
       "explanation": "A represents 10, so 1 + 10/16 = 1.625.",
       "answer_visible_by_default": false,
       "options": [
-        "0.75",
+        "1.5",
+        "2.5",
         "1.625",
-        "3.625",
-        "1.5"
+        "1.25"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch4-q11",
@@ -190,12 +191,12 @@
       "explanation": "The chapter illustrates this with (1111)₂ = 1.111 × 2³ and (0.011)₂ = 1.1 × 2⁻².",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
+        "8 decimal digits",
         "The binary point is positioned according to the exponent when a number is written in normalized floating-point form.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100."
+        "1 sign bit, 8 exponent bits and 23 fraction bits.",
+        "1 sign bit, 11 exponent bits and 52 fraction bits."
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch4-q12",
@@ -207,12 +208,12 @@
       "explanation": "The chapter's Figure 26 shows the 64-bit layout and gives an accuracy of about 16 decimal digits.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
-        "1 sign bit, 11 exponent bits and 52 fraction (mantissa) bits."
+        "1 sign bit, 11 exponent bits and 52 fraction (mantissa) bits.",
+        "1 sign bit, 8 exponent bits and 23 fraction bits.",
+        "1 sign bit, 11 exponent bits and 52 fraction bits.",
+        "8 decimal digits"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch4-q13",
@@ -224,12 +225,12 @@
       "explanation": "The chapter states this range alongside an accuracy of about 16 decimal digits.",
       "answer_visible_by_default": false,
       "options": [
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸.",
-        "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
-        "(0.011)₂",
-        "pi ≈ 3.141592653589793 and e ≈ 2.718281828459045."
+        "1 sign bit, 8 exponent bits and 23 fraction bits.",
+        "1 sign bit, 11 exponent bits and 52 fraction bits.",
+        "8 decimal digits",
+        "Approximately 10⁻³⁰⁸ to 10³⁰⁸."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q14",
@@ -241,12 +242,12 @@
       "explanation": "When one operand is a real number (float), the result is a real number.",
       "answer_visible_by_default": false,
       "options": [
-        "3.625",
-        "3.5",
         "1.5",
-        "0.75"
+        "1.625",
+        "3.5",
+        "1.25"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch4-q15",
@@ -258,12 +259,12 @@
       "explanation": "The / operator performs real division in the chapter's examples.",
       "answer_visible_by_default": false,
       "options": [
-        "3.625",
-        "1.5",
+        "1.625",
         "0.5714285714285714",
-        "0.75"
+        "1.25",
+        "1.5"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch4-q16",
@@ -275,12 +276,12 @@
       "explanation": "Division has higher precedence: 3/2 = 1.5, then 2.5 + 1.5 = 4.0.",
       "answer_visible_by_default": false,
       "options": [
-        "2.75",
-        "0.375",
-        "3.625",
-        "4.0"
+        "4.0",
+        "1.25",
+        "1.5",
+        "1.625"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch4-q17",
@@ -292,12 +293,12 @@
       "explanation": "Brackets are evaluated first: 5.5/2 = 2.75.",
       "answer_visible_by_default": false,
       "options": [
-        "2.75",
-        "4.0",
-        "0.375",
-        "3.625"
+        "1.25",
+        "1.5",
+        "1.625",
+        "2.75"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q18",
@@ -309,12 +310,12 @@
       "explanation": "Division operators of the same precedence are evaluated from left to right: (3/2)/4 = 0.75/4 = 0.375.",
       "answer_visible_by_default": false,
       "options": [
-        "4.0",
+        "1.5",
+        "1.625",
         "0.375",
-        "2.75",
-        "3.625"
+        "1.25"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch4-q19",
@@ -326,12 +327,12 @@
       "explanation": "The chapter shows these constants as available in the Python environment used in its examples.",
       "answer_visible_by_default": false,
       "options": [
-        "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
-        "(0.011)₂",
+        "1.625",
         "pi ≈ 3.141592653589793 and e ≈ 2.718281828459045.",
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸."
+        "1.25",
+        "1.5"
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch4-q20",
@@ -343,12 +344,12 @@
       "explanation": "The chapter's example evaluates sin(pi/2) to 1.0.",
       "answer_visible_by_default": false,
       "options": [
-        "2.0",
-        "3.625",
+        "1.0",
+        "1.25",
         "1.5",
-        "1.0"
+        "1.625"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch4-q21",
@@ -360,12 +361,12 @@
       "explanation": "log10 is the base-10 logarithm; 10² = 100.",
       "answer_visible_by_default": false,
       "options": [
-        "2.0",
-        "1.0",
-        "3.625",
-        "1.5"
+        "1.25",
+        "1.5",
+        "1.625",
+        "2.0"
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q22",
@@ -377,12 +378,12 @@
       "explanation": "int() truncates the fractional part, while round() rounds to the nearest integer.",
       "answer_visible_by_default": false,
       "options": [
-        "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
+        "1.5",
+        "1.625",
         "int(13.6) gives 13; round(13.6) gives 14.",
-        "(0.011)₂",
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸."
+        "1.25"
       ],
-      "correct_option": 1
+      "correct_option": 2
     },
     {
       "id": "ch4-q23",
@@ -394,12 +395,12 @@
       "explanation": "The chapter demonstrates this with 1.1*3 producing 3.3000000000000003 rather than exactly 3.3.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
+        "8 decimal digits",
         "The error that occurs because a real number is stored with a limited number of digits and is truncated/approximated.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100."
+        "1 sign bit, 8 exponent bits and 23 fraction bits.",
+        "1 sign bit, 11 exponent bits and 52 fraction bits."
       ],
-      "correct_option": 2
+      "correct_option": 1
     },
     {
       "id": "ch4-q24",
@@ -411,12 +412,12 @@
       "explanation": "The chapter contrasts this with 1.5*3, which is exactly 4.5 because 1.5 is exactly representable in binary.",
       "answer_visible_by_default": false,
       "options": [
-        "Examples include vehicle speed, distance travelled and weight.",
-        "A rational number can be expressed as a ratio of integers; an irrational number cannot be expressed as such a ratio and has a non-terminating, non-repeating decimal expansion.",
-        "Its binary expansion repeats: (0.8)₁₀ = (0.11001100…)₂, with recurring pattern 1100.",
-        "Because 1.1 does not have an exact finite binary representation, so the stored approximation causes a small rounding/truncation difference."
+        "Because 1.1 does not have an exact finite binary representation, so the stored approximation causes a small rounding/truncation difference.",
+        "1 sign bit, 8 exponent bits and 23 fraction bits.",
+        "1 sign bit, 11 exponent bits and 52 fraction bits.",
+        "8 decimal digits"
       ],
-      "correct_option": 3
+      "correct_option": 0
     },
     {
       "id": "ch4-q25",
@@ -428,12 +429,12 @@
       "explanation": "In the chapter's explanation, p+n at the end represents multiplication by 2ⁿ.",
       "answer_visible_by_default": false,
       "options": [
-        "It indicates that the significand is multiplied by 2⁻².",
-        "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
-        "(0.011)₂",
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸."
+        "1 sign bit, 8 exponent bits and 23 fraction bits.",
+        "1 sign bit, 11 exponent bits and 52 fraction bits.",
+        "8 decimal digits",
+        "It indicates that the significand is multiplied by 2⁻²."
       ],
-      "correct_option": 0
+      "correct_option": 3
     },
     {
       "id": "ch4-q26",
@@ -445,12 +446,12 @@
       "explanation": "The chapter gives the 32-bit maximum value as approximately 3.4028235 × 10³⁸ and states an accuracy of 8 digits.",
       "answer_visible_by_default": false,
       "options": [
-        "3 × 10¹ + 2 × 10⁰ + 5 × 10⁻¹ + 4 × 10⁻².",
+        "1 sign bit, 11 exponent bits and 52 fraction bits.",
+        "8 decimal digits",
         "About 8 decimal digits.",
-        "(0.011)₂",
-        "Approximately 10⁻³⁰⁸ to 10³⁰⁸."
+        "1 sign bit, 8 exponent bits and 23 fraction bits."
       ],
-      "correct_option": 1
+      "correct_option": 2
     }
   ]
 }
