@@ -195,7 +195,7 @@ export default function DatabaseGameCatalogue({ chapterNumber }: { chapterNumber
     {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
     {!games.length ? <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">No published games are available for this chapter yet.</div> : <div className="grid gap-4 sm:grid-cols-2">
       {games.map((game) => <article key={game.id} className="rounded-2xl border border-slate-200 bg-white p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">{game.questions.length} questions</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">GAME {String(index + 1).padStart(2, "0")}</p>
         <h4 className="mt-2 font-semibold text-slate-900">{game.title}</h4>
         <p className="mt-2 text-sm leading-6 text-slate-600">{game.description}</p>
         <button onClick={() => void startGame(game)} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white"><CheckCircle2 size={16} />Play game</button>
