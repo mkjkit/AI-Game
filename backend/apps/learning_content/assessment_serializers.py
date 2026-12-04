@@ -22,6 +22,11 @@ class GameQuestionPublicSerializer(serializers.ModelSerializer):
     def get_hint(self, obj):
         return obj.configuration.get("hint", "")
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data["configuration"] = _public_game_config(data.get("configuration", {}))
+        return data
+
 
 class GameCatalogSerializer(serializers.ModelSerializer):
     chapter_number = serializers.IntegerField(source="topic.chapter.chapter_number", read_only=True)
