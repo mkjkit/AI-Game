@@ -267,6 +267,8 @@ class GameActivity(models.Model):
     title = models.CharField(max_length=180)
     description = models.TextField(blank=True)
     game_type = models.CharField(max_length=60)
+    game_key = models.CharField(max_length=180, unique=True, null=True, blank=True)
+    version = models.PositiveSmallIntegerField(default=1)
     configuration = models.JSONField(default=dict, blank=True)
     order = models.PositiveIntegerField(default=0)
     published = models.BooleanField(default=False, db_index=True)
@@ -302,3 +304,136 @@ class CodingChallenge(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class GameQuestion(models.Model):
+    """Connects a reusable question-bank item to a game."""
+    game = models.ForeignKey(
+        GameActivity,
+        on_delete=models.CASCADE,
+        related_name="game_questions",
+    )
+    question = models.ForeignKey(
+        Question,
+        on_delete=models.PROTECT,
+        related_name="game_assignments",
+    )
+    sequence = models.PositiveIntegerField(default=0)
+    points = models.PositiveSmallIntegerField(default=1)
+    configuration = models.JSONField(default=dict, blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["sequence", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["game", "question"],
+                name="unique_question_per_game",
+            ),
+            models.UniqueConstraint(
+                fields=["game", "sequence"],
+                name="unique_game_question_sequence",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.game}: {self.question_id}"
+
+
+class GameAttempt(models.Model):
+    """Server-authoritative record of one learner's attempt at a game."""
+
+    class Status(models.TextChoices):
+        IN_PROGRESS = "in_progress", "In progress"
+        COMPLETED = "completed", "Completed"
+        ABANDONED = "abandoned", "Abandoned"
+
+    student = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.PROTECT,
+        related_name="game_attempts",
+    )
+    game = models.ForeignKey(
+        GameActivity,
+        on_delete=models.PROTECT,
+        related_name="attempts",
+    )
+    game_version = models.PositiveSmallIntegerField(default=1)
+    attempt_number = models.PositiveIntegerField(default=1)
+    score = models.PositiveIntegerField(default=0)
+    max_score = models.PositiveIntegerField(default=0)
+    correct_count = models.PositiveIntegerField(default=0)
+    incorrect_count = models.PositiveIntegerField(default=0)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.IN_PROGRESS,
+        db_index=True,
+    )
+    started_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    time_taken_seconds = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["-started_at", "-id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["student", "game", "attempt_number"],
+                name="unique_student_game_attempt_number",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["student", "status", "-started_at"],
+                name="game_attempt_student_status_idx",
+            ),
+            models.Index(
+                fields=["game", "status", "-started_at"],
+                name="game_attempt_game_status_idx",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.student_id}: {self.game_id} attempt {self.attempt_number}"
+
+
+class GameQuestionResponse(models.Model):
+    """Stores a learner response; answer keys remain in the Question bank."""
+
+    attempt = models.ForeignKey(
+        GameAttempt,
+        on_delete=models.CASCADE,
+        related_name="responses",
+    )
+    question = models.ForeignKey(
+        Question,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="game_responses",
+    )
+    selected_answer = models.JSONField(default=dict, blank=True)
+    response_data = models.JSONField(default=dict, blank=True)
+    is_correct = models.BooleanField(null=True, blank=True)
+    points_awarded = models.PositiveIntegerField(default=0)
+    response_time_seconds = models.PositiveIntegerField(default=0)
+    attempts_count = models.PositiveSmallIntegerField(default=1)
+    responded_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["responded_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["attempt", "question"],
+                name="unique_question_response_per_attempt",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["attempt", "is_correct"],
+                name="game_response_attempt_correct_idx",
+            ),
+        ]
+
+    def __str__(self):
+        return f"Attempt {self.attempt_id}: question {self.question_id}"
