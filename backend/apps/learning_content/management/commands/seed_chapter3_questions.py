@@ -41,7 +41,7 @@ class Command(BaseCommand):
                 topic=topic, source_reference=f"chapter-3:{question_id}",
                 defaults={
                     "question_text": item["question"],
-                    "question_type": Question.QuestionType.SHORT_ANSWER,
+                    "question_type": Question.QuestionType.MCQ,
                     "code_snippet": "",
                     "options": [],
                     "correct_answer": str(item["answer"]),
