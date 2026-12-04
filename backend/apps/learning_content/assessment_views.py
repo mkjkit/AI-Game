@@ -253,6 +253,7 @@ class GameAttemptSubmitView(APIView):
             }
             seen = set()
             response_rows = []
+            question_results = []
             score = correct_count = 0
             max_score = sum(item.points for item in assignments.values())
             for item in submitted:
@@ -283,6 +284,23 @@ class GameAttemptSubmitView(APIView):
                 points = assignment.points if correct else 0
                 score += points
                 correct_count += int(correct)
+                correct_option_index = next((
+                    index for index, option in enumerate(assignment.question.options or [])
+                    if _answers_match(assignment.question.correct_answer, index, assignment.question.options)
+                ), None)
+                correct_option = None
+                if correct_option_index is not None:
+                    correct_option = assignment.question.options[correct_option_index]
+                    if isinstance(correct_option, dict):
+                        correct_option = correct_option.get("value", correct_option.get("label", correct_option.get("text", correct_option)))
+                question_results.append({
+                    "question_id": question_id,
+                    "selected_answer": selected,
+                    "is_correct": correct,
+                    "correct_option_index": correct_option_index,
+                    "correct_answer": correct_option,
+                    "explanation": assignment.question.explanation,
+                })
                 response_rows.append(GameQuestionResponse(
                     attempt=attempt,
                     question=assignment.question,
@@ -315,6 +333,7 @@ class GameAttemptSubmitView(APIView):
             "incorrect_count": attempt.incorrect_count,
             "completion_percentage": round(attempt.score / attempt.max_score * 100, 2) if attempt.max_score else 0,
             "time_taken_seconds": attempt.time_taken_seconds,
+            "question_results": question_results,
         })
 
 
