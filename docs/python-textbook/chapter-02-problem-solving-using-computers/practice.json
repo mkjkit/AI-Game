@@ -9,12 +9,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
         "A finite sequence of clear, ordered steps for solving a problem.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "A computer program that runs forever without stopping.",
+        "A list of random actions performed without a goal.",
+        "A description of the computer's physical components."
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -26,12 +26,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Checking list elements one by one until the item is found or the list ends.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning."
+        "Because a computer follows instructions exactly and cannot guess the intended meaning.",
+        "Because computers understand vague instructions better than people.",
+        "Because precise instructions make a program run without any input.",
+        "Because computers automatically correct every missing step."
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -44,9 +44,9 @@
       "type": "multiple_choice",
       "options": [
         "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Checking list elements one by one until the item is found or the list ends."
+        "Rohit: 1, Sita: 2, Ahilya: 3, Laxmi: 4.",
+        "Rohit: 0, Sita: 2, Ahilya: 4, Laxmi: 6.",
+        "Rohit: 3, Sita: 2, Ahilya: 1, Laxmi: 0."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -60,12 +60,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
         "Checking list elements one by one until the item is found or the list ends.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Checking only the first and last elements of a list.",
+        "Dividing an unsorted list into two equal parts repeatedly.",
+        "Sorting the list before comparing every pair of elements."
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -77,12 +77,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "A not found result, such as -1.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "A not-found result, such as -1.",
+        "The index of the last element in the list.",
+        "Zero, because the item is not at the first position.",
+        "The first item in the list."
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -94,12 +94,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "19"
+        "19",
+        "15",
+        "12",
+        "7"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -112,9 +112,9 @@
       "type": "multiple_choice",
       "options": [
         "167 cm",
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "162 cm",
+        "160 cm",
+        "154 cm"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -128,12 +128,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
         "42",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "39",
+        "31",
+        "25"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -145,12 +145,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "3",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "4",
+        "2",
+        "1"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -162,12 +162,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "No"
+        "No",
+        "Yes, because every name is assumed to be present.",
+        "Yes, because Ravi is alphabetically before Neha.",
+        "It cannot be determined without sorting the list."
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -180,9 +180,9 @@
       "type": "multiple_choice",
       "options": [
         "8",
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "7",
+        "4",
+        "3"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -196,12 +196,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
         "Repeatedly divide the sorted search range in half.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Check every element from the beginning to the end.",
+        "Swap neighbouring elements until the list is sorted.",
+        "Choose a random element and stop after one comparison."
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -213,12 +213,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Because comparisons rely on sorted order to decide which half can contain the target.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Because comparisons use sorted order to decide which half can contain the target.",
+        "Because binary search can work only when every value is unique.",
+        "Because sorting makes the list contain twice as many elements.",
+        "Because binary search always starts by checking the final element."
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -230,12 +230,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "6"
+        "6",
+        "5",
+        "4",
+        "7"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -248,9 +248,9 @@
       "type": "multiple_choice",
       "options": [
         "A whole number greater than 1 with exactly two positive divisors: 1 and itself.",
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Any whole number that is divisible by 2.",
+        "A whole number that has exactly three positive divisors.",
+        "Any number that can be written as a product of two different numbers."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -264,12 +264,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
         "Yes",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "No, because 17 is divisible by 3.",
+        "No, because every odd number is composite.",
+        "It is neither prime nor composite because it is odd."
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -281,12 +281,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "No",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Yes, because 21 is odd.",
+        "Yes, because 21 is greater than 20.",
+        "It is prime because it has exactly two digits."
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -298,12 +298,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "Yes"
+        "Yes",
+        "No, because 29 is divisible by 2.",
+        "No, because 29 is divisible by 3.",
+        "It is composite because it is an odd number."
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -316,9 +316,9 @@
       "type": "multiple_choice",
       "options": [
         "No",
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Yes, because 35 ends in 5 but is odd.",
+        "Yes, because 35 is greater than  prime number 29.",
+        "It is prime because it is not divisible by 2."
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -332,12 +332,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
         "If n has a factor greater than its square root, it must have a paired factor smaller than its square root.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Every number greater than its square root is prime.",
+        "A number has no factors greater than its square root.",
+        "The square root of n is always the largest factor of n."
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -349,12 +349,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "2, 2, 2 and 5",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "2, 4 and 5",
+        "2, 2 and 10",
+        "4, 10 and 1"
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -366,12 +366,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3.",
-        "6"
+        "6",
+        "3",
+        "12",
+        "30"
       ],
-      "correct_option": 3,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -384,9 +384,9 @@
       "type": "multiple_choice",
       "options": [
         "12",
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "10",
+        "18",
+        "24"
       ],
       "correct_option": 0,
       "answer_visible_by_default": false
@@ -400,12 +400,12 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
         "4",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "2",
+        "8",
+        "16"
       ],
-      "correct_option": 1,
+      "correct_option": 0,
       "answer_visible_by_default": false
     },
     {
@@ -417,13 +417,22 @@
       "topic": "Chapter 2 — Problem Solving",
       "type": "multiple_choice",
       "options": [
-        "A finite sequence of clear, ordered steps for solving a problem.",
-        "Because a computer follows the instructions exactly and cannot guess the intended meaning.",
         "Visit every square of the chessboard exactly once.",
-        "Rohit: 0, Sita: 1, Ahilya: 2, Laxmi: 3."
+        "Capture every opposing piece on the chessboard.",
+        "Move the knight to the same square after every turn.",
+        "Visit only the four corner squares of the chessboard."
       ],
-      "correct_option": 2,
+      "correct_option": 0,
       "answer_visible_by_default": false
     }
-  ]
+  ],
+  "chapter": 2,
+  "title": "Problem Solving Using Computers",
+  "interaction": {
+    "answer_visible_by_default": false,
+    "button_label": "Submit Answer",
+    "per_question_reveal": true,
+    "show_explanation_with_answer": true,
+    "question_mode": "single_select_multiple_choice"
+  }
 }
