@@ -8,7 +8,7 @@ import secrets
 import string
 
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Avg, Max
 from django.contrib.auth import get_user_model
 from rest_framework.parsers import MultiPartParser, FormParser
 
@@ -1269,3 +1269,115 @@ class TeacherAssignmentView(APIView):
         )
 
 
+
+
+class TeacherDashboardView(APIView):
+    """Teacher-scoped overview of assigned classes and enrolled learners."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        User = get_user_model()
+        if request.user.role != User.Role.TEACHER:
+            return Response({"detail": "Teacher access required."}, status=status.HTTP_403_FORBIDDEN)
+
+        assignments = TeacherAssignment.objects.filter(
+            teacher=request.user,
+            is_active=True,
+            school__status=School.Status.APPROVED,
+        ).select_related(
+            "school", "academic_session", "school_class", "section"
+        ).order_by("academic_session__start_date", "school_class__grade_level", "subject_name")
+
+        from apps.learning_content.models import GameAttempt
+
+        assignment_rows = []
+        all_student_ids = set()
+        for assignment in assignments:
+            enrollments = StudentEnrollment.objects.filter(
+                school=assignment.school,
+                academic_session=assignment.academic_session,
+                school_class=assignment.school_class,
+                status=StudentEnrollment.Status.ACTIVE,
+                student__is_active=True,
+            ).select_related("student", "section")
+            if assignment.section_id:
+                enrollments = enrollments.filter(section_id=assignment.section_id)
+
+            student_ids = list(enrollments.values_list("student_id", flat=True))
+            all_student_ids.update(student_ids)
+            attempts = GameAttempt.objects.filter(
+                student_id__in=student_ids,
+                status=GameAttempt.Status.COMPLETED,
+            )
+            attempt_stats = attempts.aggregate(
+                attempts=Count("id"),
+                average_score=Avg("score"),
+                average_percentage=Avg("score") * 100.0 / Avg("max_score"),
+            )
+            assignment_rows.append({
+                "assignment_id": assignment.id,
+                "academic_session": assignment.academic_session.name,
+                "class_name": assignment.school_class.name,
+                "grade_level": assignment.school_class.grade_level,
+                "section": assignment.section.name if assignment.section_id else "All sections",
+                "subject_name": assignment.subject_name,
+                "student_count": len(student_ids),
+                "completed_game_attempts": attempt_stats["attempts"] or 0,
+                "average_score": round(attempt_stats["average_score"] or 0, 2),
+                "average_percentage": round(attempt_stats["average_percentage"] or 0, 2),
+            })
+
+        students = []
+        if all_student_ids:
+            from django.db.models import Subquery, OuterRef
+            latest_attempt = GameAttempt.objects.filter(
+                student_id=OuterRef("student_id"),
+                status=GameAttempt.Status.COMPLETED,
+            ).order_by("-completed_at")
+            student_enrollments = StudentEnrollment.objects.filter(
+                student_id__in=all_student_ids,
+                status=StudentEnrollment.Status.ACTIVE,
+            ).select_related("student", "school_class", "section").order_by(
+                "school_class__grade_level", "section__name", "student__first_name"
+            )
+            seen = set()
+            for enrollment in student_enrollments:
+                if enrollment.student_id in seen:
+                    continue
+                seen.add(enrollment.student_id)
+                attempts = GameAttempt.objects.filter(
+                    student_id=enrollment.student_id,
+                    status=GameAttempt.Status.COMPLETED,
+                )
+                aggregate = attempts.aggregate(
+                    total=Count("id"),
+                    average=Avg("score"),
+                    best=Max("score"),
+                )
+                students.append({
+                    "student_id": enrollment.student_id,
+                    "first_name": enrollment.student.first_name,
+                    "last_name": enrollment.student.last_name,
+                    "username": enrollment.student.username,
+                    "class_name": enrollment.school_class.name,
+                    "section": enrollment.section.name,
+                    "attempt_count": aggregate["total"] or 0,
+                    "average_score": round(aggregate["average"] or 0, 2),
+                    "best_score": aggregate["best"] or 0,
+                })
+
+        total_attempts = sum(row["completed_game_attempts"] for row in assignment_rows)
+        return Response({
+            "teacher": {
+                "first_name": request.user.first_name,
+                "last_name": request.user.last_name,
+                "username": request.user.username,
+            },
+            "summary": {
+                "assigned_classes": len(assignment_rows),
+                "students": len(all_student_ids),
+                "completed_game_attempts": total_attempts,
+            },
+            "assignments": assignment_rows,
+            "students": students,
+        })
