@@ -409,7 +409,13 @@ class GameAttemptHistoryView(APIView):
     def get(self, request):
         if getattr(request.user, "role", None) != User.Role.STUDENT:
             raise PermissionDenied("Only students can view their game attempts.")
-        attempts = GameAttempt.objects.filter(student=request.user).select_related("game").order_by("-started_at")
+        attempts = GameAttempt.objects.filter(student=request.user).select_related(
+            "game", "school", "academic_session", "school_class", "section"
+        )
+        requested_school_id = request.query_params.get("school_id")
+        if requested_school_id:
+            attempts = attempts.filter(school__school_id=requested_school_id)
+        attempts = attempts.order_by("-started_at")
         return Response(GameAttemptHistorySerializer(attempts, many=True).data)
 
 
