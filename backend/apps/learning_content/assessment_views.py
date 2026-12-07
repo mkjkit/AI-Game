@@ -285,8 +285,6 @@ class GameAttemptSubmitView(APIView):
                 student=request.user,
                 school_id=attempt.school_id,
                 academic_session_id=attempt.academic_session_id,
-                school_class_id=attempt.school_class_id,
-                section_id=attempt.section_id,
             ).exists()
             if not enrollment_exists:
                 raise PermissionDenied("You are not enrolled in the school context for this attempt.")
@@ -451,7 +449,7 @@ class GameAttemptHistoryView(APIView):
             )
             if len(school_ids) != 1:
                 raise ValidationError({
-                    "school_id": "Select a school_id to view attempts when you have zero or multiple active school enrolments."
+                    "school_id": "Select a school_id to view attempts when you have zero or multiple school enrolments."
                 })
             school = enrollments.filter(school_id=school_ids[0]).first().school
 
