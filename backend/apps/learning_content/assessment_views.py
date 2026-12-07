@@ -268,10 +268,29 @@ class GameAttemptSubmitView(APIView):
         with transaction.atomic():
             try:
                 attempt = GameAttempt.objects.select_for_update().select_related(
-                    "game", "game__topic", "game__topic__chapter"
+                    "game", "game__topic", "game__topic__chapter",
+                    "school", "academic_session", "school_class", "section",
                 ).get(pk=pk, student=request.user)
             except GameAttempt.DoesNotExist:
                 return Response({"detail": "Attempt not found."}, status=status.HTTP_404_NOT_FOUND)
+
+            # The attempt's tenant context is captured at start time. Do not
+            # accept a school_id from the browser when submitting responses.
+            if not attempt.school_id or not attempt.academic_session_id:
+                raise ValidationError({
+                    "detail": "This attempt has no school context and cannot be submitted. Please start a new attempt."
+                })
+            from apps.schools.models import StudentEnrollment
+            enrollment_exists = StudentEnrollment.objects.filter(
+                student=request.user,
+                school_id=attempt.school_id,
+                academic_session_id=attempt.academic_session_id,
+                school_class_id=attempt.school_class_id,
+                section_id=attempt.section_id,
+            ).exists()
+            if not enrollment_exists:
+                raise PermissionDenied("You are not enrolled in the school context for this attempt.")
+
             if attempt.status != GameAttempt.Status.IN_PROGRESS:
                 raise ValidationError({"detail": "This attempt has already been submitted."})
 
@@ -409,13 +428,40 @@ class GameAttemptHistoryView(APIView):
     def get(self, request):
         if getattr(request.user, "role", None) != User.Role.STUDENT:
             raise PermissionDenied("Only students can view their game attempts.")
-        attempts = GameAttempt.objects.filter(student=request.user).select_related(
-            "game", "school", "academic_session", "school_class", "section"
-        )
+        from apps.schools.models import School, StudentEnrollment
+
+        # A learner may have enrolments in multiple schools. Resolve the
+        # tenant from a validated enrolment, never from an untrusted client
+        # parameter alone.
         requested_school_id = request.query_params.get("school_id")
+        enrollments = StudentEnrollment.objects.filter(
+            student=request.user,
+            status=StudentEnrollment.Status.ACTIVE,
+            school__status=School.Status.APPROVED,
+        ).select_related("school")
         if requested_school_id:
-            attempts = attempts.filter(school__school_id=requested_school_id)
-        attempts = attempts.order_by("-started_at")
+            enrollment = enrollments.filter(
+                school__school_id=requested_school_id
+            ).first()
+            if enrollment is None:
+                raise PermissionDenied("You do not have an active enrolment in this school.")
+            school = enrollment.school
+        else:
+            school_ids = list(
+                enrollments.values_list("school_id", flat=True).distinct()[:2]
+            )
+            if len(school_ids) != 1:
+                raise ValidationError({
+                    "school_id": "Select a school_id to view attempts when you have zero or multiple active school enrolments."
+                })
+            school = enrollments.filter(school_id=school_ids[0]).first().school
+
+        attempts = GameAttempt.objects.filter(
+            student=request.user,
+            school=school,
+        ).select_related(
+            "game", "school", "academic_session", "school_class", "section"
+        ).order_by("-started_at")
         return Response(GameAttemptHistorySerializer(attempts, many=True).data)
 
 
