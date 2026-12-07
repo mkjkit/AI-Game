@@ -2,11 +2,12 @@ import re
 
 from django.db.models import Prefetch
 from rest_framework import viewsets
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.schools.models import StudentEnrollment
+from apps.schools.models import School, StudentEnrollment
 from .models import Chapter, Course, LearningArea, LearningMaterial, Topic
 from .serializers import (
     ChapterSerializer,
@@ -106,18 +107,37 @@ class StudentLearningDashboardView(APIView):
         if getattr(request.user, "role", None) != "STUDENT":
             return Response({"detail": "Student access required."}, status=403)
 
-        enrollment = StudentEnrollment.objects.filter(
+        enrollments = StudentEnrollment.objects.filter(
             student=request.user,
             status=StudentEnrollment.Status.ACTIVE,
-            school__status="APPROVED",
+            school__status=School.Status.APPROVED,
             school_class__is_active=True,
         ).select_related(
             "school", "school_class", "academic_session"
         ).order_by(
             "-academic_session__is_active", "-enrolled_at"
-        ).first()
+        )
 
-        grade = enrollment.school_class.grade_level if enrollment else None
+        requested_school_id = request.query_params.get("school_id")
+        if requested_school_id:
+            enrollment = enrollments.filter(
+                school__school_id=requested_school_id
+            ).first()
+            if enrollment is None:
+                raise PermissionDenied("You do not have an active enrolment in this school.")
+        else:
+            school_ids = list(
+                enrollments.values_list("school_id", flat=True).distinct()[:2]
+            )
+            if len(school_ids) > 1:
+                raise ValidationError({
+                    "school_id": "Select a school_id because you have active enrolments in multiple schools."
+                })
+            if not school_ids:
+                raise PermissionDenied("No active approved school enrolment was found.")
+            enrollment = enrollments.filter(school_id=school_ids[0]).first()
+
+        grade = enrollment.school_class.grade_level
         course_queryset = Course.objects.filter(
             published=True,
             archived=False,
@@ -194,6 +214,8 @@ class StudentLearningDashboardView(APIView):
                 "username": request.user.username,
             },
             "grade": grade,
-            "school": enrollment.school.name if enrollment else None,
+            "school": enrollment.school.name,
+            "school_id": enrollment.school.school_id,
+            "academic_session": enrollment.academic_session.name,
             "areas": area_data,
         })
