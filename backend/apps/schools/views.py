@@ -762,8 +762,13 @@ class TeacherDashboardView(APIView):
             enrollment_scope |= scope
             attempts = GameAttempt.objects.filter(
                 student_id__in=student_ids,
+                school=assignment.school,
+                academic_session=assignment.academic_session,
+                school_class=assignment.school_class,
                 status=GameAttempt.Status.COMPLETED,
             )
+            if assignment.section_id:
+                attempts = attempts.filter(section_id=assignment.section_id)
             attempt_stats = attempts.aggregate(
                 attempts=Count("id"),
                 average_score=Avg("score"),
@@ -799,7 +804,9 @@ class TeacherDashboardView(APIView):
                     continue
                 seen.add(enrollment.student_id)
                 attempts = GameAttempt.objects.filter(
-                    student_id=enrollment.student_id,
+                    student_id=enrollment.student_id, school=enrollment.school,
+                    academic_session=enrollment.academic_session,
+                    school_class=enrollment.school_class, section=enrollment.section,
                     status=GameAttempt.Status.COMPLETED,
                 )
                 aggregate = attempts.aggregate(
@@ -814,6 +821,9 @@ class TeacherDashboardView(APIView):
                 )
                 students.append({
                     "student_id": enrollment.student_id,
+                    "school_id": enrollment.school.school_id,
+                    "school_name": enrollment.school.name,
+                    "academic_session": enrollment.academic_session.name,
                     "first_name": enrollment.student.first_name,
                     "last_name": enrollment.student.last_name,
                     "username": enrollment.student.username,
@@ -870,7 +880,7 @@ class ParentDashboardView(APIView):
         total_completed = 0
 
         for link in links:
-            attempts = GameAttempt.objects.filter(student=link.student)
+            attempts = GameAttempt.objects.filter(student=link.student, school=link.school)
             completed = attempts.filter(status=GameAttempt.Status.COMPLETED)
             stats = completed.aggregate(
                 count=Count("id"),
@@ -898,6 +908,8 @@ class ParentDashboardView(APIView):
                         part for part in [link.student.first_name, link.student.last_name]
                         if part
                     ) or link.student.username,
+                    "school_id": link.school.school_id,
+                    "school_name": link.school.name,
                     "game_title": attempt.game.title,
                     "score": attempt.score,
                     "max_score": attempt.max_score,
@@ -918,6 +930,7 @@ class ParentDashboardView(APIView):
                 ) or link.student.username,
                 "username": link.student.username,
                 "relationship": link.relationship,
+                "school_id": link.school.school_id,
                 "school": link.school.name,
                 "class_name": enrollment.school_class.name if enrollment else "Not enrolled",
                 "section": enrollment.section.name if enrollment else "",
