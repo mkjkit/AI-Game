@@ -65,7 +65,7 @@ export default function SchoolAdminDashboard() {
     const token = sessionStorage.getItem("access_token");
 
     if (!token) {
-      router.replace("/school-admin/login");
+      router.replace("/login");
       return;
     }
 
@@ -75,7 +75,7 @@ export default function SchoolAdminDashboard() {
       .then((response) => {
         if (response.data.role !== "SCHOOL_ADMIN") {
           sessionStorage.clear();
-          router.replace("/school-admin/login");
+          router.replace("/login");
           return;
         }
 
@@ -84,7 +84,7 @@ export default function SchoolAdminDashboard() {
       })
       .catch(() => {
         sessionStorage.clear();
-        router.replace("/school-admin/login");
+        router.replace("/login");
       });
   }, [router]);
 
