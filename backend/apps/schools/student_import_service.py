@@ -3,6 +3,8 @@
 import csv
 import io
 
+from django.contrib.auth import get_user_model
+
 from .student_import_row_service import _import_student_row
 
 
