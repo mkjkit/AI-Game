@@ -101,6 +101,9 @@ class SchoolMembership(models.Model):
                 name="unique_school_user_membership",
             )
         ]
+        indexes = [
+            models.Index(fields=["user", "role", "is_active"], name="sm_user_role_active_idx"),
+        ]
 
     def __str__(self):
         return f"{self.user} - {self.school} - {self.role}"
@@ -151,6 +154,9 @@ class ParentStudentLink(models.Model):
                 fields=["school", "parent", "student"],
                 name="unique_school_parent_student"
             )
+        ]
+        indexes = [
+            models.Index(fields=["parent", "school", "is_active"], name="psl_parent_school_active_idx"),
         ]
 
     def __str__(self):
@@ -367,6 +373,13 @@ class TeacherAssignment(models.Model):
                 ],
                 name="unique_teacher_class_subject_assignment"
             )
+        ]
+        indexes = [
+            models.Index(fields=["teacher", "is_active", "school"], name="ta_teacher_active_school_idx"),
+            models.Index(
+                fields=["school", "academic_session", "school_class", "is_active"],
+                name="ta_school_session_class_idx",
+            ),
         ]
 
     def clean(self):
