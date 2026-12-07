@@ -153,11 +153,14 @@ def _public_game_config(value):
 class GameAttemptHistorySerializer(serializers.ModelSerializer):
     game_title = serializers.CharField(source="game.title", read_only=True)
     game_key = serializers.CharField(source="game.game_key", read_only=True)
+    school_id = serializers.CharField(source="school.school_id", read_only=True, allow_null=True)
+    school_name = serializers.CharField(source="school.name", read_only=True, allow_null=True)
 
     class Meta:
         model = GameAttempt
         fields = [
-            "id", "game", "game_title", "game_key", "game_version",
+            "id", "game", "game_title", "game_key", "school_id", "school_name",
+            "academic_session", "school_class", "section", "game_version",
             "attempt_number", "score", "max_score", "correct_count",
             "incorrect_count", "status", "started_at", "completed_at",
             "time_taken_seconds",
