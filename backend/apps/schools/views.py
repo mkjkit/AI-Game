@@ -795,7 +795,9 @@ class TeacherDashboardView(APIView):
         if all_student_ids:
             student_enrollments = StudentEnrollment.objects.filter(
                 student_id__in=all_student_ids,
-            ).filter(enrollment_scope).select_related("student", "school_class", "section").order_by(
+            ).filter(enrollment_scope).select_related(
+                "student", "school", "academic_session", "school_class", "section"
+            ).order_by(
                 "school_class__grade_level", "section__name", "student__first_name"
             )
             seen = set()
