@@ -230,9 +230,9 @@ class GameActivityViewSet(TopicActivityViewSet):
 
         with transaction.atomic():
             User.objects.select_for_update().get(pk=request.user.pk)
+            # Attempt numbers remain unique per student/game across all schools.
             last_number = GameAttempt.objects.filter(
-                student=request.user, game=game, school=enrollment.school,
-                academic_session=enrollment.academic_session,
+                student=request.user, game=game
             ).aggregate(value=Max("attempt_number"))["value"] or 0
             attempt = GameAttempt.objects.create(
                 student=request.user, game=game, school=enrollment.school,
