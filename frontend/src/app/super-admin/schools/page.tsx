@@ -3,7 +3,7 @@ import SchoolManagement from "@/components/super-admin/SchoolManagement";
 
 export default function SuperAdminSchoolsPage() {
   return (
-    <ProtectedRoute allowedRoles={["SUPER_ADMIN"]} loginPath="/super-admin/login">
+    <ProtectedRoute allowedRoles={["SUPER_ADMIN"]}>
       <SchoolManagement />
     </ProtectedRoute>
   );
