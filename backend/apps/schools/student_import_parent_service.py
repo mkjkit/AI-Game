@@ -11,14 +11,6 @@ def generate_temporary_password():
     return "".join(secrets.choice(alphabet) for _ in range(16))
 
 
-def _normalize_row(row):
-    return {
-        (key or "").strip().lower(): (value or "").strip()
-        for key, value in row.items()
-        if key is not None
-    }
-
-
 def _find_parent_for_phone(school, parent_phone):
     links = ParentStudentLink.objects.filter(
         school=school
