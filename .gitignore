@@ -39,3 +39,15 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Node dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Build and test artifacts
+dist/
+build/
+coverage/
