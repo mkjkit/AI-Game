@@ -2,8 +2,6 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.shortcuts import get_object_or_404
 
-import secrets
-import string
 
 from django.db import transaction
 from django.db.models import Count, Q, Avg, Max
@@ -400,21 +398,6 @@ class TeacherCreateView(APIView):
             },
             status=status.HTTP_201_CREATED
         )
-def generate_temporary_password():
-    alphabet = string.ascii_letters + string.digits + "!@#$%&*"
-    return "".join(secrets.choice(alphabet) for _ in range(16))
-
-
-def generate_parent_username(User, email):
-    base = email.split("@")[0][:20]
-    username = f"parent_{base}"
-
-    while User.objects.filter(username__iexact=username).exists():
-        username = f"parent_{base}_{secrets.token_hex(3)}"
-
-    return username
-
-
 
 def get_school_for_admin(user):
     if not user.is_authenticated or user.role != "SCHOOL_ADMIN":
