@@ -21,7 +21,7 @@ const portals = [
   {
     title: "Student",
     description: "Explore chapters, play learning games and build confidence through practice.",
-    href: "/student/login",
+    href: "/login",
     action: "Start learning",
     icon: GraduationCap,
     tone: "bg-sky-50 text-sky-700",
@@ -37,7 +37,7 @@ const portals = [
   {
     title: "School Admin",
     description: "Organise your school, academic sessions, classes, teachers and students.",
-    href: "/school-admin/login",
+    href: "/login",
     action: "Manage school",
     icon: School,
     tone: "bg-emerald-50 text-emerald-700",
@@ -53,7 +53,7 @@ const portals = [
   {
     title: "Super Admin",
     description: "Oversee schools, platform access and learning content in one place.",
-    href: "/super-admin/login",
+    href: "/login",
     action: "Platform access",
     icon: ShieldCheck,
     tone: "bg-rose-50 text-rose-700",
@@ -84,7 +84,7 @@ export default function Home() {
             <a href="#experience" className="text-sm font-medium text-slate-600 no-underline hover:text-blue-700">The experience</a>
             <a href="#portals" className="text-sm font-medium text-slate-600 no-underline hover:text-blue-700">Portals</a>
           </nav>
-          <Link href="/student/login" className="inline-flex items-center gap-2 rounded-full bg-[#173b68] px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-blue-900">
+          <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-[#173b68] px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-blue-900">
             Student sign in <ArrowRight size={16} />
           </Link>
         </div>
@@ -105,7 +105,7 @@ export default function Home() {
               A connected learning space where students explore ideas, teachers guide progress, and schools bring learning together.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/student/login" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173b68] px-6 py-3.5 text-sm font-semibold text-white no-underline shadow-lg shadow-blue-950/15 transition hover:-translate-y-0.5 hover:bg-blue-900">
+              <Link href="/login" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173b68] px-6 py-3.5 text-sm font-semibold text-white no-underline shadow-lg shadow-blue-950/15 transition hover:-translate-y-0.5 hover:bg-blue-900">
                 Explore student learning <ArrowRight size={17} />
               </Link>
               <a href="#portals" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 no-underline transition hover:border-blue-300 hover:text-blue-800">
