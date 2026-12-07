@@ -298,7 +298,15 @@ class StudentEnrollment(models.Model):
             )
         ]
         indexes = [
-            models.Index(fields=["school", "academic_session", "status"])
+            models.Index(fields=["school", "academic_session", "status"]),
+            models.Index(
+                fields=["school", "academic_session", "school_class", "status"],
+                name="se_school_session_class_idx",
+            ),
+            models.Index(
+                fields=["student", "school", "academic_session"],
+                name="se_student_school_session_idx",
+            ),
         ]
 
     def clean(self):
