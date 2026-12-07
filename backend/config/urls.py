@@ -18,8 +18,12 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
     TokenRefreshView,
+    TokenBlacklistView,
+)
+from apps.accounts.views import (
+    CurrentUserView, LoginTokenObtainPairView,
+    PasswordResetRequestView, PasswordResetConfirmView,
 )
 from drf_spectacular.views import (
     SpectacularAPIView,
@@ -32,8 +36,11 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 
     # API authentication
-    path("api/v1/auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("api/v1/auth/token/", LoginTokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/v1/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("api/v1/auth/token/blacklist/", TokenBlacklistView.as_view(), name="token_blacklist"),
+    path("api/v1/auth/password-reset/", PasswordResetRequestView.as_view(), name="password_reset"),
+    path("api/v1/auth/password-reset/confirm/", PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
 
     # School APIs
     path("api/v1/schools/", include("apps.schools.urls")),
