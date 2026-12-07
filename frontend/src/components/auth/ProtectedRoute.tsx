@@ -7,13 +7,11 @@ import api from "@/services/api";
 type Props = {
   children: React.ReactNode;
   allowedRoles: string[];
-  loginPath?: string;
 };
 
 export default function ProtectedRoute({
   children,
   allowedRoles,
-  loginPath = "/login",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -28,7 +26,7 @@ export default function ProtectedRoute({
       const token = sessionStorage.getItem("access_token");
 
       if (!token) {
-        router.replace(`${loginPath}?next=${encodeURIComponent(pathname)}`);
+        router.replace(`/login?next=${encodeURIComponent(pathname)}`);
         return;
       }
 
@@ -68,7 +66,7 @@ export default function ProtectedRoute({
     return () => {
       active = false;
     };
-  }, [pathname, router, allowedRoles, loginPath]);
+  }, [pathname, router, allowedRoles]);
 
   if (checking) return <div className="p-8 text-slate-600">Checking access...</div>;
   if (error) {
