@@ -436,7 +436,6 @@ class GameAttemptHistoryView(APIView):
         requested_school_id = request.query_params.get("school_id")
         enrollments = StudentEnrollment.objects.filter(
             student=request.user,
-            status=StudentEnrollment.Status.ACTIVE,
             school__status=School.Status.APPROVED,
         ).select_related("school")
         if requested_school_id:
