@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -14,11 +13,10 @@ type Props = {
 export default function ProtectedRoute({
   children,
   allowedRoles,
-  loginPath = "/school-admin/login",
+  loginPath = "/login",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-
   const [authorized, setAuthorized] = useState(false);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState("");
@@ -36,7 +34,6 @@ export default function ProtectedRoute({
 
       try {
         const response = await api.get("/auth/me/");
-
         if (!active) return;
 
         if (!allowedRoles.includes(response.data.role)) {
@@ -49,37 +46,31 @@ export default function ProtectedRoute({
         setChecking(false);
       } catch (err: any) {
         if (!active) return;
-
         const status = err?.response?.status;
 
         if (status === 401) {
           sessionStorage.removeItem("access_token");
           sessionStorage.removeItem("refresh_token");
-          router.replace(loginPath);
+          router.replace(`${loginPath}?next=${encodeURIComponent(pathname)}`);
           return;
         }
 
-        if (status === 403) {
-          setError("Access denied. You do not have permission to view this page.");
-        } else {
-          setError("Unable to verify your login. Please check the server connection and try again.");
-        }
-
+        setError(
+          status === 403
+            ? "Access denied. You do not have permission to view this page."
+            : "Unable to verify your login. Please check the server connection and try again."
+        );
         setChecking(false);
       }
     }
 
-    verifyAccess();
-
+    void verifyAccess();
     return () => {
       active = false;
     };
   }, [pathname, router, allowedRoles, loginPath]);
 
-  if (checking) {
-    return <div className="p-8 text-slate-600">Checking access...</div>;
-  }
-
+  if (checking) return <div className="p-8 text-slate-600">Checking access...</div>;
   if (error) {
     return (
       <div className="m-8 rounded-lg border border-red-200 bg-red-50 p-5 text-red-700">
@@ -87,8 +78,6 @@ export default function ProtectedRoute({
       </div>
     );
   }
-
   if (!authorized) return null;
-
   return <>{children}</>;
 }
