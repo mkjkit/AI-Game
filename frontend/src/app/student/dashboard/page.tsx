@@ -3,7 +3,7 @@ import StudentLearningDashboard from "@/components/student/StudentLearningDashbo
 
 export default function StudentDashboardPage() {
   return (
-    <ProtectedRoute allowedRoles={["STUDENT"]} loginPath="/student/login">
+    <ProtectedRoute allowedRoles={["STUDENT"]}>
       <StudentLearningDashboard />
     </ProtectedRoute>
   );
