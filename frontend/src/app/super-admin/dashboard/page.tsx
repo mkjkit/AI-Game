@@ -104,5 +104,5 @@ function DashboardContent() {
 }
 
 export default function SuperAdminDashboardPage() {
-  return <ProtectedRoute allowedRoles={SUPER_ADMIN_ROLES} loginPath="/super-admin/login"><DashboardContent /></ProtectedRoute>;
+  return <ProtectedRoute allowedRoles={SUPER_ADMIN_ROLES} loginPath="/login"><DashboardContent /></ProtectedRoute>;
 }
