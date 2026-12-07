@@ -33,7 +33,7 @@ export default function Sidebar({ variant = "default" }: { variant?: "default" |
 
   const logout = () => {
     sessionStorage.clear();
-    router.replace("/school-admin/login");
+    router.replace("/login");
   };
 
   return (
