@@ -780,6 +780,8 @@ class TeacherDashboardView(APIView):
             )
             assignment_rows.append({
                 "assignment_id": assignment.id,
+                "school_id": assignment.school.school_id,
+                "school_name": assignment.school.name,
                 "academic_session": assignment.academic_session.name,
                 "class_name": assignment.school_class.name,
                 "grade_level": assignment.school_class.grade_level,
