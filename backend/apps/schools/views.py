@@ -800,9 +800,14 @@ class TeacherDashboardView(APIView):
             )
             seen = set()
             for enrollment in student_enrollments:
-                if enrollment.student_id in seen:
+                enrollment_key = (
+                    enrollment.student_id, enrollment.school_id,
+                    enrollment.academic_session_id, enrollment.school_class_id,
+                    enrollment.section_id,
+                )
+                if enrollment_key in seen:
                     continue
-                seen.add(enrollment.student_id)
+                seen.add(enrollment_key)
                 attempts = GameAttempt.objects.filter(
                     student_id=enrollment.student_id, school=enrollment.school,
                     academic_session=enrollment.academic_session,
