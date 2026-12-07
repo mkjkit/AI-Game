@@ -353,6 +353,11 @@ class GameAttempt(models.Model):
         on_delete=models.PROTECT,
         related_name="game_attempts",
     )
+    # Capture the tenant and class context when the learner starts the attempt.
+    school = models.ForeignKey("schools.School", on_delete=models.SET_NULL, null=True, blank=True, related_name="game_attempts", db_index=True)
+    academic_session = models.ForeignKey("schools.AcademicSession", on_delete=models.SET_NULL, null=True, blank=True, related_name="game_attempts")
+    school_class = models.ForeignKey("schools.SchoolClass", on_delete=models.SET_NULL, null=True, blank=True, related_name="game_attempts")
+    section = models.ForeignKey("schools.ClassSection", on_delete=models.SET_NULL, null=True, blank=True, related_name="game_attempts")
     game = models.ForeignKey(
         GameActivity,
         on_delete=models.PROTECT,
@@ -391,6 +396,7 @@ class GameAttempt(models.Model):
                 fields=["game", "status", "-started_at"],
                 name="ga_game_status_idx",
             ),
+            models.Index(fields=["school", "school_class", "section", "status"], name="ga_school_class_status_idx"),
         ]
 
     def __str__(self):
