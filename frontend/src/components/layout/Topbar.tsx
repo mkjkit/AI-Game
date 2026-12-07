@@ -52,7 +52,7 @@ export default function Topbar({ username: initialUsername, variant = "default" 
     sessionStorage.removeItem("refresh_token");
 
     setDropdownOpen(false);
-    router.replace("/school-admin/login");
+    router.replace("/login");
   }
 
   return (
