@@ -17,16 +17,53 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 from dotenv import load_dotenv
 load_dotenv(BASE_DIR / ".env")
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+# Environment configuration
+# SETUP is the single switch: Development or Production.
+from django.core.exceptions import ImproperlyConfigured
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-1hs+f@^d-i^lca-8+s+@3_w9op&y$k2rkzd_gyqlsn%m54l@0='
+SETUP = os.getenv("SETUP", "Development").strip().lower()
+if SETUP not in {"development", "production"}:
+    raise ImproperlyConfigured(
+        "SETUP must be either 'Development' or 'Production'."
+    )
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+IS_PRODUCTION = SETUP == "production"
+DEBUG = not IS_PRODUCTION
 
-ALLOWED_HOSTS = []
+
+def env_list(name, default=None):
+    """Read comma-separated environment values, trimming whitespace."""
+    raw_value = os.getenv(name)
+    if raw_value is None:
+        return list(default or [])
+    return [item.strip() for item in raw_value.split(",") if item.strip()]
+
+
+SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
+if not SECRET_KEY:
+    if IS_PRODUCTION:
+        raise ImproperlyConfigured(
+            "SECRET_KEY must be set in the environment for Production."
+        )
+    # Development-only fallback. Set a private key in backend/.env.
+    SECRET_KEY = "django-insecure-development-only-change-me"
+
+ALLOWED_HOSTS = env_list(
+    "ALLOWED_HOSTS",
+    default=[] if IS_PRODUCTION else ["localhost", "127.0.0.1", "[::1]"],
+)
+
+# Production requires explicit public hostnames and frontend origin.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+if IS_PRODUCTION and not ALLOWED_HOSTS:
+    raise ImproperlyConfigured(
+        "ALLOWED_HOSTS must contain your production API domain(s)."
+    )
+if IS_PRODUCTION and not FRONTEND_URL:
+    raise ImproperlyConfigured(
+        "FRONTEND_URL must be set to your production frontend origin."
+    )
+
 
 
 # Application definition
@@ -160,9 +197,46 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
-CORS_ALLOWED_ORIGINS = [
+# CORS / CSRF origins
+DEFAULT_DEV_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:3001",
     "http://127.0.0.1:3001",
 ]
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys(
+    ([FRONTEND_URL] if FRONTEND_URL else [])
+    + env_list("CORS_ALLOWED_ORIGINS", default=[] if IS_PRODUCTION else DEFAULT_DEV_ORIGINS)
+))
+CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(
+    ([FRONTEND_URL] if FRONTEND_URL else [])
+    + env_list(
+        "CSRF_TRUSTED_ORIGINS",
+        default=[] if IS_PRODUCTION else DEFAULT_DEV_ORIGINS,
+    )
+))
+
+# Secure defaults for internet-facing Production deployments.
+if IS_PRODUCTION:
+    SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "True").lower() in {"1", "true", "yes", "on"}
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = os.getenv(
+        "SECURE_HSTS_INCLUDE_SUBDOMAINS", "False"
+    ).lower() in {"1", "true", "yes", "on"}
+    SECURE_HSTS_PRELOAD = os.getenv(
+        "SECURE_HSTS_PRELOAD", "False"
+    ).lower() in {"1", "true", "yes", "on"}
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "same-origin"
+    X_FRAME_OPTIONS = "DENY"
+
+    # Enable only when a trusted reverse proxy (for example, your NGINX)
+    # overwrites X-Forwarded-Proto rather than passing client-supplied values.
+    if os.getenv("TRUST_PROXY_SSL_HEADER", "False").lower() in {"1", "true", "yes", "on"}:
+        SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+else:
+    SECURE_SSL_REDIRECT = False
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SECURE = False
