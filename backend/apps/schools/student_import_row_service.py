@@ -4,9 +4,9 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 
 from .models import (
+    AcademicSession,
     ClassSection,
     ParentStudentLink,
-    School,
     SchoolClass,
     SchoolMembership,
     StudentEnrollment,
