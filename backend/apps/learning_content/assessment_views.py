@@ -448,7 +448,7 @@ class GameAttemptHistoryView(APIView):
             school = enrollment.school
         else:
             school_ids = list(
-                enrollments.values_list("school_id", flat=True).distinct()[:2]
+                enrollments.order_by().values_list("school_id", flat=True).distinct()[:2]
             )
             if len(school_ids) != 1:
                 raise ValidationError({
