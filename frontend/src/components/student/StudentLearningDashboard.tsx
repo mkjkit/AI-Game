@@ -131,7 +131,7 @@ export default function StudentLearningDashboard() {
   function logout() {
     sessionStorage.removeItem("access_token");
     sessionStorage.removeItem("refresh_token");
-    router.replace("/student/login");
+    router.replace("/login");
   }
 
   const sidebar = <aside className="flex h-full w-full flex-col border-r border-slate-200 bg-white lg:w-[300px] lg:shrink-0">
