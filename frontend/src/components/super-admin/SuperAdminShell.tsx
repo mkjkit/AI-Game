@@ -33,7 +33,7 @@ export default function SuperAdminShell({ children, title, subtitle }: Props) {
   function logout() {
     sessionStorage.removeItem("access_token");
     sessionStorage.removeItem("refresh_token");
-    router.replace("/super-admin/login");
+    router.replace("/login");
   }
 
   return (
