@@ -30,10 +30,11 @@ api.interceptors.request.use(
       if (!isPublicAuthEndpoint) {
         const token = sessionStorage.getItem("access_token");
 
-        if (token) {
+        // Preserve an explicit token supplied by the caller. During login,
+        // /auth/me/ is called with the freshly issued access token before it
+        // is saved in sessionStorage; never replace it with an older token.
+        if (!config.headers.Authorization && token) {
           config.headers.Authorization = `Bearer ${token}`;
-        } else {
-          delete config.headers.Authorization;
         }
       }
     }
