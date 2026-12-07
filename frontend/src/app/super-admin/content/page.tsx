@@ -3,7 +3,7 @@ import LearningContentManager from "@/components/super-admin/LearningContentMana
 
 export default function SuperAdminContentPage() {
   return (
-    <ProtectedRoute allowedRoles={["SUPER_ADMIN"]} loginPath="/super-admin/login">
+    <ProtectedRoute allowedRoles={["SUPER_ADMIN"]}>
       <LearningContentManager />
     </ProtectedRoute>
   );
