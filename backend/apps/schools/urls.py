@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import SchoolAdminCreateView, SchoolAdminDetailsView
 from .views import TeacherCreateView, TeacherDashboardView, ParentDashboardView
-from .views import StudentCSVImportView
+from .student_import_views import StudentCSVImportView
 from .views import (
     SchoolRegistrationView,
     SchoolListView,
