@@ -16,10 +16,25 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     if (typeof window !== "undefined") {
-      const token = sessionStorage.getItem("access_token");
+      // Public authentication endpoints must not receive a previously stored
+      // access token. An expired or wrong-type JWT in this header is rejected
+      // by DRF authentication before the login/refresh view is reached.
+      const requestPath = (config.url || "").split("?")[0];
+      const isPublicAuthEndpoint = [
+        "/auth/token/",
+        "/auth/token/refresh/",
+        "/auth/password-reset/",
+        "/auth/password-reset/confirm/",
+      ].some((endpoint) => requestPath.endsWith(endpoint));
 
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+      if (!isPublicAuthEndpoint) {
+        const token = sessionStorage.getItem("access_token");
+
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        } else {
+          delete config.headers.Authorization;
+        }
       }
     }
 
