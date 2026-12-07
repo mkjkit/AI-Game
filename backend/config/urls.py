@@ -29,9 +29,6 @@ from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularSwaggerView,
 )
-from apps.accounts.views import CurrentUserView
-
-
 urlpatterns = [
     path("admin/", admin.site.urls),
 
