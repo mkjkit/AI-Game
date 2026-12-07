@@ -212,16 +212,33 @@ class GameActivityViewSet(TopicActivityViewSet):
         if getattr(request.user, "role", None) != User.Role.STUDENT:
             raise PermissionDenied("Only students can start game attempts.")
         game = self.get_object()
+        from apps.schools.models import School, StudentEnrollment
+
+        requested_school_id = request.data.get("school_id")
+        enrollments = StudentEnrollment.objects.filter(
+            student=request.user,
+            status=StudentEnrollment.Status.ACTIVE,
+            school__status=School.Status.APPROVED,
+        ).select_related("school", "academic_session", "school_class", "section")
+        if requested_school_id:
+            enrollment = enrollments.filter(school__school_id=requested_school_id).order_by("-academic_session__start_date").first()
+        else:
+            choices = list(enrollments.order_by("-academic_session__start_date")[:2])
+            enrollment = choices[0] if len(choices) == 1 else None
+        if enrollment is None:
+            raise ValidationError({"school_id": "Provide school_id for an active enrolment. It is required if you attend more than one school."})
+
         with transaction.atomic():
             User.objects.select_for_update().get(pk=request.user.pk)
             last_number = GameAttempt.objects.filter(
-                student=request.user, game=game
+                student=request.user, game=game, school=enrollment.school,
+                academic_session=enrollment.academic_session,
             ).aggregate(value=Max("attempt_number"))["value"] or 0
             attempt = GameAttempt.objects.create(
-                student=request.user,
-                game=game,
-                game_version=game.version,
-                attempt_number=last_number + 1,
+                student=request.user, game=game, school=enrollment.school,
+                academic_session=enrollment.academic_session,
+                school_class=enrollment.school_class, section=enrollment.section,
+                game_version=game.version, attempt_number=last_number + 1,
             )
         return Response({
             "attempt_id": attempt.pk,
@@ -229,6 +246,10 @@ class GameActivityViewSet(TopicActivityViewSet):
             "game_key": game.game_key,
             "game_version": attempt.game_version,
             "attempt_number": attempt.attempt_number,
+            "school_id": attempt.school.school_id,
+            "school_name": attempt.school.name,
+            "class_id": attempt.school_class_id,
+            "section_id": attempt.section_id,
             "status": attempt.status,
             "started_at": attempt.started_at,
         }, status=status.HTTP_201_CREATED)
