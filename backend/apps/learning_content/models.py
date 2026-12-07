@@ -397,6 +397,10 @@ class GameAttempt(models.Model):
                 name="ga_game_status_idx",
             ),
             models.Index(fields=["school", "school_class", "section", "status"], name="ga_school_class_status_idx"),
+            models.Index(
+                fields=["school", "academic_session", "student", "-started_at"],
+                name="ga_school_session_student_idx",
+            ),
         ]
 
     def __str__(self):
