@@ -49,7 +49,7 @@ export default function ProtectedRoute({
         if (status === 401) {
           sessionStorage.removeItem("access_token");
           sessionStorage.removeItem("refresh_token");
-          router.replace(`${loginPath}?next=${encodeURIComponent(pathname)}`);
+          router.replace(`/login?next=${encodeURIComponent(pathname)}`);
           return;
         }
 
