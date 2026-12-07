@@ -3,7 +3,7 @@ import PythonLearningWorkspace from "@/components/student/PythonLearningWorkspac
 
 export default function PythonLearningPage() {
   return (
-    <ProtectedRoute allowedRoles={["STUDENT"]} loginPath="/student/login">
+    <ProtectedRoute allowedRoles={["STUDENT"]}>
       <PythonLearningWorkspace />
     </ProtectedRoute>
   );
